@@ -23,6 +23,14 @@ async def test_entry_count(db_session):
 
 
 @pytest.mark.asyncio
+async def test_reimport_is_idempotent(db_session):
+    await _load(db_session)
+    await _load(db_session)
+    db_rows = await db_session.scalar(sa.select(sa.func.count()).select_from(Dictionary))
+    assert db_rows == 1940
+
+
+@pytest.mark.asyncio
 async def test_lookup_is_lowercased(db_session):
     await _load(db_session)
     row = await db_session.get(Dictionary, "cv")

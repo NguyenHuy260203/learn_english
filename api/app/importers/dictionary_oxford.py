@@ -2,7 +2,9 @@
 
 Not a ParsedBook importer and not in REGISTRY: the dictionary is lookup data for
 the "click a word" popover. Re-load is an idempotent UPSERT keyed by the
-lowercased headword. `_meta.not_found` is ignored (those words have no entry).
+lowercased QUERIED WORD (the entries-dict key), NOT the Oxford `headword` field.
+Keying on `headword` (a lemma) collapses inflections such as "acquired" and
+"acquire" into one row. `_meta.not_found` is ignored (those words have no entry).
 """
 from __future__ import annotations
 
