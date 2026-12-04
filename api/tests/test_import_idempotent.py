@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 from sqlalchemy import func, select
 
-from app.ids import item_id
+from app.ids import card_id as make_card_id, item_id
 from app.importers.base import ParsedBook, load
 from app.importers.collocation_merged import CollocationMergedImporter
 from app.models import Card, Item, Review, User
@@ -69,6 +69,9 @@ async def test_text_correction_keeps_id(db_session, parsed):
     iid = item_id(parsed.slug, parsed.sections[0].order, target.index)
     cid = (await db_session.scalars(select(Card.id).where(Card.item_id == iid).limit(1))).one()
     uid = await _seed_review(db_session, cid)
+    n_items, n_cards = await _count(db_session, Item), await _count(db_session, Card)
+    expected_cids = {make_card_id(iid, c.template) for c in target.cards}
+    assert cid in expected_cids
 
     edited = copy.deepcopy(parsed)
     edited.sections[0].items[0].term = target.term + " (corrected)"
@@ -79,7 +82,13 @@ async def test_text_correction_keeps_id(db_session, parsed):
     await db_session.refresh(row)
     assert row.term == target.term + " (corrected)"
     assert row.payload["note"] == "fixed"
-    assert await db_session.get(Review, (uid, cid)) is not None
+    assert await _count(db_session, Item) == n_items
+    assert await _count(db_session, Card) == n_cards
+    stored = set((await db_session.scalars(select(Card.id).where(Card.item_id == iid))).all())
+    assert stored == expected_cids
+    db_session.expire_all()
+    (await db_session.execute(
+        select(Review).where(Review.user_id == uid, Review.card_id == cid))).scalars().one()
 
 
 async def test_card_ids_stable_and_order_updates(db_session, parsed):
