@@ -1,3 +1,4 @@
+import pytest
 import pytest_asyncio
 from sqlalchemy.engine import make_url
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
@@ -17,6 +18,7 @@ async def test_engine():
         )
     engine = create_async_engine(settings.TEST_DATABASE_URL)
     async with engine.begin() as conn:
+        await conn.run_sync(Base.metadata.drop_all)  # clean baseline
         await conn.run_sync(Base.metadata.create_all)
     yield engine
     await engine.dispose()
@@ -35,3 +37,41 @@ async def db_session(test_engine):
         finally:
             await session.close()
             await trans.rollback()
+
+
+@pytest.fixture
+def migrated_schema():
+    """Fresh schema built by `alembic upgrade head` on the TEST DB.
+
+    Yields a sync engine. On teardown the ORM (create_all) schema is restored so
+    later tests do not depend on test order.
+    """
+    from pathlib import Path
+
+    from alembic import command
+    from alembic.config import Config
+    from sqlalchemy import create_engine, text
+
+    sync_url = make_url(settings.TEST_DATABASE_URL).set(drivername="postgresql+psycopg")
+    db_name = sync_url.database or ""
+    assert db_name.endswith("_test"), "refusing to wipe a non-test database"
+    url_str = sync_url.render_as_string(hide_password=False)
+    eng = create_engine(url_str)
+
+    def _reset():
+        with eng.begin() as conn:
+            conn.execute(text("DROP SCHEMA public CASCADE"))
+            conn.execute(text("CREATE SCHEMA public"))
+
+    original = settings.SYNC_DATABASE_URL
+    settings.SYNC_DATABASE_URL = url_str  # alembic env.py reads this
+    try:
+        _reset()
+        cfg = Config(str(Path(__file__).resolve().parents[1] / "alembic.ini"))
+        command.upgrade(cfg, "head")
+        yield eng
+    finally:
+        settings.SYNC_DATABASE_URL = original
+        _reset()
+        Base.metadata.create_all(eng)
+        eng.dispose()

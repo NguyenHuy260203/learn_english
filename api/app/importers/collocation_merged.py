@@ -18,7 +18,7 @@ class CollocationMergedImporter:
             data = json.load(f)
 
         sections: list[ParsedSection] = []
-        for k in sorted(data, key=int):  # numeric, so "10" follows "9"
+        for k in sorted((k for k in data if str(k).isdigit()), key=int):  # numeric, so "10" follows "9"
             unit = data[k]
             notes = unit.get("notes")
             items = [
