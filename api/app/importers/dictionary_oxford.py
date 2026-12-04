@@ -19,10 +19,11 @@ async def load_dictionary(session: AsyncSession, path: str) -> int:
         data = json.load(f)
 
     count = 0
-    for entry in data["entries"].values():
-        word = entry["headword"].lower()
+    for key, entry in data["entries"].items():
+        # Key on the queried form (the dict key), not the Oxford lemma `headword`:
+        # keying on headword collapses inflections (e.g. "acquired" -> "acquire").
         values = dict(
-            word=word,
+            word=key.lower(),
             pos=entry.get("pos"),
             ipa_uk=entry.get("ipa_uk"),
             ipa_us=entry.get("ipa_us"),

@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import pytest
+import sqlalchemy as sa
 
 from app.models import Dictionary
 
@@ -17,6 +18,8 @@ async def _load(session):
 async def test_entry_count(db_session):
     count = await _load(db_session)
     assert count == 1940
+    db_rows = await db_session.scalar(sa.select(sa.func.count()).select_from(Dictionary))
+    assert db_rows == 1940
 
 
 @pytest.mark.asyncio
