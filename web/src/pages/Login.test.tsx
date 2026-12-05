@@ -2,6 +2,7 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { server } from "../test/server";
+import { homeHandlers } from "../test/homeMocks";
 import { renderRoute } from "../test/utils";
 
 async function fill(email: string, password: string) {
@@ -13,6 +14,7 @@ async function fill(email: string, password: string) {
 
 test("valid credentials navigate to /", async () => {
   server.use(
+    ...homeHandlers(),
     http.get("/api/me", () =>
       HttpResponse.json({ id: "u1", email: "a@b.co", pace: "standard", onboarded: true }),
     ),
@@ -21,7 +23,7 @@ test("valid credentials navigate to /", async () => {
   const { router } = renderRoute("/login");
   await fill("a@b.co", "password1");
   await waitFor(() => expect(router.state.location.pathname).toBe("/"));
-  expect(await screen.findByText("Home")).toBeInTheDocument();
+  expect(await screen.findByRole("heading", { name: "Trang chủ" })).toBeInTheDocument();
 });
 
 test("401 shows invalid-credentials message and stays on /login", async () => {

@@ -2,11 +2,13 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { server } from "../test/server";
+import { homeHandlers } from "../test/homeMocks";
 import { renderRoute } from "../test/utils";
 
 test("picking standard PATCHes /api/me/pace and navigates to /", async () => {
   let body: unknown;
   server.use(
+    ...homeHandlers(),
     http.get("/api/me", () =>
       HttpResponse.json({ id: "u1", email: "a@b.co", pace: "standard", onboarded: false }),
     ),
@@ -20,11 +22,12 @@ test("picking standard PATCHes /api/me/pace and navigates to /", async () => {
   await user.click(await screen.findByRole("button", { name: /standard/i }));
   await waitFor(() => expect(router.state.location.pathname).toBe("/"));
   expect(body).toEqual({ pace: "standard" });
-  expect(await screen.findByText("Home")).toBeInTheDocument();
+  expect(await screen.findByRole("heading", { name: "Trang chủ" })).toBeInTheDocument();
 });
 
 test("options are keyboard selectable", async () => {
   server.use(
+    ...homeHandlers(),
     http.get("/api/me", () =>
       HttpResponse.json({ id: "u1", email: "a@b.co", pace: "standard", onboarded: false }),
     ),
