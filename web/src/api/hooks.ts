@@ -1,6 +1,14 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { apiFetch } from "./client";
-import type { CatalogOut, CountsOut, CurrentStateOut, UserOut } from "./types";
+import type {
+  CatalogOut,
+  CountsOut,
+  CurrentStateOut,
+  GradeOut,
+  LookupOut,
+  QueueOut,
+  UserOut,
+} from "./types";
 
 export interface Credentials {
   email: string;
@@ -56,3 +64,52 @@ export function usePaceMutation() {
     },
   });
 }
+
+export interface QueueParams {
+  book?: string;
+  section?: string;
+  limit?: number;
+}
+
+export interface GradeInput {
+  card_id: string;
+  rating: number;
+  duration_ms?: number;
+}
+
+/** Session queue: fetched once per mount (refetch is explicit on remount). */
+export const useQueue = (params: QueueParams) =>
+  useQuery({
+    queryKey: ["queue", params],
+    queryFn: () => {
+      const qs = new URLSearchParams();
+      if (params.book) qs.set("book", params.book);
+      if (params.section) qs.set("section", params.section);
+      if (params.limit !== undefined) qs.set("limit", String(params.limit));
+      const s = qs.toString();
+      return apiFetch<QueueOut>(`/api/review/queue${s ? `?${s}` : ""}`);
+    },
+    staleTime: Infinity,
+  });
+
+export function useGrade() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (g: GradeInput) => apiFetch<GradeOut>("/api/review/grade", { method: "POST", body: g }),
+    onSuccess: () => {
+      // Fire-and-forget: refresh Home in the background; never touches the ["queue"] cache.
+      void qc.invalidateQueries({ queryKey: ["counts"] });
+      void qc.invalidateQueries({ queryKey: ["catalog"] });
+      void qc.invalidateQueries({ queryKey: ["goal", "current"] });
+    },
+  });
+}
+
+/** Lazy dictionary lookup; disabled while `word` is null. */
+export const useLookup = (word: string | null) =>
+  useQuery({
+    queryKey: ["lookup", word],
+    queryFn: () => apiFetch<LookupOut>(`/api/dictionary/lookup?q=${encodeURIComponent(word ?? "")}`),
+    enabled: !!word,
+    staleTime: 24 * 60 * 60 * 1000,
+  });
