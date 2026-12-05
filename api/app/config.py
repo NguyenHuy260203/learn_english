@@ -18,6 +18,10 @@ class Settings(BaseSettings):
     AUTH_RATELIMIT_MAX: int = 10
     AUTH_RATELIMIT_WINDOW_SEC: int = 60
     NEW_PER_DAY: dict[str, int] = {"chill": 5, "standard": 10, "hardcore": 20}
+    POINTS_PER_NEW_CARD: int = 10
+    GOAL_COMPLETION_BONUS: int = 50
+    STREAK_STEP: float = 0.1
+    STREAK_CAP: float = 2.0
 
     @model_validator(mode="after")
     def _fail_closed_on_default_secret(self):
