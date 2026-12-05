@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from "@testing-library/react";
+import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { server } from "../test/server";
@@ -53,11 +53,11 @@ test("renders book, sections, badges and section links", async () => {
   expect(await screen.findByText("IELTS Vocabulary")).toBeInTheDocument();
   const link = await screen.findByRole("link", { name: /Unit 1/ });
   expect(link).toHaveAttribute("href", "/review?book=ielts-vocab&section=sec-1");
-  expect(within(link).getByLabelText("đến hạn")).toHaveTextContent("3");
-  expect(within(link).getByLabelText("mới")).toHaveTextContent("17");
+  expect(link).toHaveAccessibleName(/đến hạn 3(\D|$)/);
+  expect(link).toHaveAccessibleName(/mới 17(\D|$)/);
   const zero = screen.getByRole("link", { name: /Unit 2/ });
-  expect(within(zero).getByLabelText("đến hạn")).toHaveTextContent("0");
-  expect(within(zero).getByLabelText("mới")).toHaveTextContent("0");
+  expect(zero).toHaveAccessibleName(/đến hạn 0(\D|$)/);
+  expect(zero).toHaveAccessibleName(/mới 0(\D|$)/);
 });
 
 test("grouping_label null never renders null/undefined", async () => {
@@ -116,4 +116,23 @@ test("logout navigates to /login", async () => {
   const user = userEvent.setup();
   await user.click(await screen.findByRole("button", { name: /Đăng xuất/ }));
   await waitFor(() => expect(router.state.location.pathname).toBe("/login"));
+});
+
+test("mid-session 401 on a protected fetch routes to /login", async () => {
+  let meCalls = 0;
+  server.use(
+    http.get("/api/me", () => {
+      meCalls += 1;
+      if (meCalls === 1) {
+        return HttpResponse.json({ id: "u1", email: "a@b.co", pace: "standard", onboarded: true });
+      }
+      return HttpResponse.json({ detail: "unauthorized" }, { status: 401 });
+    }),
+    http.get("/api/review/counts", () => HttpResponse.json({ detail: "x" }, { status: 401 })),
+    http.get("/api/catalog", () => HttpResponse.json({ detail: "x" }, { status: 401 })),
+    http.get("/api/goals/current", () => HttpResponse.json({ detail: "x" }, { status: 401 })),
+  );
+  const { router } = renderRoute("/");
+  await waitFor(() => expect(router.state.location.pathname).toBe("/login"));
+  expect(await screen.findByRole("heading", { name: "Đăng nhập" })).toBeInTheDocument();
 });

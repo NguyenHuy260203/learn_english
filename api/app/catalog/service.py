@@ -26,8 +26,6 @@ async def build_catalog(db: AsyncSession, user, now: datetime) -> CatalogOut:
         sa.select(Item.section_id, Review.due)
         .select_from(Card)
         .join(Item, Card.item_id == Item.id)
-        .join(Section, Item.section_id == Section.id)
-        .join(Book, Section.book_id == Book.id)
         .outerjoin(Review, sa.and_(Review.card_id == Card.id, Review.user_id == user.id))
     )
 
@@ -53,7 +51,7 @@ async def build_catalog(db: AsyncSession, user, now: datetime) -> CatalogOut:
             tracks.setdefault(book.track, []).append(node)
         sec = SectionNode(
             id=section.id, order=section.order, label=section.label,
-            title=section.title, due_count=due[section.id], new_count=new[section.id],
+            title=section.title, due_count=due.get(section.id, 0), new_count=new.get(section.id, 0),
         )
         node.sections.append(sec)
         node.due_count += sec.due_count

@@ -8,7 +8,9 @@ function Badge({ kind, value }: { kind: "đến hạn" | "mới"; value: number 
   const n = Number.isFinite(value) ? value : 0;
   const color = kind === "đến hạn" ? "bg-amber-100 text-amber-800" : "bg-green-100 text-green-800";
   return (
-    <span aria-label={kind} className={`rounded px-2 py-0.5 text-xs font-medium ${color}`}>
+    <span className={`rounded px-2 py-0.5 text-xs font-medium ${color}`}>
+      <span className="sr-only">{kind}</span>
+      {" "}
       {n}
     </span>
   );
