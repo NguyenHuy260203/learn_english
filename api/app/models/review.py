@@ -24,6 +24,8 @@ class Review(Base):
     reps: Mapped[int] = mapped_column(sa.Integer, nullable=False, default=0)
     lapses: Mapped[int] = mapped_column(sa.Integer, nullable=False, default=0)
     state: Mapped[int] = mapped_column(sa.Integer, nullable=False, default=0)
+    # FSRS Card.step; NULL in Review state
+    step: Mapped[int | None] = mapped_column(sa.Integer, nullable=True)
     last_reviewed: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))
 
     __table_args__ = (sa.Index("ix_review_user_due", "user_id", "due"),)
