@@ -18,6 +18,9 @@ dependencies = [
   "fsrs",
   "pytest",
   "pytest-asyncio",
+  "httpx",
+  "email-validator",
+  "itsdangerous",
 ]
 
 [tool.setuptools.packages.find]
