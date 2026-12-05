@@ -1,0 +1,18 @@
+import type { QueueCard } from "../../api/types";
+import { ClickableText } from "../../dictionary/ClickableText";
+import type { Rating } from "../GradeBar";
+import { TypedCard } from "./TypedCard";
+
+export function EnViCard({ card, onGrade }: { card: QueueCard; onGrade: (r: Rating) => void }) {
+  const english = String(card.payload.english ?? "");
+  const vietnamese = String(card.payload.vietnamese ?? "");
+  return (
+    <TypedCard
+      expected={vietnamese}
+      label="Nhập nghĩa tiếng Việt"
+      onGrade={onGrade}
+      front={<ClickableText text={english} />}
+      revealed={<ClickableText text={vietnamese} />}
+    />
+  );
+}
