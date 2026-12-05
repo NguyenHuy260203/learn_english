@@ -1,9 +1,8 @@
 import { screen } from "@testing-library/react";
-import App from "./App";
-import { renderWithProviders } from "./test/utils";
+import { renderRoute } from "./test/utils";
 
-// renders App and finds the app name heading
-test("App renders its name", () => {
-  renderWithProviders(<App />);
-  expect(screen.getByRole("heading", { name: /IELTS Phrase Trainer/i })).toBeInTheDocument();
+// App now mounts the router; the superseded bare-heading smoke test checks the route table at /login.
+test("route table renders the Login screen at /login", () => {
+  renderRoute("/login");
+  expect(screen.getByRole("heading", { name: /đăng nhập/i })).toBeInTheDocument();
 });
