@@ -10,6 +10,9 @@ from app.models.review import Review
 from app.review.budget import remaining_new_today
 from app.schemas.review import QueueCard, QueueOut
 
+# Server-side safety cap so an omitted client limit can't return an unbounded backlog.
+DEFAULT_DUE_CAP = 200
+
 
 def _to_card(
     card: Card, item: Item, book: Book, *, is_new: bool, due: datetime | None
@@ -73,17 +76,22 @@ async def build_queue(
         .where(Review.due <= now)
         .order_by(Review.due, Card.id)
     )
-    # limit=None loads every due row (unbounded); acceptable for now.
-    if limit is not None:
-        due_stmt = due_stmt.limit(limit)
+    # Always bounded: the client limit, else the server default cap. due_count above
+    # stays the true uncapped total so the client still learns the backlog size.
+    effective_due_cap = limit if limit is not None else DEFAULT_DUE_CAP
+    due_stmt = due_stmt.limit(effective_due_cap)
     due_rows = (await db.execute(due_stmt)).all()
     due_cards = [
         _to_card(c, i, b, is_new=False, due=d) for c, i, b, d in due_rows
     ]
 
     # New: cards this user has no Review row for, in curriculum order.
+    # New cards fill whatever room the page has left after due cards; skip the
+    # query entirely when there is none (due filled the page, or limit=0).
+    new_room = max(0, effective_due_cap - len(due_cards))
+    new_take = min(budget, new_room)
     new_cards: list[QueueCard] = []
-    if budget > 0:
+    if new_take > 0:
         new_stmt = scoped(
             base.where(
                 ~sa.exists().where(
@@ -91,7 +99,7 @@ async def build_queue(
                 )
             )
             .order_by(Book.order, Section.order, Item.order, Card.order, Card.id)
-            .limit(budget)
+            .limit(new_take)
         )
         new_rows = (await db.execute(new_stmt)).all()
         new_cards = [_to_card(c, i, b, is_new=True, due=None) for c, i, b in new_rows]

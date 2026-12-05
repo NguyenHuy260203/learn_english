@@ -193,3 +193,37 @@ async def test_queue_negative_limit_is_422(client):
     await _register(client)
     r = await client.get("/api/review/queue?limit=-1")
     assert r.status_code == 422
+
+
+async def _seed_due(db, uid, cards, n):
+    now = datetime.now(timezone.utc)
+    for i, c in enumerate(cards[:n]):
+        db.add(Review(
+            user_id=uid, card_id=c.id, due=now - timedelta(hours=10 - i),
+            stability=1.0, difficulty=5.0, reps=1, lapses=0, state=2,
+            last_reviewed=now - timedelta(days=1),
+        ))
+    await db.flush()
+
+
+@pytest.mark.asyncio
+async def test_queue_due_capped_by_default(client, db_session, monkeypatch):
+    monkeypatch.setattr("app.review.queue.DEFAULT_DUE_CAP", 2)
+    _, _, cards = await _seed_book(db_session, 1, 3)
+    uid = await _register(client)
+    await _seed_due(db_session, uid, cards, 3)
+    body = (await client.get("/api/review/queue")).json()
+    assert len(body["cards"]) == 2
+    assert all(not c["is_new"] for c in body["cards"])
+    assert body["due_count"] == 3  # true backlog size, not capped
+
+
+@pytest.mark.asyncio
+async def test_queue_new_skipped_when_due_fills_limit(client, db_session):
+    _, _, cards = await _seed_book(db_session, 1, 8)
+    uid = await _register(client)
+    await _seed_due(db_session, uid, cards, 3)
+    body = (await client.get("/api/review/queue?limit=2")).json()
+    assert len(body["cards"]) == 2
+    assert all(not c["is_new"] for c in body["cards"])
+    assert body["due_count"] == 3

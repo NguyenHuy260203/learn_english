@@ -71,6 +71,11 @@ def _add_log(db, user_id, card_id, rating, now, fields, duration_ms) -> None:
 
 
 async def _grade_existing(db, user_id, review, card_id, rating, duration_ms, now) -> GradeOut:
+    # v1: no row lock here. A rare same-user double-submit of the SAME card can
+    # under-count reps by one and write two ReviewLogs; impact is analytics-only (the
+    # final FSRS state is still a valid transition). Accepted for v1 to keep the grade
+    # path lock-free on the p95<50ms hot path; revisit with an idempotency key or
+    # SELECT FOR UPDATE if it matters.
     card2, _log = apply(SCHEDULER, fsrs_card_from_review(review), rating, now)
     fields = review_fields_from_card(card2)
     for k, v in fields.items():

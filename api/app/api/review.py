@@ -2,6 +2,7 @@ from datetime import datetime, timezone
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Query
+from fsrs import State
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -52,7 +53,7 @@ async def get_counts(
     )
     learning = await db.scalar(
         select(func.count()).where(
-            Review.user_id == user.id, Review.state.in_((1, 3))
+            Review.user_id == user.id, Review.state.in_((State.Learning.value, State.Relearning.value))
         )
     )
     return CountsOut(
