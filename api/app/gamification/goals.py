@@ -43,6 +43,8 @@ async def _goal_for(db, user_id, ws) -> WeeklyGoal | None:
 
 async def complete_goal(db, user: User, goal: WeeklyGoal, now: datetime) -> None:
     """The single completion path: bonus + lazy streak. Does not commit."""
+    if goal.status != "active":
+        return
     goal.status = "completed"
     goal.completed_at = now
     bonus = settings.GOAL_COMPLETION_BONUS
