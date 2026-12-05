@@ -12,6 +12,7 @@ const BUTTONS: { rating: Rating; label: string; cls: string }[] = [
 export function GradeBar({ onGrade }: { onGrade: (rating: Rating) => void }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (e.repeat) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const t = e.target as HTMLElement | null;
       if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;

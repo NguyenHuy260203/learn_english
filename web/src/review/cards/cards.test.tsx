@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderWithProviders } from "../../test/utils";
 import type { QueueCard } from "../../api/types";
@@ -33,6 +33,13 @@ describe("cards", () => {
     expect(front).toHaveTextContent("We");
     expect(front).toHaveTextContent("daily.");
     expect(front).not.toHaveTextContent("make progress");
+    const input = screen.getByRole("textbox", { name: "Điền cụm từ" });
+    expect(front.textContent).toBe("We  daily.");
+    expect(front.firstChild!.textContent).toBe("We ");
+    expect(front.lastChild!.textContent).toBe(" daily.");
+    expect(input.parentElement).toBe(front);
+    expect(front.firstChild!.compareDocumentPosition(input) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(input.compareDocumentPosition(front.lastChild!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     await userEvent.type(screen.getByRole("textbox", { name: "Điền cụm từ" }), "Make Progress{Enter}");
     expect(screen.getByTestId("hint")).toHaveTextContent("✓ khớp");
     expect(screen.getByTestId("answer")).toHaveTextContent("make progress");
@@ -57,25 +64,51 @@ describe("cards", () => {
   });
 
   it("EnViCard: english shown; reveal vietnamese + hint; GradeBar", async () => {
-    renderWithProviders(<CardView card={enVi} onGrade={vi.fn()} />);
+    const onGrade = vi.fn();
+    renderWithProviders(<CardView card={enVi} onGrade={onGrade} />);
     expect(screen.getByTestId("front")).toHaveTextContent("Good morning");
     await userEvent.type(screen.getByRole("textbox"), "chào buổi sáng{Enter}");
     expect(screen.getByTestId("answer")).toHaveTextContent("Chào buổi sáng");
     expect(screen.getByTestId("hint")).toHaveTextContent("✓ khớp");
     expect(gradeBar()).not.toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: /Hard/ }));
+    expect(onGrade).toHaveBeenCalledWith(2);
   });
 
   it("ViEnCard: vietnamese shown; wrong english -> hint with answer", async () => {
-    renderWithProviders(<CardView card={viEn} onGrade={vi.fn()} />);
+    const onGrade = vi.fn();
+    renderWithProviders(<CardView card={viEn} onGrade={onGrade} />);
     expect(screen.getByTestId("front")).toHaveTextContent("Chào buổi sáng");
     await userEvent.type(screen.getByRole("textbox"), "Good evening{Enter}");
     expect(screen.getByTestId("answer")).toHaveTextContent("Good morning");
     expect(screen.getByTestId("hint")).toHaveTextContent("chưa khớp — đáp án: Good morning");
     expect(gradeBar()).not.toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: /Again/ }));
+    expect(onGrade).toHaveBeenCalledWith(1);
   });
 
   it("CardView: unknown template does not crash", () => {
     renderWithProviders(<CardView card={{ ...termDef, template: "zzz" }} onGrade={vi.fn()} />);
     expect(screen.getByRole("alert")).toBeInTheDocument();
+  });
+
+  it("CardView: same-template card swap remounts (no stale reveal/hint)", async () => {
+    const A = enVi;
+    const B: QueueCard = { ...enVi, card_id: "c2", payload: { english: "Thank you", vietnamese: "Cảm ơn" } };
+    const { rerender } = renderWithProviders(<CardView card={A} onGrade={vi.fn()} />);
+    await userEvent.type(screen.getByRole("textbox"), "sai{Enter}");
+    expect(screen.getByTestId("hint")).toBeInTheDocument();
+    rerender(<CardView card={B} onGrade={vi.fn()} />);
+    expect(screen.getByTestId("front")).toHaveTextContent("Thank you");
+    expect(screen.queryByTestId("hint")).toBeNull();
+    expect(gradeBar()).toBeNull();
+    expect(screen.getByRole("textbox")).toHaveValue("");
+  });
+
+  it("hint answer is click-lookup text", async () => {
+    renderWithProviders(<CardView card={viEn} onGrade={vi.fn()} />);
+    await userEvent.type(screen.getByRole("textbox"), "x{Enter}");
+    const hint = screen.getByTestId("hint");
+    expect(within(hint).getByRole("button", { name: "Good" })).toBeInTheDocument();
   });
 });

@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react";
+import { ClickableText } from "../../dictionary/ClickableText";
 import { isAcceptable } from "../tolerance";
 import { GradeBar, type Rating } from "../GradeBar";
 
@@ -34,7 +35,7 @@ export function TypedCard({
       <div className="space-y-3">
         <div data-testid="answer" className="text-lg">{revealedView}</div>
         <p data-testid="hint" className={ok ? "text-green-700" : "text-red-700"}>
-          {ok ? "✓ khớp" : `chưa khớp — đáp án: ${expected}`}
+          {ok ? "✓ khớp" : (<>chưa khớp — đáp án: <ClickableText text={expected} /></>)}
         </p>
         <GradeBar onGrade={onGrade} />
       </div>
