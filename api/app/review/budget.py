@@ -1,3 +1,4 @@
+from datetime import datetime
 from uuid import UUID
 
 import sqlalchemy as sa
@@ -9,7 +10,7 @@ from app.review.clock import day_window_utc
 
 
 async def new_introduced_today(
-    db: AsyncSession, user_id: UUID, now, tz_name: str
+    db: AsyncSession, user_id: UUID, now: datetime, tz_name: str
 ) -> int:
     """Cards whose first-ever ReviewLog falls in today's local window."""
     start, end = day_window_utc(now, tz_name)
@@ -27,6 +28,6 @@ async def new_introduced_today(
     return int(await db.scalar(stmt) or 0)
 
 
-async def remaining_new_today(db: AsyncSession, user, now) -> int:
+async def remaining_new_today(db: AsyncSession, user, now: datetime) -> int:
     introduced = await new_introduced_today(db, user.id, now, settings.TZ)
     return max(0, settings.NEW_PER_DAY[user.pace] - introduced)

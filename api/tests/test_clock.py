@@ -1,3 +1,4 @@
+import pytest
 from datetime import date, datetime, timedelta, timezone
 
 from app.review.clock import day_window_utc, local_today
@@ -33,3 +34,21 @@ def test_local_today():
     assert local_today(_utc_from_local(2026, 3, 15, 23, 30), TZ) == date(2026, 3, 15)
     # 17:30Z on 14th is already 15th locally
     assert local_today(datetime(2026, 3, 14, 17, 30, tzinfo=UTC), TZ) == date(2026, 3, 15)
+
+
+def test_naive_datetime_rejected():
+    naive = datetime(2026, 3, 15, 12, 0)
+    with pytest.raises(ValueError):
+        day_window_utc(naive, TZ)
+    with pytest.raises(ValueError):
+        local_today(naive, TZ)
+
+
+def test_window_end_instant_is_exclusive():
+    start, end = day_window_utc(_utc_from_local(2026, 3, 15, 12, 0), TZ)
+    assert end == datetime(2026, 3, 15, 17, 0, tzinfo=UTC)
+    nstart, nend = day_window_utc(end, TZ)
+    assert nstart == end
+    assert nend - nstart == timedelta(hours=24)
+    # one microsecond before end is still the old window
+    assert day_window_utc(end - timedelta(microseconds=1), TZ) == (start, end)

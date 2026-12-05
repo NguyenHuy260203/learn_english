@@ -6,6 +6,7 @@ from app.models.book import Book, Section
 from app.models.item import Card, Item
 from app.models.review import ReviewLog
 from app.models.user import User
+from app.review.clock import day_window_utc
 from app.review.budget import new_introduced_today, remaining_new_today
 
 TZ = "Asia/Ho_Chi_Minh"
@@ -65,6 +66,7 @@ async def test_other_users_not_counted(db_session):
     db_session.add(_log(user, a, TODAY_LATE))
     await db_session.flush()
     assert await new_introduced_today(db_session, other.id, NOW, TZ) == 0
+    assert await new_introduced_today(db_session, user.id, NOW, TZ) == 1
 
 
 async def test_remaining_new_today(db_session):
@@ -81,3 +83,16 @@ async def test_remaining_floors_at_zero(db_session):
     await db_session.flush()
     assert await new_introduced_today(db_session, user.id, NOW, TZ) == 12
     assert await remaining_new_today(db_session, user, NOW) == 0
+
+
+async def test_window_boundaries_start_inclusive_end_exclusive(db_session):
+    user, (at_start, at_end, just_before_end) = await _seed(db_session, 3)
+    start, end = day_window_utc(NOW, TZ)
+    db_session.add_all([
+        _log(user, at_start, start),
+        _log(user, at_end, end),
+        _log(user, just_before_end, end - timedelta(microseconds=1)),
+    ])
+    await db_session.flush()
+    # start and just-before-end count; exactly-end belongs to tomorrow
+    assert await new_introduced_today(db_session, user.id, NOW, TZ) == 2
