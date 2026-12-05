@@ -1,3 +1,5 @@
+import logging
+
 from fastapi import APIRouter, FastAPI
 from starlette.middleware.sessions import SessionMiddleware
 
@@ -41,7 +43,7 @@ def create_app() -> FastAPI:
     try:
         warm_lemmatizer()
     except Exception:  # never block startup on a warm-up failure
-        pass
+        logging.getLogger(__name__).warning("lemmatizer warm-up failed at startup", exc_info=True)
     return app
 
 

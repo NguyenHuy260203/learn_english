@@ -21,7 +21,7 @@ def normalize_query(raw: str) -> str:
 
 
 def fallback_url(word: str) -> str:
-    return OXFORD_BASE + urllib.parse.quote(word)
+    return OXFORD_BASE + urllib.parse.quote(word, safe="")
 
 
 def _to_entry(row: Dictionary) -> DictEntry:

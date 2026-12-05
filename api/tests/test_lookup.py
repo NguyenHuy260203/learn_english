@@ -116,3 +116,7 @@ def test_normalize_query():
 
 def test_fallback_url_encodes():
     assert fallback_url("give up").endswith("/give%20up")
+
+
+def test_fallback_url_encodes_slash():
+    assert fallback_url("24/7").endswith("/24%2F7")

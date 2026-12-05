@@ -1,5 +1,7 @@
 """English lemmatization helper for dictionary lookups (simplemma)."""
 
+import logging
+
 import simplemma
 
 
@@ -16,4 +18,4 @@ def warm_lemmatizer() -> None:
     try:
         lemmatize("running")
     except Exception:
-        pass
+        logging.getLogger(__name__).warning("lemmatizer warm-up failed", exc_info=True)

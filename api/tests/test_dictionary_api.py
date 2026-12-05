@@ -63,6 +63,13 @@ async def test_lookup_requires_q(client):
 
 
 @pytest.mark.asyncio
+async def test_lookup_rejects_empty_q(client):
+    await _register(client)
+    r = await client.get("/api/dictionary/lookup", params={"q": ""})
+    assert r.status_code == 422
+
+
+@pytest.mark.asyncio
 async def test_lookup_rejects_overlong_q(client):
     await _register(client)
     r = await client.get("/api/dictionary/lookup", params={"q": "a" * 101})

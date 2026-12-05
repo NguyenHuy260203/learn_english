@@ -8,10 +8,9 @@ from app.schemas.dictionary import LookupOut
 router = APIRouter(prefix="/dictionary", tags=["dictionary"])
 
 
-@router.get("/lookup", response_model=LookupOut)
+@router.get("/lookup", response_model=LookupOut, dependencies=[Depends(get_current_user)])
 async def lookup(
     q: str = Query(..., min_length=1, max_length=100),
-    user=Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> LookupOut:
     return await lookup_word(db, q)
