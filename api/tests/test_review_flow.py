@@ -3,7 +3,8 @@ import uuid
 from datetime import datetime, timedelta, timezone
 
 import pytest
-from sqlalchemy import update
+from httpx import ASGITransport, AsyncClient
+from sqlalchemy import select, update
 
 from app.config import settings
 from app.models.book import Book, Section
@@ -11,6 +12,7 @@ from app.models.item import Card, Item
 from app.models.review import Review
 
 PW = "correct-horse-battery"
+EXPECTED_NEW = settings.NEW_PER_DAY["standard"]
 
 
 async def _register(client):
@@ -48,17 +50,16 @@ async def _seed(db, n):
 
 @pytest.mark.asyncio
 async def test_full_review_loop(client, db_session):
-    assert settings.NEW_PER_DAY["standard"] == 10
-    slug, _ = await _seed(db_session, 10)
+    slug, _ = await _seed(db_session, EXPECTED_NEW)
     await _register(client)
 
     c = (await client.get("/api/review/counts")).json()
-    assert c["new_remaining_today"] == 10
+    assert c["new_remaining_today"] == EXPECTED_NEW
     assert c["due_now"] == 0
     assert c["learning"] == 0
 
     q = (await client.get(f"/api/review/queue?book={slug}")).json()
-    assert len(q["cards"]) == 10
+    assert len(q["cards"]) == EXPECTED_NEW
     assert all(card["is_new"] is True for card in q["cards"])
     assert q["due_count"] == 0
 
@@ -75,16 +76,15 @@ async def test_full_review_loop(client, db_session):
     c = (await client.get("/api/review/counts")).json()
     assert c["new_remaining_today"] == 0
     assert c["due_now"] == 0
-    assert c["learning"] == 10
+    assert c["learning"] == EXPECTED_NEW
 
     q = (await client.get(f"/api/review/queue?book={slug}")).json()
-    assert [x for x in q["cards"] if x["is_new"]] == []
     assert q["cards"] == []
     assert q["due_count"] == 0
 
 
 @pytest.mark.asyncio
-async def test_scheduling_persists(client, db_session):
+async def test_due_persists_and_resurfaces_after_reschedule(client, db_session):
     slug, [card] = await _seed(db_session, 1)
     uid = await _register(client)
 
@@ -92,6 +92,12 @@ async def test_scheduling_persists(client, db_session):
         "/api/review/grade", json={"card_id": str(card.id), "rating": 3}
     )
     assert r.status_code == 200
+    body = r.json()
+    row = (await db_session.execute(
+        select(Review).where(Review.user_id == uid, Review.card_id == card.id)
+    )).scalar_one()
+    assert row.due == datetime.fromisoformat(body["due"])
+    assert row.due > datetime.now(timezone.utc)
     q = (await client.get(f"/api/review/queue?book={slug}")).json()
     assert q["cards"] == []
 
@@ -111,8 +117,6 @@ async def test_scheduling_persists(client, db_session):
 
 @pytest.mark.asyncio
 async def test_counts_user_isolation(client, db_session, app):
-    from httpx import ASGITransport, AsyncClient
-
     _, [card] = await _seed(db_session, 1)
     await _register(client)  # user A
 
