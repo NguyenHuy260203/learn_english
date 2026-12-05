@@ -1,6 +1,7 @@
 import pytest
 from app.models import Dictionary
-from app.dictionary.lookup import lookup_word, normalize_query, fallback_url
+from app.dictionary.lemma import lemmatize
+from app.dictionary.lookup import OXFORD_BASE, lookup_word, normalize_query, fallback_url
 
 
 async def _seed(db, word, **kw):
@@ -25,10 +26,50 @@ async def test_lemma_hit(db_session):
 
 @pytest.mark.asyncio
 async def test_exact_wins_over_lemma(db_session):
-    # "worse" is its own row; simplemma would wrongly lemmatize it to "wrong".
-    await _seed(db_session, "worse", pos="adjective")
+    # simplemma maps "worse" -> "wrong"; both rows exist, exact must win.
+    assert lemmatize("worse") != "worse"
+    await _seed(db_session, "worse", pos="adjective", definitions=["comparative of bad"])
+    await _seed(db_session, "wrong", pos="adjective", definitions=["incorrect"])
     out = await lookup_word(db_session, "worse")
-    assert out.found and out.matched_via == "exact" and out.entry.word == "worse"
+    assert out.found and out.matched_via == "exact"
+    assert out.entry.word == "worse"
+
+
+@pytest.mark.asyncio
+async def test_lemma_absent_returns_not_found(db_session):
+    assert lemmatize("runnings") != "runnings"
+    out = await lookup_word(db_session, "runnings")
+    assert out.found is False and out.matched_via == "none" and out.entry is None
+
+
+def _count_gets(db_session, monkeypatch):
+    calls = []
+    orig = db_session.get
+
+    async def wrapped(*a, **kw):
+        calls.append(a)
+        return await orig(*a, **kw)
+
+    monkeypatch.setattr(db_session, "get", wrapped)
+    return calls
+
+
+@pytest.mark.asyncio
+async def test_lemma_query_skipped_when_lemma_equals_query(db_session, monkeypatch):
+    assert lemmatize("zzzznotaword") == "zzzznotaword"
+    calls = _count_gets(db_session, monkeypatch)
+    out = await lookup_word(db_session, "zzzznotaword")
+    assert out.found is False
+    assert len(calls) == 1
+
+
+@pytest.mark.asyncio
+async def test_lemma_query_runs_when_lemma_differs(db_session, monkeypatch):
+    assert lemmatize("runnings") != "runnings"
+    calls = _count_gets(db_session, monkeypatch)
+    out = await lookup_word(db_session, "runnings")
+    assert out.found is False
+    assert len(calls) == 2
 
 
 @pytest.mark.asyncio
@@ -58,6 +99,7 @@ async def test_empty_query_no_crash(db_session):
     out = await lookup_word(db_session, "...")
     assert out.found is False and out.query == "" and out.entry is None
     assert out.matched_via == "none"
+    assert out.fallback_url == OXFORD_BASE
 
 
 @pytest.mark.asyncio
