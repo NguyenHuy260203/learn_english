@@ -1,0 +1,130 @@
+import uuid
+from datetime import datetime, timedelta, timezone
+
+import pytest
+
+from app.models.book import Book, Section
+from app.models.item import Card, Item
+from app.models.review import Review, ReviewLog
+
+PW = "correct-horse-battery"
+
+
+async def _register(client):
+    r = await client.post(
+        "/api/auth/register",
+        json={"email": f"{uuid.uuid4()}@example.com", "password": PW},
+    )
+    assert r.status_code == 201
+    return uuid.UUID(r.json()["id"])
+
+
+async def _seed_book(db, order, n_items, track="collocation"):
+    book = Book(
+        id=uuid.uuid4(), slug=f"b-{uuid.uuid4()}", title="B", track=track,
+        grouping_label="Unit", importer="x", source_file="x", order=order,
+    )
+    sec = Section(id=uuid.uuid4(), book_id=book.id, order=1, label="Unit 1", title="U")
+    db.add_all([book, sec])
+    await db.flush()
+    cards = []
+    for i in range(n_items):
+        item = Item(
+            id=uuid.uuid4(), book_id=book.id, section_id=sec.id, order=i,
+            kind="word", term=f"{book.slug}-t{i}", payload={"definition_vi": f"d{i}"},
+        )
+        db.add(item)
+        await db.flush()
+        card = Card(id=uuid.uuid4(), item_id=item.id, template="term", order=0)
+        db.add(card)
+        cards.append(card)
+    await db.flush()
+    return book, sec, cards
+
+
+@pytest.mark.asyncio
+async def test_queue_requires_auth(client):
+    r = await client.get("/api/review/queue")
+    assert r.status_code == 401
+
+
+@pytest.mark.asyncio
+async def test_queue_new_user_gets_pace_new_cards(client, db_session):
+    book, _, cards = await _seed_book(db_session, 1, 12)
+    await _register(client)
+    r = await client.get("/api/review/queue")
+    assert r.status_code == 200
+    body = r.json()
+    assert body["new_remaining"] == 10
+    assert body["due_count"] == 0
+    new = [c for c in body["cards"] if c["is_new"]]
+    assert len(new) == 10
+    assert body["cards"][0]["card_id"] == str(cards[0].id)
+    assert body["cards"][0]["due"] is None
+    assert body["cards"][0]["track"] == "collocation"
+    assert body["cards"][0]["payload"] == {"definition_vi": "d0"}
+
+
+@pytest.mark.asyncio
+async def test_queue_scope_by_book(client, db_session):
+    a, _, _ = await _seed_book(db_session, 1, 3)
+    b, _, _ = await _seed_book(db_session, 2, 3, track="sentence")
+    await _register(client)
+    r = await client.get(f"/api/review/queue?book={b.slug}")
+    assert r.status_code == 200
+    cards = r.json()["cards"]
+    assert len(cards) == 3
+    assert all(c["term"].startswith(b.slug) for c in cards)
+    assert all(c["track"] == "sentence" for c in cards)
+
+
+@pytest.mark.asyncio
+async def test_queue_scope_by_section_and_limit(client, db_session):
+    _, sec, _ = await _seed_book(db_session, 1, 4)
+    await _seed_book(db_session, 2, 4)
+    await _register(client)
+    r = await client.get(f"/api/review/queue?section={sec.id}&limit=2")
+    cards = r.json()["cards"]
+    assert len(cards) == 2
+
+
+@pytest.mark.asyncio
+async def test_queue_due_after_seeded_review(client, db_session):
+    _, _, cards = await _seed_book(db_session, 1, 3)
+    uid = await _register(client)
+    now = datetime.now(timezone.utc)
+    db_session.add(Review(
+        user_id=uid, card_id=cards[2].id, due=now - timedelta(hours=1),
+        stability=1.0, difficulty=5.0, reps=1, lapses=0, state=2,
+        last_reviewed=now - timedelta(days=1),
+    ))
+    await db_session.flush()
+    r = await client.get("/api/review/queue")
+    body = r.json()
+    assert body["due_count"] == 1
+    first = body["cards"][0]
+    assert first["card_id"] == str(cards[2].id)
+    assert first["is_new"] is False
+    assert first["due"] is not None
+    # the reviewed card is not also served as new
+    new_ids = [c["card_id"] for c in body["cards"] if c["is_new"]]
+    assert str(cards[2].id) not in new_ids
+    assert len(new_ids) == 2
+
+
+@pytest.mark.asyncio
+async def test_queue_respects_new_budget(client, db_session):
+    _, _, cards = await _seed_book(db_session, 1, 15)
+    uid = await _register(client)
+    now = datetime.now(timezone.utc)
+    # 8 cards introduced today -> remaining 2 (they have no Review row, so
+    # they stay "new"; only the budget matters here)
+    for c in cards[:8]:
+        db_session.add(ReviewLog(
+            id=uuid.uuid4(), user_id=uid, card_id=c.id, rating=3, reviewed_at=now
+        ))
+    await db_session.flush()
+    r = await client.get("/api/review/queue")
+    body = r.json()
+    assert body["new_remaining"] == 2
+    assert len([c for c in body["cards"] if c["is_new"]]) == 2
