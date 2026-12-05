@@ -5,6 +5,7 @@ from fastapi import HTTPException
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.gamification.service import award_new_card
 from app.models.item import Card
 from app.models.review import Review, ReviewLog
 from app.review.fsrs import (
@@ -38,6 +39,11 @@ async def grade_card(
         db.add(Review(user_id=user_id, card_id=card_id, reps=reps, lapses=lapses, **fields))
         _add_log(db, user_id, card_id, rating, now, fields, duration_ms)
         try:
+            # Adds a goal lookup + scope join to the new-card grade path only (new cards are
+            # day-capped); accepted for v1. Inside the try: award's queries autoflush the
+            # Review insert, so a concurrent-insert IntegrityError can surface here too.
+            # Atomic with the Review insert (single commit).
+            await award_new_card(db, user, card_id, now)
             await db.commit()
         except IntegrityError:
             # Concurrent first grade inserted the row already: fall back to UPDATE.
