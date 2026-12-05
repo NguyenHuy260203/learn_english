@@ -11,7 +11,9 @@ from app.review.budget import remaining_new_today
 from app.schemas.review import QueueCard, QueueOut
 
 
-def _to_card(card: Card, item: Item, book: Book, *, is_new: bool, due: datetime | None):
+def _to_card(
+    card: Card, item: Item, book: Book, *, is_new: bool, due: datetime | None
+) -> QueueCard:
     return QueueCard(
         card_id=card.id,
         item_id=item.id,
@@ -53,12 +55,27 @@ async def build_queue(
     )
 
     # Due: any FSRS state, soonest first (scope filters apply here too).
+    due_filter = sa.and_(Review.card_id == Card.id, Review.user_id == user.id)
+    count_stmt = scoped(
+        sa.select(sa.func.count())
+        .select_from(Card)
+        .join(Item, Card.item_id == Item.id)
+        .join(Section, Item.section_id == Section.id)
+        .join(Book, Section.book_id == Book.id)
+        .join(Review, due_filter)
+        .where(Review.due <= now)
+    )
+    due_count = int(await db.scalar(count_stmt) or 0)
+
     due_stmt = scoped(
         base.add_columns(Review.due)
-        .join(Review, sa.and_(Review.card_id == Card.id, Review.user_id == user.id))
+        .join(Review, due_filter)
         .where(Review.due <= now)
-        .order_by(Review.due)
+        .order_by(Review.due, Card.id)
     )
+    # limit=None loads every due row (unbounded); acceptable for now.
+    if limit is not None:
+        due_stmt = due_stmt.limit(limit)
     due_rows = (await db.execute(due_stmt)).all()
     due_cards = [
         _to_card(c, i, b, is_new=False, due=d) for c, i, b, d in due_rows
@@ -73,7 +90,7 @@ async def build_queue(
                     Review.card_id == Card.id, Review.user_id == user.id
                 )
             )
-            .order_by(Book.order, Section.order, Item.order, Card.order)
+            .order_by(Book.order, Section.order, Item.order, Card.order, Card.id)
             .limit(budget)
         )
         new_rows = (await db.execute(new_stmt)).all()
@@ -82,4 +99,4 @@ async def build_queue(
     cards = due_cards + new_cards
     if limit is not None:
         cards = cards[: max(0, limit)]
-    return QueueOut(cards=cards, due_count=len(due_cards), new_remaining=budget)
+    return QueueOut(cards=cards, due_count=due_count, new_remaining=budget)

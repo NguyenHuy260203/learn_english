@@ -1,7 +1,7 @@
 from datetime import datetime, timezone
 from uuid import UUID
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Query
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import get_current_user, get_db
@@ -15,7 +15,7 @@ router = APIRouter(prefix="/review", tags=["review"])
 async def get_queue(
     book: str | None = None,
     section: UUID | None = None,
-    limit: int | None = None,
+    limit: int | None = Query(None, ge=0),
     user=Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> QueueOut:

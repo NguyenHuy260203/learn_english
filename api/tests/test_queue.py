@@ -128,3 +128,68 @@ async def test_queue_respects_new_budget(client, db_session):
     body = r.json()
     assert body["new_remaining"] == 2
     assert len([c for c in body["cards"] if c["is_new"]]) == 2
+
+
+@pytest.mark.asyncio
+async def test_queue_user_isolation(client, db_session):
+    from app.models.user import User
+
+    _, _, cards = await _seed_book(db_session, 1, 1)
+    x = cards[0]
+    await _register(client)  # user A
+    other = User(
+        id=uuid.uuid4(), email=f"{uuid.uuid4()}@x.io", password_hash="x", pace="standard"
+    )
+    db_session.add(other)
+    await db_session.flush()
+    now = datetime.now(timezone.utc)
+    db_session.add(Review(
+        user_id=other.id, card_id=x.id, due=now - timedelta(hours=1),
+        stability=1.0, difficulty=5.0, reps=1, lapses=0, state=2,
+        last_reviewed=now - timedelta(days=1),
+    ))
+    await db_session.flush()
+    body = (await client.get("/api/review/queue")).json()
+    assert body["due_count"] == 0
+    assert [(c["card_id"], c["is_new"]) for c in body["cards"]] == [(str(x.id), True)]
+
+
+@pytest.mark.asyncio
+async def test_queue_budget_zero_serves_no_new(client, db_session):
+    _, _, cards = await _seed_book(db_session, 1, 12)
+    uid = await _register(client)
+    now = datetime.now(timezone.utc)
+    for c in cards[:10]:
+        db_session.add(ReviewLog(
+            id=uuid.uuid4(), user_id=uid, card_id=c.id, rating=3, reviewed_at=now
+        ))
+    await db_session.flush()
+    body = (await client.get("/api/review/queue")).json()
+    assert body["new_remaining"] == 0
+    assert body["cards"] == []
+
+
+@pytest.mark.asyncio
+async def test_queue_limit_truncates_due(client, db_session):
+    _, _, cards = await _seed_book(db_session, 1, 6)
+    uid = await _register(client)
+    now = datetime.now(timezone.utc)
+    for i, c in enumerate(cards[:4]):
+        db_session.add(Review(
+            user_id=uid, card_id=c.id, due=now - timedelta(hours=10 - i),
+            stability=1.0, difficulty=5.0, reps=1, lapses=0, state=2,
+            last_reviewed=now - timedelta(days=1),
+        ))
+    await db_session.flush()
+    body = (await client.get("/api/review/queue?limit=2")).json()
+    assert body["due_count"] == 4
+    assert len(body["cards"]) == 2
+    assert all(not c["is_new"] for c in body["cards"])
+    assert [c["card_id"] for c in body["cards"]] == [str(cards[0].id), str(cards[1].id)]
+
+
+@pytest.mark.asyncio
+async def test_queue_negative_limit_is_422(client):
+    await _register(client)
+    r = await client.get("/api/review/queue?limit=-1")
+    assert r.status_code == 422
