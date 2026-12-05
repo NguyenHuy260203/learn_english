@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router-dom";
 import { useGrade, useQueue } from "../api/hooks";
 import { CardView } from "../review/CardView";
@@ -14,19 +15,17 @@ export default function Review() {
   const [params] = useSearchParams();
   const book = params.get("book") ?? undefined;
   const section = params.get("section") ?? undefined;
+  const queryClient = useQueryClient();
+  // Resume: drop any cached queue BEFORE useQueue subscribes (staleTime is Infinity), so a
+  // second visit never renders a stale, already-graded card; it shows loading until the
+  // fresh fetch lands. Lazy initializer = runs once, before the first render commits.
+  useState(() => queryClient.removeQueries({ queryKey: ["queue"] }));
   const { data, isPending, isError, refetch } = useQueue({ book, section });
   const grade = useGrade().mutate;
   const [index, setIndex] = useState(0);
   const [saveFailed, setSaveFailed] = useState(false);
 
-  // Resume: always fetch a fresh queue on open (staleTime is Infinity), so cards
-  // graded in a previous session are no longer due/new and drop out.
-  useEffect(() => {
-    void refetch();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  // A refetch can replace the card list; restart from the top of the new queue.
+  // A new queue can replace the card list; restart from the top of the new queue.
   const cards = data?.cards;
   useEffect(() => {
     setIndex(0);
@@ -65,7 +64,7 @@ export default function Review() {
 
   const notice = saveFailed && (
     <p role="status" className="rounded bg-yellow-50 p-2 text-sm text-yellow-800">
-      Chưa lưu được điểm — sẽ thử lại
+      Chưa lưu được điểm — thẻ sẽ ôn lại sau
     </p>
   );
 

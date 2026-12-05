@@ -1,6 +1,10 @@
-import { screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
+import { QueryClientProvider } from "@tanstack/react-query";
+import { MemoryRouter } from "react-router-dom";
+import { createQueryClient } from "../api/queryClient";
+import Review from "./Review";
 import userEvent from "@testing-library/user-event";
-import { http, HttpResponse } from "msw";
+import { delay, http, HttpResponse } from "msw";
 import { server } from "../test/server";
 import { renderRoute } from "../test/utils";
 import type { QueueCard, QueueOut } from "../api/types";
@@ -108,4 +112,42 @@ test("a failing grade still advances and shows a non-blocking notice", async () 
   expect(await screen.findByText("beta")).toBeInTheDocument();
   expect(screen.getByText("2/2")).toBeInTheDocument();
   expect(await screen.findByText(/Chưa lưu được điểm/)).toBeInTheDocument();
+});
+
+test("resume: a cached stale queue is dropped on open, never shown", async () => {
+  const client = createQueryClient();
+  client.setQueryData(["queue", { book: undefined, section: undefined }], queue([mk("old", "stale-card")], 0));
+  server.use(me, http.get("/api/review/queue", () => HttpResponse.json(queue([mk("new", "fresh-card")]))));
+  render(
+    <QueryClientProvider client={client}>
+      <MemoryRouter initialEntries={["/review"]}>
+        <Review />
+      </MemoryRouter>
+    </QueryClientProvider>,
+  );
+  expect(screen.queryByText("stale-card")).not.toBeInTheDocument();
+  expect(screen.getByText("Đang tải thẻ…")).toBeInTheDocument();
+  expect(await screen.findByText("fresh-card")).toBeInTheDocument();
+  expect(screen.queryByText("stale-card")).not.toBeInTheDocument();
+});
+
+test("shows a loading placeholder while the queue is fetching", async () => {
+  server.use(
+    me,
+    http.get("/api/review/queue", async () => {
+      await delay(150);
+      return HttpResponse.json(two);
+    }),
+  );
+  renderRoute("/review");
+  expect(await screen.findByText("Đang tải thẻ…")).toBeInTheDocument();
+  expect(await screen.findByText("alpha")).toBeInTheDocument();
+});
+
+test("a queue error shows a message with retry and home link", async () => {
+  server.use(me, http.get("/api/review/queue", () => HttpResponse.json({ detail: "x" }, { status: 500 })));
+  renderRoute("/review");
+  expect(await screen.findByText("Không tải được thẻ.")).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Thử lại" })).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: /Về trang chủ/ })).toHaveAttribute("href", "/");
 });
