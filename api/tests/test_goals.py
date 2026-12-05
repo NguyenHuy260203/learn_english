@@ -97,6 +97,26 @@ async def test_malformed_scope_ref_422(db_session, st, ref):
     assert e.value.status_code == 422
 
 
+async def test_scope_ref_uuid_canonicalized(db_session):
+    u = await _user(db_session)
+    bid = uuid.uuid4()
+    out = await set_weekly_goal(db_session, u, NOW, _in(5, {"book_id": str(bid).upper()}, "book"))
+    assert out.scope_ref["book_id"] == str(bid)
+    g = (await db_session.execute(sa.select(WeeklyGoal).where(WeeklyGoal.user_id == u.id))).scalar_one()
+    assert g.scope_ref["book_id"] == str(bid)
+
+
+async def test_cardset_canonicalized_and_rejects_non_uuid(db_session):
+    u = await _user(db_session)
+    cid = uuid.uuid4()
+    out = await set_weekly_goal(db_session, u, NOW, _in(5, {"card_ids": [cid.hex]}, "cardset"))
+    assert out.scope_ref["card_ids"] == [str(cid)]
+    u2 = await _user(db_session)
+    with pytest.raises(HTTPException) as e:
+        await set_weekly_goal(db_session, u2, NOW, _in(5, {"card_ids": ["not-a-uuid"]}, "cardset"))
+    assert e.value.status_code == 422
+
+
 async def test_cardset_valid(db_session):
     u = await _user(db_session)
     out = await set_weekly_goal(db_session, u, NOW, _in(5, {"card_ids": [BID]}, "cardset"))

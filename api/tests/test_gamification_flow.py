@@ -115,7 +115,9 @@ async def test_regrade_same_card_is_idempotent(client, db_session):
 @pytest.mark.asyncio
 async def test_current_requires_auth(client):
     assert (await client.get("/api/goals/current")).status_code == 401
-    assert (await client.post("/api/goals", json={})).status_code == 401
+    body = {"scope_type": "book", "scope_ref": {"book_id": str(uuid.uuid4())},
+            "target_new_cards": 5}
+    assert (await client.post("/api/goals", json=body)).status_code == 401
 
 
 @pytest.mark.asyncio

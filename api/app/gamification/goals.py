@@ -22,16 +22,25 @@ def _is_uuid(v: object) -> bool:
     return True
 
 
-def _validate_scope_ref(scope_type: str, ref: dict) -> None:
+def _validate_scope_ref(scope_type: str, ref: dict) -> dict:
+    """Validate and return a canonical copy (UUIDs lowercase-hyphenated)."""
+    out = dict(ref)
     if scope_type == "book":
         ok = _is_uuid(ref.get("book_id"))
+        if ok:
+            out["book_id"] = str(uuid.UUID(ref["book_id"]))
     elif scope_type == "section":
         ok = _is_uuid(ref.get("section_id"))
+        if ok:
+            out["section_id"] = str(uuid.UUID(ref["section_id"]))
     else:  # cardset
         ids = ref.get("card_ids")
-        ok = isinstance(ids, list) and all(isinstance(i, str) for i in ids)
+        ok = isinstance(ids, list) and all(_is_uuid(i) for i in ids)
+        if ok:
+            out["card_ids"] = [str(uuid.UUID(i)) for i in ids]
     if not ok:
         raise HTTPException(422, f"invalid scope_ref for scope_type '{scope_type}'")
+    return out
 
 
 async def _goal_for(db, user_id, ws) -> WeeklyGoal | None:
@@ -69,16 +78,16 @@ async def complete_goal(db, user: User, goal: WeeklyGoal, now: datetime) -> None
     if streak_points > 0:
         db.add(PointEvent(id=uuid.uuid4(), user_id=user.id, type="streak",
                           points=streak_points))
-    user.points_total += bonus + max(streak_points, 0)
+    user.points_total += bonus + streak_points
 
 
 async def set_weekly_goal(db, user: User, now: datetime, data: GoalIn) -> GoalOut:
-    _validate_scope_ref(data.scope_type, data.scope_ref)
+    scope_ref = _validate_scope_ref(data.scope_type, data.scope_ref)
     ws = week_start_for(now, settings.TZ)
     goal = await _goal_for(db, user.id, ws)
     if goal is None:
         goal = WeeklyGoal(id=uuid.uuid4(), user_id=user.id, week_start=ws,
-                          scope_type=data.scope_type, scope_ref=data.scope_ref,
+                          scope_type=data.scope_type, scope_ref=scope_ref,
                           target_new_cards=data.target_new_cards,
                           achieved_new_cards=0, status="active")
         db.add(goal)
@@ -86,7 +95,7 @@ async def set_weekly_goal(db, user: User, now: datetime, data: GoalIn) -> GoalOu
         raise HTTPException(409, "goal already completed")
     else:
         goal.scope_type = data.scope_type
-        goal.scope_ref = data.scope_ref
+        goal.scope_ref = scope_ref
         goal.target_new_cards = data.target_new_cards
     if goal.achieved_new_cards >= goal.target_new_cards:
         await complete_goal(db, user, goal, now)
@@ -101,6 +110,8 @@ async def get_current_state(db, user: User, now: datetime) -> CurrentStateOut:
     if streak is None:
         s_out = StreakOut(current_weeks=0, best_weeks=0, active=False)
     else:
+        # current_weeks is the last-known length; it can be stale after a broken
+        # streak (resets only on next completion). Treat as live only if active.
         last = streak.last_completed_week
         s_out = StreakOut(
             current_weeks=streak.current_weeks, best_weeks=streak.best_weeks,
