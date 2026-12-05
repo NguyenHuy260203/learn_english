@@ -14,6 +14,8 @@ class Settings(BaseSettings):
     SECRET_KEY: str = DEV_SECRET_KEY
     SESSION_HTTPS_ONLY: bool = False
     TZ: str = "Asia/Ho_Chi_Minh"
+    AUTH_RATELIMIT_MAX: int = 10
+    AUTH_RATELIMIT_WINDOW_SEC: int = 60
     NEW_PER_DAY: dict[str, int] = {"chill": 5, "standard": 10, "hardcore": 20}
 
     @model_validator(mode="after")

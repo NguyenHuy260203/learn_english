@@ -101,3 +101,13 @@ async def client(app):
         transport=httpx.ASGITransport(app=app), base_url="http://test"
     ) as c:
         yield c
+
+
+@pytest.fixture(autouse=True)
+def _reset_auth_ratelimit():
+    """Keep the in-process auth limiter from leaking counts across tests."""
+    from app.api import ratelimit
+
+    ratelimit.reset()
+    yield
+    ratelimit.reset()

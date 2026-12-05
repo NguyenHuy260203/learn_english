@@ -60,6 +60,7 @@ async def test_login_success(client):
     assert r.status_code == 200
     assert r.json()["email"] == "user@example.com"
     assert r.json()["onboarded"] is False
+    assert "session" in r.cookies or "session=" in r.headers.get("set-cookie", "")
 
 
 @pytest.mark.asyncio
@@ -81,3 +82,43 @@ async def test_logout_204(client):
     r = await client.post("/api/auth/logout")
     assert r.status_code == 204
     assert r.content == b""
+
+
+@pytest.mark.asyncio
+async def test_register_duplicate_integrity_race_409(client, db_session, monkeypatch):
+    """Forces the commit-time IntegrityError backstop (pre-check blinded).
+
+    Covers: unique violation at commit -> rollback -> 409 (not 500), and the
+    shared session stays usable. Does NOT cover a true concurrent race between
+    two connections (the shared savepoint session serialises everything).
+    """
+    from app.models.user import User as U
+    import uuid
+
+    db_session.add(
+        U(id=uuid.uuid4(), email="race@example.com", password_hash="x",
+          pace="standard", onboarded=False)
+    )
+    await db_session.flush()
+
+    real_execute = db_session.execute
+    calls = {"n": 0}
+
+    class _Empty:
+        def first(self):
+            return None
+
+    async def blind_execute(stmt, *a, **kw):
+        if calls["n"] == 0:  # the register pre-check SELECT
+            calls["n"] += 1
+            return _Empty()
+        return await real_execute(stmt, *a, **kw)
+
+    monkeypatch.setattr(db_session, "execute", blind_execute)
+    r = await _register(client, "race@example.com")
+    assert r.status_code == 409
+    assert r.json() == {"detail": "Email already registered"}
+    assert calls["n"] == 1  # pre-check really was bypassed
+
+    monkeypatch.setattr(db_session, "execute", real_execute)
+    assert (await _register(client, "after@example.com")).status_code == 201
