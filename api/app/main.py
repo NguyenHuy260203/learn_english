@@ -8,11 +8,18 @@ from app.config import settings
 
 def create_app() -> FastAPI:
     app = FastAPI(title="IELTS Phrase Trainer")
+    # Sessions are stateless signed cookies (no server-side store): logout clears
+    # only the caller's own cookie, and a captured cookie stays valid until
+    # max_age expires. No server-side "log out everywhere" in v1.
+    # CSRF (accepted v1 decision): relies on SameSite=Lax cookies (same-origin PWA,
+    # one nginx origin); no CSRF token yet - revisit when money/goal-mutating
+    # endpoints are added.
     app.add_middleware(
         SessionMiddleware,
         secret_key=settings.SECRET_KEY,
         https_only=settings.SESSION_HTTPS_ONLY,
         same_site="lax",
+        max_age=settings.SESSION_MAX_AGE,
     )
 
     api = APIRouter(prefix="/api")

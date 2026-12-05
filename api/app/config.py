@@ -13,6 +13,7 @@ class Settings(BaseSettings):
     TEST_DATABASE_URL: str = "postgresql+asyncpg://ielts:ielts@localhost:55432/ielts_test"
     SECRET_KEY: str = DEV_SECRET_KEY
     SESSION_HTTPS_ONLY: bool = False
+    SESSION_MAX_AGE: int = 604800  # 7 days, seconds
     TZ: str = "Asia/Ho_Chi_Minh"
     AUTH_RATELIMIT_MAX: int = 10
     AUTH_RATELIMIT_WINDOW_SEC: int = 60

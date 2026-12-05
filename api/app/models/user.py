@@ -18,7 +18,7 @@ class User(Base):
         sa.Integer, nullable=False, default=0, server_default="0"
     )
     onboarded: Mapped[bool] = mapped_column(
-        sa.Boolean, nullable=False, server_default=sa.false()
+        sa.Boolean, nullable=False, default=False, server_default=sa.false()
     )
     created_at: Mapped[datetime] = mapped_column(
         sa.DateTime(timezone=True), nullable=False, server_default=sa.func.now()

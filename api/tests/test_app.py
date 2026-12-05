@@ -38,3 +38,15 @@ async def test_db_override_rolled_back_between_tests(db_session):
         select(func.count()).select_from(Book).where(Book.slug == "t-share")
     )).scalar_one()
     assert count == 0
+
+
+def test_session_middleware_uses_configured_max_age():
+    from starlette.middleware.sessions import SessionMiddleware
+
+    from app.config import settings
+    from app.main import create_app
+
+    assert settings.SESSION_MAX_AGE == 604800
+    mws = [m for m in create_app().user_middleware if m.cls is SessionMiddleware]
+    assert len(mws) == 1
+    assert mws[0].kwargs["max_age"] == settings.SESSION_MAX_AGE
