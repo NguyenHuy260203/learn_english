@@ -2,6 +2,7 @@ from datetime import datetime
 from uuid import UUID
 
 import sqlalchemy as sa
+from sqlalchemy.dialects import postgresql as pg
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.book import Book, Section
@@ -70,10 +71,21 @@ async def build_queue(
     )
     due_count = int(await db.scalar(count_stmt) or 0)
 
-    due_stmt = scoped(
-        base.add_columns(Review.due)
+    # One card per item (siblings never share a session): the earliest-due sibling.
+    due_pick = scoped(
+        sa.select(Card.id)
+        .join(Item, Card.item_id == Item.id)
+        .join(Section, Item.section_id == Section.id)
+        .join(Book, Section.book_id == Book.id)
         .join(Review, due_filter)
         .where(Review.due <= now)
+        .ext(pg.distinct_on(Card.item_id))
+        .order_by(Card.item_id, Review.due, Card.id)
+    )
+    due_stmt = (
+        base.add_columns(Review.due)
+        .join(Review, due_filter)
+        .where(Card.id.in_(due_pick))
         .order_by(Review.due, Card.id)
     )
     # Always bounded: the client limit, else the server default cap. due_count above
@@ -92,12 +104,31 @@ async def build_queue(
     new_take = min(budget, new_room)
     new_cards: list[QueueCard] = []
     if new_take > 0:
-        new_stmt = scoped(
-            base.where(
+        # An item with a due sibling is already represented by that due card; among
+        # an item's new cards keep only the lowest Card.order.
+        sib = sa.orm.aliased(Card)
+        due_sibling = (
+            sa.exists()
+            .where(sib.item_id == Card.item_id)
+            .where(Review.card_id == sib.id, Review.user_id == user.id)
+            .where(Review.due <= now)
+        )
+        new_pick = scoped(
+            sa.select(Card.id)
+            .join(Item, Card.item_id == Item.id)
+            .join(Section, Item.section_id == Section.id)
+            .join(Book, Section.book_id == Book.id)
+            .where(
                 ~sa.exists().where(
                     Review.card_id == Card.id, Review.user_id == user.id
-                )
+                ),
+                ~due_sibling,
             )
+            .ext(pg.distinct_on(Card.item_id))
+            .order_by(Card.item_id, Card.order, Card.id)
+        )
+        new_stmt = (
+            base.where(Card.id.in_(new_pick))
             .order_by(Book.order, Section.order, Item.order, Card.order, Card.id)
             .limit(new_take)
         )
