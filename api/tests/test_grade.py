@@ -113,3 +113,78 @@ async def test_grade_requires_auth_401(client):
         "/api/review/grade", json={"card_id": str(uuid.uuid4()), "rating": 3}
     )
     assert r.status_code == 401
+
+
+@pytest.mark.asyncio
+async def test_grade_concurrent_new_insert_falls_back_to_update(client, db_session, monkeypatch):
+    """Forces the IntegrityError backstop: the existence check is blinded (returns
+    None) although the row exists. Does not cover true multi-connection races."""
+    from app.review.fsrs import new_fsrs_card, review_fields_from_card
+
+    card = await _seed_card(db_session)
+    uid = await _register(client)
+    now = datetime.now(timezone.utc)
+    f = review_fields_from_card(new_fsrs_card(now))
+    db_session.add(Review(user_id=uid, card_id=card.id, reps=1, lapses=0, **f))
+    await db_session.commit()
+    db_session.expunge_all()
+
+    real_get = db_session.get
+    calls = {"n": 0}
+
+    async def blind_get(model, ident, *a, **kw):
+        if model is Review and calls["n"] == 0:
+            calls["n"] += 1
+            return None
+        return await real_get(model, ident, *a, **kw)
+
+    monkeypatch.setattr(db_session, "get", blind_get)
+    r = await client.post("/api/review/grade", json={"card_id": str(card.id), "rating": 3})
+    assert r.status_code == 200
+    assert r.json()["reps"] == 2
+    assert r.json()["is_new_introduced"] is False
+    assert await _count(db_session, Review, uid, card.id) == 1
+    assert await _count(db_session, ReviewLog, uid, card.id) == 1
+
+
+@pytest.mark.asyncio
+async def test_grade_log_values_persisted(client, db_session):
+    card = await _seed_card(db_session)
+    uid = await _register(client)
+    r = await client.post(
+        "/api/review/grade", json={"card_id": str(card.id), "rating": 2, "duration_ms": 777}
+    )
+    log = (await db_session.execute(
+        select(ReviewLog).where(ReviewLog.user_id == uid, ReviewLog.card_id == card.id)
+    )).scalar_one()
+    assert log.rating == 2
+    assert log.reviewed_at.tzinfo is not None
+    assert log.state == r.json()["state"]
+    assert log.duration_ms == 777
+
+
+@pytest.mark.asyncio
+async def test_grade_first_again_counts_as_lapse(client, db_session):
+    card = await _seed_card(db_session)
+    await _register(client)
+    r = await client.post("/api/review/grade", json={"card_id": str(card.id), "rating": 1})
+    assert r.status_code == 200
+    assert r.json()["lapses"] == 1
+    assert r.json()["reps"] == 1
+
+
+@pytest.mark.asyncio
+async def test_grade_user_isolation(client, db_session):
+    card = await _seed_card(db_session)
+    a = await _register(client)
+    ra = await client.post("/api/review/grade", json={"card_id": str(card.id), "rating": 3})
+    assert ra.status_code == 200
+    b = await _register(client)  # switches session cookie to user B
+    rb = await client.post("/api/review/grade", json={"card_id": str(card.id), "rating": 3})
+    assert rb.status_code == 200
+    assert rb.json()["is_new_introduced"] is True
+    rows = (await db_session.execute(
+        select(Review).where(Review.card_id == card.id)
+    )).scalars().all()
+    assert {r.user_id for r in rows} == {a, b}
+    assert all(r.reps == 1 for r in rows)
