@@ -1,13 +1,15 @@
 import type { RouteObject } from "react-router-dom";
+import RequireAuth from "./auth/RequireAuth";
 import Login from "./pages/Login";
+import Onboarding from "./pages/Onboarding";
 import Register from "./pages/Register";
 import ReviewPlaceholder from "./pages/ReviewPlaceholder";
 
-// Home / Onboarding are placeholders until Tasks 6 / 5 replace them.
+// Home is a placeholder until Task 6 replaces it.
 export const routes: RouteObject[] = [
   { path: "/login", element: <Login /> },
   { path: "/register", element: <Register /> },
-  { path: "/", element: <div>Home</div> },
-  { path: "/onboarding", element: <div>Onboarding</div> },
-  { path: "/review", element: <ReviewPlaceholder /> },
+  { path: "/", element: <RequireAuth><div>Home</div></RequireAuth> },
+  { path: "/onboarding", element: <RequireAuth><Onboarding /></RequireAuth> },
+  { path: "/review", element: <RequireAuth><ReviewPlaceholder /></RequireAuth> },
 ];

@@ -46,6 +46,9 @@ test("429 shows rate-limit message", async () => {
 
 test("201 success navigates away from /register", async () => {
   server.use(
+    http.get("/api/me", () =>
+      HttpResponse.json({ id: "u1", email: "a@b.co", pace: "standard", onboarded: true }),
+    ),
     http.post("/api/auth/register", () =>
       HttpResponse.json({ id: "u1", email: "a@b.co" }, { status: 201 }),
     ),

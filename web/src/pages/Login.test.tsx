@@ -13,6 +13,9 @@ async function fill(email: string, password: string) {
 
 test("valid credentials navigate to /", async () => {
   server.use(
+    http.get("/api/me", () =>
+      HttpResponse.json({ id: "u1", email: "a@b.co", pace: "standard", onboarded: true }),
+    ),
     http.post("/api/auth/login", () => HttpResponse.json({ id: "u1", email: "a@b.co" })),
   );
   const { router } = renderRoute("/login");
