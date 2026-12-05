@@ -21,6 +21,7 @@ dependencies = [
   "httpx",
   "email-validator",
   "itsdangerous",
+  "opentelemetry-api<1.46",  # fastapi 0.165 telemetry bridge breaks on 1.46 (get_logger signature)
 ]
 
 [tool.setuptools.packages.find]
