@@ -2,9 +2,11 @@ from fastapi import APIRouter, FastAPI
 from starlette.middleware.sessions import SessionMiddleware
 
 from app.api.auth import router as auth_router
+from app.api.dictionary import router as dictionary_router
 from app.api.review import router as review_router
 from app.api.users import router as users_router
 from app.config import settings
+from app.dictionary.lemma import warm_lemmatizer
 
 
 def create_app() -> FastAPI:
@@ -32,8 +34,14 @@ def create_app() -> FastAPI:
     api.include_router(auth_router)
     api.include_router(users_router)
     api.include_router(review_router)
+    api.include_router(dictionary_router)
 
     app.include_router(api)
+
+    try:
+        warm_lemmatizer()
+    except Exception:  # never block startup on a warm-up failure
+        pass
     return app
 
 
