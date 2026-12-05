@@ -13,6 +13,25 @@ describe('normalizeAnswer', () => {
   })
 })
 
+describe('NFC handling', () => {
+  const nfc = 'điều'
+  const nfd = 'điều'.normalize('NFD')
+  it('NFD input normalizes equal to NFC', () => {
+    expect(nfd).not.toBe(nfc)
+    expect(normalizeAnswer(nfd)).toBe(nfc)
+  })
+  it('keeps a trailing combining mark at the edge', () => {
+    expect(normalizeAnswer('là'.normalize('NFD'))).toBe('là')
+  })
+  it('accepts NFD typed vs NFC expected', () => {
+    expect(isAcceptable(nfd, nfc)).toBe(true)
+  })
+  it('still rejects a wrong tone', () => {
+    expect(isAcceptable('diều', nfc)).toBe(false)
+    expect(isAcceptable('điêu', nfc)).toBe(false)
+  })
+})
+
 describe('isAcceptable', () => {
   it('accepts exact match', () => {
     expect(isAcceptable('hello world', 'hello world')).toBe(true)
