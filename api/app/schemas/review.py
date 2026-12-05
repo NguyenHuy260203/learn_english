@@ -1,3 +1,4 @@
+from typing import Literal
 from datetime import datetime
 from uuid import UUID
 
@@ -20,3 +21,18 @@ class QueueOut(BaseModel):
     cards: list[QueueCard]
     due_count: int
     new_remaining: int
+
+
+class GradeIn(BaseModel):
+    card_id: UUID
+    rating: Literal[1, 2, 3, 4]
+    duration_ms: int | None = None
+
+
+class GradeOut(BaseModel):
+    card_id: UUID
+    due: datetime
+    state: int
+    reps: int
+    lapses: int
+    is_new_introduced: bool
