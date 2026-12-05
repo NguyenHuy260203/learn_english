@@ -2,12 +2,15 @@ from datetime import datetime, timezone
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Query
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import get_current_user, get_db
+from app.models.review import Review
+from app.review.budget import remaining_new_today
 from app.review.grade import grade_card
 from app.review.queue import build_queue
-from app.schemas.review import GradeIn, GradeOut, QueueOut
+from app.schemas.review import CountsOut, GradeIn, GradeOut, QueueOut
 
 router = APIRouter(prefix="/review", tags=["review"])
 
@@ -35,4 +38,25 @@ async def post_grade(
     return await grade_card(
         db, user, body.card_id, body.rating, body.duration_ms,
         datetime.now(timezone.utc),
+    )
+
+
+@router.get("/counts", response_model=CountsOut)
+async def get_counts(
+    user=Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> CountsOut:
+    now = datetime.now(timezone.utc)
+    due_now = await db.scalar(
+        select(func.count()).where(Review.user_id == user.id, Review.due <= now)
+    )
+    learning = await db.scalar(
+        select(func.count()).where(
+            Review.user_id == user.id, Review.state.in_((1, 3))
+        )
+    )
+    return CountsOut(
+        due_now=int(due_now or 0),
+        new_remaining_today=await remaining_new_today(db, user, now),
+        learning=int(learning or 0),
     )

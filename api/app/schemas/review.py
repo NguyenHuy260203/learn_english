@@ -36,3 +36,9 @@ class GradeOut(BaseModel):
     reps: int
     lapses: int
     is_new_introduced: bool
+
+
+class CountsOut(BaseModel):
+    due_now: int
+    new_remaining_today: int
+    learning: int
