@@ -1,4 +1,8 @@
+from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+DEV_SECRET_KEY = "dev-insecure-change-me"
 
 
 class Settings(BaseSettings):
@@ -7,10 +11,18 @@ class Settings(BaseSettings):
     DATABASE_URL: str = "postgresql+asyncpg://ielts:ielts@localhost:55432/ielts"
     SYNC_DATABASE_URL: str = "postgresql+psycopg://ielts:ielts@localhost:55432/ielts"
     TEST_DATABASE_URL: str = "postgresql+asyncpg://ielts:ielts@localhost:55432/ielts_test"
-    SECRET_KEY: str = "dev-insecure-change-me"
+    SECRET_KEY: str = DEV_SECRET_KEY
     SESSION_HTTPS_ONLY: bool = False
     TZ: str = "Asia/Ho_Chi_Minh"
     NEW_PER_DAY: dict[str, int] = {"chill": 5, "standard": 10, "hardcore": 20}
+
+    @model_validator(mode="after")
+    def _fail_closed_on_default_secret(self):
+        if self.SESSION_HTTPS_ONLY and self.SECRET_KEY == DEV_SECRET_KEY:
+            raise ValueError(
+                "SECRET_KEY must be set to a non-default value when SESSION_HTTPS_ONLY is true"
+            )
+        return self
 
 
 settings = Settings()

@@ -78,21 +78,26 @@ def migrated_schema():
 
 
 @pytest_asyncio.fixture
-async def client(db_session):
-    """httpx client against a fresh app; every request shares the rolled-back db_session."""
-    import httpx
-
+async def app(db_session):
+    """Fresh app whose get_db yields the shared, rolled-back db_session."""
     from app.api.deps import get_db
     from app.main import create_app
 
-    app = create_app()
+    application = create_app()
 
     async def _override():
         yield db_session
 
-    app.dependency_overrides[get_db] = _override
+    application.dependency_overrides[get_db] = _override
+    yield application
+    application.dependency_overrides.clear()
+
+
+@pytest_asyncio.fixture
+async def client(app):
+    import httpx
+
     async with httpx.AsyncClient(
         transport=httpx.ASGITransport(app=app), base_url="http://test"
     ) as c:
         yield c
-    app.dependency_overrides.clear()
