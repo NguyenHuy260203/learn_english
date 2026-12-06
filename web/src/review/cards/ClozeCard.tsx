@@ -28,7 +28,7 @@ export function ClozeCard({ card, onGrade }: { card: QueueCard; onGrade: (r: Rat
       revealed={
         <>
           <ClickableText text={example} />
-          <div className="mt-1 font-semibold">
+          <div className="mt-1 font-semibold tracking-tight text-slate-900">
             <ClickableText text={card.term} />
           </div>
         </>

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { QueueCard } from "../../api/types";
+import { Button } from "../../components/ui/Button";
 import { ClickableText } from "../../dictionary/ClickableText";
 import { GradeBar, type Rating } from "../GradeBar";
 
@@ -10,24 +11,19 @@ export function TermDefCard({ card, onGrade }: { card: QueueCard; onGrade: (r: R
 
   return (
     <div className="space-y-3">
-      <div data-testid="front" className="text-2xl font-semibold">
+      <div data-testid="front" className="text-2xl font-semibold text-slate-900">
         <ClickableText text={card.term} />
       </div>
       {!revealed ? (
-        <button
-          type="button"
-          autoFocus
-          onClick={() => setRevealed(true)}
-          className="rounded bg-blue-600 px-4 py-2 text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
-        >
+        <Button type="button" variant="primary" autoFocus onClick={() => setRevealed(true)}>
           Hiện đáp án
-        </button>
+        </Button>
       ) : (
         <>
           <div data-testid="answer" className="text-lg">
             <ClickableText text={definition} />
           </div>
-          <div className="text-sm text-gray-500">
+          <div className="text-sm text-slate-500">
             <span data-testid="kind">{card.kind}</span>
             {sources.length > 0 && <span data-testid="sources"> · {sources.join(", ")}</span>}
           </div>

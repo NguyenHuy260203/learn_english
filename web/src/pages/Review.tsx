@@ -2,14 +2,70 @@ import { useCallback, useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router-dom";
 import { useGrade, useQueue } from "../api/hooks";
+import { Badge } from "../components/ui/Badge";
+import { Button } from "../components/ui/Button";
+import { Card } from "../components/ui/Card";
+import { Skeleton } from "../components/ui/Skeleton";
 import { CardView } from "../review/CardView";
 import type { Rating } from "../review/GradeBar";
 
 const HOME = (
-  <Link to="/" className="text-blue-600 underline">
+  <Link
+    to="/"
+    className="font-medium text-primary-700 underline decoration-primary-300 underline-offset-4 transition-colors hover:text-primary-800"
+  >
     Về trang chủ
   </Link>
 );
+
+/** Inline SVG (no emoji) for the empty-queue state. */
+function EmptyIcon() {
+  return (
+    <span
+      className="flex h-12 w-12 items-center justify-center rounded-xl bg-slate-100 text-slate-400"
+      aria-hidden="true"
+    >
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M3 13.5l3.3-7A2 2 0 0 1 8.1 5.4h7.8a2 2 0 0 1 1.8 1.1l3.3 7" />
+        <path d="M3 13.5V18a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4.5" />
+        <path d="M3 13.5h5l1.5 2h5l1.5-2h5" />
+      </svg>
+    </span>
+  );
+}
+
+/** Inline SVG check-circle for the session-done state. */
+function DoneIcon() {
+  return (
+    <span
+      className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-50 text-primary-700"
+      aria-hidden="true"
+    >
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <circle cx="12" cy="12" r="9" />
+        <path d="M8.5 12.5l2.5 2.5 4.5-5" />
+      </svg>
+    </span>
+  );
+}
 
 export default function Review() {
   const [params] = useSearchParams();
@@ -42,51 +98,82 @@ export default function Review() {
     [cardId, grade],
   );
 
-  if (isPending) return <p className="p-6 text-gray-500">Đang tải thẻ…</p>;
+  if (isPending)
+    return (
+      <div className="mx-auto max-w-2xl p-6">
+        <div role="status" className="space-y-4">
+          <div className="flex items-center justify-between">
+            <Skeleton className="h-5 w-14" />
+            <Skeleton className="h-5 w-20 rounded-full" />
+          </div>
+          <Skeleton className="h-72 w-full rounded-2xl" />
+          <span className="sr-only">Đang tải thẻ…</span>
+        </div>
+      </div>
+    );
+
   if (isError || !data)
     return (
-      <div role="alert" className="space-y-2 p-6">
-        <p>Không tải được thẻ.</p>
-        <button type="button" onClick={() => void refetch()} className="mr-3 rounded bg-blue-600 px-3 py-1 text-white">
-          Thử lại
-        </button>
-        {HOME}
+      <div className="mx-auto max-w-2xl p-6">
+        <div role="alert" className="flex flex-col items-start gap-3 rounded-2xl border border-red-200 bg-red-50 p-6">
+          <p className="font-medium text-red-800">Không tải được thẻ.</p>
+          <div className="flex items-center gap-3">
+            <Button variant="secondary" size="sm" onClick={() => void refetch()}>
+              Thử lại
+            </Button>
+            {HOME}
+          </div>
+        </div>
       </div>
     );
 
   if (data.cards.length === 0)
     return (
-      <div className="space-y-2 p-6">
-        <p>Không có thẻ để ôn</p>
-        {HOME}
+      <div className="mx-auto max-w-2xl p-6">
+        <Card className="flex flex-col items-center gap-3 p-10 text-center">
+          <EmptyIcon />
+          <p className="font-medium text-slate-700">Không có thẻ để ôn</p>
+          {HOME}
+        </Card>
       </div>
     );
 
   const notice = saveFailed && (
-    <p role="status" className="rounded bg-yellow-50 p-2 text-sm text-yellow-800">
+    <p
+      role="status"
+      className="rounded-lg bg-amber-50 p-3 text-sm text-amber-800 ring-1 ring-inset ring-amber-200"
+    >
       Chưa lưu được điểm — thẻ sẽ ôn lại sau
     </p>
   );
 
   if (!card)
     return (
-      <div className="space-y-2 p-6">
-        <p>Đã ôn xong {data.cards.length} thẻ</p>
-        {notice}
-        {HOME}
+      <div className="mx-auto max-w-2xl p-6">
+        <Card className="flex animate-fade-up flex-col items-center gap-3 p-10 text-center">
+          <DoneIcon />
+          <p className="text-lg font-semibold text-slate-900">Đã ôn xong {data.cards.length} thẻ</p>
+          {notice}
+          {HOME}
+        </Card>
       </div>
     );
 
   return (
     <div className="mx-auto max-w-2xl space-y-4 p-6">
-      <div className="flex justify-between text-sm text-gray-500">
-        <span>
+      <div className="flex items-center justify-between text-sm">
+        <span className="font-semibold text-primary-700">
           {index + 1}/{data.cards.length}
         </span>
-        <span>Đến hạn: {data.due_count}</span>
+        <Badge tone="gray">Đến hạn: {data.due_count}</Badge>
       </div>
       {notice}
-      <CardView card={card} onGrade={onGrade} />
+      <Card className="p-6">
+        {/* key re-triggers the fade-up on every card swap (cards remount by card_id). */}
+        <div key={card.card_id} className="animate-fade-up">
+          <CardView card={card} onGrade={onGrade} />
+        </div>
+      </Card>
     </div>
   );
 }
