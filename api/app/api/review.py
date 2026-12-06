@@ -11,7 +11,15 @@ from app.models.review import Review
 from app.review.budget import remaining_new_today
 from app.review.grade import grade_card
 from app.review.queue import build_queue
-from app.schemas.review import CountsOut, GradeIn, GradeOut, QueueOut
+from app.review.suspend import list_suspended, suspend_card, unsuspend_card
+from app.schemas.review import (
+    CountsOut,
+    GradeIn,
+    GradeOut,
+    QueueOut,
+    SuspendIn,
+    SuspendedListOut,
+)
 
 router = APIRouter(prefix="/review", tags=["review"])
 
@@ -61,3 +69,33 @@ async def get_counts(
         new_remaining_today=await remaining_new_today(db, user, now),
         learning=int(learning or 0),
     )
+
+
+@router.post("/suspend")
+async def post_suspend(
+    body: SuspendIn,
+    user=Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> dict:
+    await suspend_card(db, user, body.card_id, datetime.now(timezone.utc))
+    return {"ok": True}
+
+
+@router.post("/unsuspend")
+async def post_unsuspend(
+    body: SuspendIn,
+    user=Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> dict:
+    await unsuspend_card(db, user, body.card_id)
+    return {"ok": True}
+
+
+@router.get("/suspended", response_model=SuspendedListOut)
+async def get_suspended(
+    limit: int = Query(50, ge=1, le=200),
+    offset: int = Query(0, ge=0),
+    user=Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> SuspendedListOut:
+    return await list_suspended(db, user, limit=limit, offset=offset)

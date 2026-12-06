@@ -59,7 +59,10 @@ async def build_queue(
     )
 
     # Due: any FSRS state, soonest first (scope filters apply here too).
-    due_filter = sa.and_(Review.card_id == Card.id, Review.user_id == user.id)
+    # Suspended ("Biết rồi") cards never come back as due.
+    due_filter = sa.and_(
+        Review.card_id == Card.id, Review.user_id == user.id, Review.suspended == False
+    )
     count_stmt = scoped(
         sa.select(sa.func.count())
         .select_from(Card)
@@ -105,14 +108,21 @@ async def build_queue(
     new_cards: list[QueueCard] = []
     if new_take > 0:
         # An item with a due sibling is already represented by that due card; among
-        # an item's new cards keep only the lowest Card.order.
+        # an item's new cards keep only the lowest Card.order. A suspended sibling
+        # is not "due", so its item's other cards may surface as new.
         sib = sa.orm.aliased(Card)
         due_sibling = (
             sa.exists()
             .where(sib.item_id == Card.item_id)
-            .where(Review.card_id == sib.id, Review.user_id == user.id)
-            .where(Review.due <= now)
+            .where(
+                Review.card_id == sib.id,
+                Review.user_id == user.id,
+                Review.due <= now,
+                Review.suspended == False,
+            )
         )
+        # New = cards with no Review row at all. A suspended card always has a
+        # Review row, so it is naturally excluded here (never re-served as new).
         new_pick = scoped(
             sa.select(Card.id)
             .join(Item, Card.item_id == Item.id)
