@@ -29,11 +29,6 @@
     transform: translateY(-2px);
   }
 
-  .focus-ring {
-    outline: 2px solid theme("colors.primary.600");
-    outline-offset: 2px;
-  }
-
   .focus-ring:focus-visible {
     outline: 2px solid theme("colors.primary.600");
     outline-offset: 2px;
