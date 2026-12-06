@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { Link, useSearchParams } from "react-router-dom";
-import { useGrade, useQueue } from "../api/hooks";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { useGrade, useQueue, useSuspend } from "../api/hooks";
 import { Badge } from "../components/ui/Badge";
 import { Button } from "../components/ui/Button";
 import { Card } from "../components/ui/Card";
@@ -72,14 +72,17 @@ export default function Review() {
   const book = params.get("book") ?? undefined;
   const section = params.get("section") ?? undefined;
   const queryClient = useQueryClient();
+  const navigate = useNavigate();
   // Resume: drop any cached queue BEFORE useQueue subscribes (staleTime is Infinity), so a
   // second visit never renders a stale, already-graded card; it shows loading until the
   // fresh fetch lands. Lazy initializer = runs once, before the first render commits.
   useState(() => queryClient.removeQueries({ queryKey: ["queue"] }));
   const { data, isPending, isError, refetch } = useQueue({ book, section });
   const grade = useGrade().mutate;
+  const suspend = useSuspend().mutate;
   const [index, setIndex] = useState(0);
   const [saveFailed, setSaveFailed] = useState(false);
+  const [suspendFailed, setSuspendFailed] = useState(false);
 
   // A new queue can replace the card list; restart from the top of the new queue.
   const cards = data?.cards;
@@ -97,6 +100,15 @@ export default function Review() {
     },
     [cardId, grade],
   );
+
+  // Suspend ("Biết rồi"): POST /review/suspend, then advance optimistically — NO rating is
+  // sent and the daily goal is untouched. On failure the card stays (no advance) so the
+  // user can retry instead of losing the card silently.
+  const onSuspend = useCallback(() => {
+    if (!cardId) return;
+    setSuspendFailed(false);
+    suspend({ card_id: cardId }, { onError: () => setSuspendFailed(true), onSuccess: () => setIndex((i) => i + 1) });
+  }, [cardId, suspend]);
 
   if (isPending)
     return (
@@ -147,6 +159,15 @@ export default function Review() {
     </p>
   );
 
+  const suspendNotice = suspendFailed && (
+    <p
+      role="status"
+      className="rounded-lg bg-amber-50 p-3 text-sm text-amber-800 ring-1 ring-inset ring-amber-200"
+    >
+      Chưa suspend được thẻ — vui lòng thử lại
+    </p>
+  );
+
   if (!card)
     return (
       <div className="mx-auto max-w-2xl p-6">
@@ -165,13 +186,25 @@ export default function Review() {
         <span className="font-semibold text-primary-700">
           {index + 1}/{data.cards.length}
         </span>
-        <Badge tone="gray">Đến hạn: {data.due_count}</Badge>
+        <div className="flex items-center gap-3">
+          <Badge tone="gray">Đến hạn: {data.due_count}</Badge>
+          <Button
+            variant="ghost"
+            size="sm"
+            data-testid="exit-review"
+            aria-label="Thoát phiên ôn — quay về trang chủ"
+            onClick={() => navigate("/")}
+          >
+            Thoát
+          </Button>
+        </div>
       </div>
       {notice}
+      {suspendNotice}
       <Card className="p-6">
         {/* key re-triggers the fade-up on every card swap (cards remount by card_id). */}
         <div key={card.card_id} className="animate-fade-up">
-          <CardView card={card} onGrade={onGrade} />
+          <CardView card={card} onGrade={onGrade} onSuspend={onSuspend} />
         </div>
       </Card>
     </div>

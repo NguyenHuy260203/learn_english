@@ -128,6 +128,23 @@ export function useGrade() {
   });
 }
 
+export interface SuspendInput {
+  card_id: string;
+}
+
+/** POST /review/suspend — marks the card as "Biết rồi" (never due again). No rating, no goal credit. */
+export function useSuspend() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (s: SuspendInput) => apiFetch<{ ok: boolean }>("/api/review/suspend", { method: "POST", body: s }),
+    onSuccess: () => {
+      // Fire-and-forget: suspended cards vanish from future queues and Home counts.
+      void qc.invalidateQueries({ queryKey: ["counts"] });
+      void qc.invalidateQueries({ queryKey: ["catalog"] });
+    },
+  });
+}
+
 /** Lazy dictionary lookup; disabled while `word` is null. */
 export const useLookup = (word: string | null) =>
   useQuery({

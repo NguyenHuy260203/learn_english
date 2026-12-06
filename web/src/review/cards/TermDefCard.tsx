@@ -3,6 +3,7 @@ import type { QueueCard } from "../../api/types";
 import { Button } from "../../components/ui/Button";
 import { ClickableText } from "../../dictionary/ClickableText";
 import { GradeBar, type Rating } from "../GradeBar";
+import { SuspendRow } from "../SuspendRow";
 
 /** Split example around the (case-insensitive) first substring match of term; null when no match. */
 function splitExample(example: string, term: string): { before: string; match: string; after: string } | null {
@@ -13,7 +14,15 @@ function splitExample(example: string, term: string): { before: string; match: s
   return { before: example.slice(0, idx), match: example.slice(idx, end), after: example.slice(end) };
 }
 
-export function TermDefCard({ card, onGrade }: { card: QueueCard; onGrade: (r: Rating) => void }) {
+export function TermDefCard({
+  card,
+  onGrade,
+  onSuspend,
+}: {
+  card: QueueCard;
+  onGrade: (r: Rating) => void;
+  onSuspend?: () => void;
+}) {
   const [revealed, setRevealed] = useState(false);
   const definition = String(card.payload.definition_vi ?? "");
   const example = String(card.payload.example ?? "");
@@ -60,6 +69,7 @@ export function TermDefCard({ card, onGrade }: { card: QueueCard; onGrade: (r: R
             {sources.length > 0 && <span data-testid="sources"> · {sources.join(", ")}</span>}
           </div>
           <GradeBar onGrade={onGrade} />
+          {onSuspend && <SuspendRow onSuspend={onSuspend} />}
         </>
       )}
     </div>

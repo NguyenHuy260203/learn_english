@@ -3,6 +3,7 @@ import { Button } from "../../components/ui/Button";
 import { ClickableText } from "../../dictionary/ClickableText";
 import { isAcceptable } from "../tolerance";
 import { GradeBar, type Rating } from "../GradeBar";
+import { SuspendRow } from "../SuspendRow";
 
 /** Shared type-then-reveal shell for cloze / en_vi / vi_en. Hint never gates the GradeBar. */
 export function TypedCard({
@@ -13,6 +14,7 @@ export function TypedCard({
   revealed: revealedView,
   expectedInteractive = true,
   onGrade,
+  onSuspend,
 }: {
   expected: string;
   label: string;
@@ -24,6 +26,8 @@ export function TypedCard({
   /** false when `expected` is Vietnamese (no dictionary lookup on non-English text). */
   expectedInteractive?: boolean;
   onGrade: (r: Rating) => void;
+  /** When provided, a "Biết rồi" row renders below the GradeBar after reveal. */
+  onSuspend?: () => void;
 }) {
   const [typed, setTyped] = useState("");
   const [revealed, setRevealed] = useState(false);
@@ -42,6 +46,7 @@ export function TypedCard({
           {ok ? "✓ khớp" : (<>chưa khớp — đáp án: <ClickableText text={expected} interactive={expectedInteractive} /></>)}
         </p>
         <GradeBar onGrade={onGrade} />
+        {onSuspend && <SuspendRow onSuspend={onSuspend} />}
       </div>
     );
   }

@@ -151,3 +151,72 @@ test("a queue error shows a message with retry and home link", async () => {
   expect(screen.getByRole("button", { name: "Thử lại" })).toBeInTheDocument();
   expect(screen.getByRole("link", { name: /Về trang chủ/ })).toHaveAttribute("href", "/");
 });
+
+test("exit button navigates home", async () => {
+  server.use(me, http.get("/api/review/queue", () => HttpResponse.json(two)));
+  const { router } = renderRoute("/review");
+  expect(await screen.findByTestId("exit-review")).toBeInTheDocument();
+  await userEvent.click(screen.getByTestId("exit-review"));
+  expect(router.state.location.pathname).toBe("/");
+});
+
+test("suspend via Biết rồi: posts suspend, advances, does not post a grade", async () => {
+  const gradeBodies: unknown[] = [];
+  let suspendBody: unknown = null;
+  server.use(
+    me,
+    http.get("/api/review/queue", () => HttpResponse.json(two)),
+    http.post("/api/review/grade", async ({ request }) => {
+      gradeBodies.push(await request.json());
+      return HttpResponse.json({ card_id: "c1", due: "2026-12-06T00:00:00Z", state: 2, reps: 1, lapses: 0, is_new_introduced: false });
+    }),
+    http.post("/api/review/suspend", async ({ request }) => {
+      suspendBody = await request.json();
+      return HttpResponse.json({ ok: true });
+    }),
+  );
+  const user = userEvent.setup();
+  const { router } = renderRoute("/review");
+  await user.click(await screen.findByText("alpha"));
+  await user.click(await screen.findByRole("button", { name: "Hiện đáp án" }));
+  await user.click(await screen.findByTestId("know-card"));
+  expect(await screen.findByText("beta")).toBeInTheDocument();
+  expect(await screen.findByText("2/2")).toBeInTheDocument();
+  await waitFor(() => expect(suspendBody).toMatchObject({ card_id: "c1" }));
+  expect(gradeBodies).toHaveLength(0); // suspend never grades
+  expect(router.state.location.pathname).toBe("/review");
+});
+
+test("a failed suspend keeps the card and shows a non-blocking notice", async () => {
+  server.use(
+    me,
+    http.get("/api/review/queue", () => HttpResponse.json(two)),
+    http.post("/api/review/suspend", () => HttpResponse.json({ detail: "boom" }, { status: 500 })),
+  );
+  const user = userEvent.setup();
+  renderRoute("/review");
+  await user.click(await screen.findByText("alpha"));
+  await user.click(await screen.findByRole("button", { name: "Hiện đáp án" }));
+  await user.click(await screen.findByTestId("know-card"));
+  // Card stays; no advance.
+  expect(screen.getByText("alpha")).toBeInTheDocument();
+  expect(screen.getByText("1/2")).toBeInTheDocument();
+  expect(await screen.findByText(/Chưa suspend được thẻ/)).toBeInTheDocument();
+});
+
+test("keyboard 1-4 still grades while the suspend row is rendered", async () => {
+  server.use(
+    me,
+    http.get("/api/review/queue", () => HttpResponse.json(two)),
+    http.post("/api/review/grade", () =>
+      HttpResponse.json({ card_id: "c1", due: "2026-12-06T00:00:00Z", state: 2, reps: 1, lapses: 0, is_new_introduced: false }),
+    ),
+  );
+  const user = userEvent.setup();
+  renderRoute("/review");
+  await user.click(await screen.findByText("alpha"));
+  await user.click(await screen.findByRole("button", { name: "Hiện đáp án" }));
+  expect(screen.getByTestId("know-card")).toBeInTheDocument(); // new buttons present
+  await user.keyboard("4");
+  expect(await screen.findByText("beta")).toBeInTheDocument();
+});

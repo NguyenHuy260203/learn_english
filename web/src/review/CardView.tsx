@@ -5,16 +5,25 @@ import { ClozeCard } from "./cards/ClozeCard";
 import { EnViCard } from "./cards/EnViCard";
 import { ViEnCard } from "./cards/ViEnCard";
 
-export function CardView({ card, onGrade }: { card: QueueCard; onGrade: (r: Rating) => void }) {
+export function CardView({
+  card,
+  onGrade,
+  onSuspend,
+}: {
+  card: QueueCard;
+  onGrade: (r: Rating) => void;
+  /** When provided, a "Biết rồi" row renders below the GradeBar after reveal. */
+  onSuspend?: () => void;
+}) {
   switch (card.template) {
     case "term_def":
-      return <TermDefCard key={card.card_id} card={card} onGrade={onGrade} />;
+      return <TermDefCard key={card.card_id} card={card} onGrade={onGrade} onSuspend={onSuspend} />;
     case "cloze":
-      return <ClozeCard key={card.card_id} card={card} onGrade={onGrade} />;
+      return <ClozeCard key={card.card_id} card={card} onGrade={onGrade} onSuspend={onSuspend} />;
     case "en_vi":
-      return <EnViCard key={card.card_id} card={card} onGrade={onGrade} />;
+      return <EnViCard key={card.card_id} card={card} onGrade={onGrade} onSuspend={onSuspend} />;
     case "vi_en":
-      return <ViEnCard key={card.card_id} card={card} onGrade={onGrade} />;
+      return <ViEnCard key={card.card_id} card={card} onGrade={onGrade} onSuspend={onSuspend} />;
     default:
       return <p role="alert">Không hỗ trợ loại thẻ: {card.template}</p>;
   }

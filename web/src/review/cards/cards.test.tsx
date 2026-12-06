@@ -179,4 +179,35 @@ describe("cards", () => {
     expect(answer).toHaveTextContent("Good morning");
     expect(within(answer).getByRole("button", { name: "Good" })).toBeInTheDocument();
   });
+
+  it("suspend row: hidden before reveal, shown after with helper text; click fires onSuspend", async () => {
+    const onSuspend = vi.fn();
+    renderWithProviders(<CardView card={termDef} onGrade={vi.fn()} onSuspend={onSuspend} />);
+    expect(screen.queryByTestId("know-card")).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: "Hiện đáp án" }));
+    expect(screen.getByTestId("know-card")).toHaveTextContent("Biết rồi");
+    expect(screen.getByText("Không ôn lại thẻ này nữa")).toBeInTheDocument();
+    await userEvent.click(screen.getByTestId("know-card"));
+    expect(onSuspend).toHaveBeenCalledTimes(1);
+    // No grade is awarded for suspend.
+    expect(screen.getByRole("group", { name: "Chấm điểm" })).toBeInTheDocument();
+  });
+
+  it("TypedCard (cloze): suspend row only after reveal, rendered after the GradeBar", async () => {
+    const onSuspend = vi.fn();
+    renderWithProviders(<CardView card={cloze(true)} onGrade={vi.fn()} onSuspend={onSuspend} />);
+    expect(screen.queryByTestId("know-card")).toBeNull();
+    await userEvent.type(screen.getByRole("textbox"), "make progress{Enter}");
+    expect(screen.getByTestId("know-card")).toBeInTheDocument();
+    const group = screen.getByRole("group", { name: "Chấm điểm" });
+    expect(group.nextElementSibling).toContainElement(screen.getByTestId("know-card"));
+    await userEvent.click(screen.getByTestId("know-card"));
+    expect(onSuspend).toHaveBeenCalledTimes(1);
+  });
+
+  it("no onSuspend prop -> no suspend row even when revealed", async () => {
+    renderWithProviders(<CardView card={termDef} onGrade={vi.fn()} />);
+    await userEvent.click(screen.getByRole("button", { name: "Hiện đáp án" }));
+    expect(screen.queryByTestId("know-card")).toBeNull();
+  });
 });
