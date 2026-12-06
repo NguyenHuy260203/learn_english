@@ -53,6 +53,10 @@ async def test_counts_fresh_user(client, db_session):
         "due_now": 0,
         "new_remaining_today": settings.NEW_PER_DAY["standard"],
         "learning": 0,
+        "reviews_today": 0,
+        "daily_target": 10,
+        "daily_met": False,
+        "streak_days": 0,
     }
 
 

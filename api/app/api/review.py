@@ -8,7 +8,12 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import get_current_user, get_db
 from app.models.review import Review
-from app.review.budget import remaining_new_today
+from app.review.budget import (
+    daily_streak,
+    daily_target_for,
+    remaining_new_today,
+    reviews_today_count,
+)
 from app.review.grade import grade_card
 from app.review.queue import build_queue
 from app.review.suspend import list_suspended, suspend_card, unsuspend_card
@@ -57,17 +62,27 @@ async def get_counts(
 ) -> CountsOut:
     now = datetime.now(timezone.utc)
     due_now = await db.scalar(
-        select(func.count()).where(Review.user_id == user.id, Review.due <= now)
+        select(func.count()).where(
+            Review.user_id == user.id, Review.due <= now, Review.suspended == False
+        )
     )
     learning = await db.scalar(
         select(func.count()).where(
-            Review.user_id == user.id, Review.state.in_((State.Learning.value, State.Relearning.value))
+            Review.user_id == user.id,
+            Review.state.in_((State.Learning.value, State.Relearning.value)),
+            Review.suspended == False,
         )
     )
+    reviews_today = await reviews_today_count(db, user.id, now)
+    daily_target = daily_target_for(user.pace)
     return CountsOut(
         due_now=int(due_now or 0),
         new_remaining_today=await remaining_new_today(db, user, now),
         learning=int(learning or 0),
+        reviews_today=reviews_today,
+        daily_target=daily_target,
+        daily_met=reviews_today >= daily_target,
+        streak_days=await daily_streak(db, user.id, now),
     )
 
 

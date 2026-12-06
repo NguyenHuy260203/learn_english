@@ -40,8 +40,9 @@ async def build_queue(
     section_id: UUID | None = None,
     limit: int | None = None,
 ) -> QueueOut:
-    # new_remaining is the budget at queue-open, BEFORE the new cards served here
-    # are graded: a card only counts as "introduced" on its first grade (Task 4).
+    # new_remaining is the budget at queue-open (kept for display only — pace is
+    # a daily target now and no longer caps the new cards served here: a card
+    # only counts as "introduced" on its first grade).
     budget = await remaining_new_today(db, user, now)
 
     def scoped(stmt):
@@ -101,10 +102,11 @@ async def build_queue(
     ]
 
     # New: cards this user has no Review row for, in curriculum order.
-    # New cards fill whatever room the page has left after due cards; skip the
-    # query entirely when there is none (due filled the page, or limit=0).
+    # Pace is a daily TARGET, not a cap (Study UX v2): new cards fill whatever
+    # room the page has left after due cards regardless of remaining budget —
+    # skip the query entirely when there is none (due filled the page, or limit=0).
     new_room = max(0, effective_due_cap - len(due_cards))
-    new_take = min(budget, new_room)
+    new_take = new_room
     new_cards: list[QueueCard] = []
     if new_take > 0:
         # An item with a due sibling is already represented by that due card; among

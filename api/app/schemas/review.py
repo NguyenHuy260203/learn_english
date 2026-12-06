@@ -42,6 +42,10 @@ class CountsOut(BaseModel):
     due_now: int
     new_remaining_today: int
     learning: int
+    reviews_today: int
+    daily_target: int
+    daily_met: bool
+    streak_days: int
 
 
 class SuspendIn(BaseModel):
