@@ -1,7 +1,7 @@
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useLogout } from "../api/hooks";
 import { Button } from "../components/ui/Button";
-import BrowseTree from "../components/BrowseTree";
+import BookCards from "../components/BookCards";
 import DueTodayCard from "../components/DueTodayCard";
 import GoalCard from "../components/GoalCard";
 
@@ -40,12 +40,12 @@ export default function Home() {
 
   return (
     <div className="mx-auto max-w-3xl p-6">
-      <header className="mb-6 flex items-center justify-between gap-4">
+      <header className="mb-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <div className="flex min-w-0 items-center gap-3">
           <LogoMark />
-          <h1 className="truncate text-3xl font-bold tracking-tight text-slate-900">Trang chủ</h1>
+          <h1 className="min-w-0 text-3xl font-bold tracking-tight text-slate-900">Trang chủ</h1>
         </div>
-        <nav className="flex shrink-0 items-center gap-2">
+        <nav className="flex items-center gap-2">
           <Button variant="ghost" size="sm" onClick={() => navigate("/profile")}>
             Hồ sơ
           </Button>
@@ -62,7 +62,15 @@ export default function Home() {
       <main className="flex animate-fade-up flex-col gap-6">
         <DueTodayCard />
         <GoalCard />
-        <BrowseTree />
+        <BookCards />
+        <p>
+          <Link
+            to="/suspended"
+            className="text-sm font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-800"
+          >
+            Thẻ đã biết
+          </Link>
+        </p>
       </main>
     </div>
   );

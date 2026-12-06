@@ -10,6 +10,7 @@ import type {
   LookupOut,
   QueueOut,
   SectionItemsOut,
+  SuspendedListOut,
   UserOut,
 } from "./types";
 
@@ -153,3 +154,25 @@ export const useLookup = (word: string | null) =>
     enabled: !!word,
     staleTime: 24 * 60 * 60 * 1000,
   });
+
+// --- Study UX v2: suspended cards ("Biết rồi") ---
+
+export const useSuspendedList = () =>
+  useQuery({
+    queryKey: ["suspended"],
+    queryFn: () => apiFetch<SuspendedListOut>("/api/review/suspended"),
+  });
+
+/** POST /review/unsuspend — puts a "Biết rồi" card back into the deck. */
+export function useUnsuspend() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (s: SuspendInput) =>
+      apiFetch<{ ok: boolean }>("/api/review/unsuspend", { method: "POST", body: s }),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: ["suspended"] });
+      void qc.invalidateQueries({ queryKey: ["counts"] });
+      void qc.invalidateQueries({ queryKey: ["catalog"] });
+    },
+  });
+}

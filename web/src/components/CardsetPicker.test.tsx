@@ -21,9 +21,11 @@ const catalog: CatalogOut = {
           order: 1,
           due_count: 0,
           new_count: 3,
+          total_cards: 10,
+          done_cards: 2,
           sections: [
-            { id: "sec-1", order: 1, label: "Unit 1", title: "Education", due_count: 0, new_count: 2 },
-            { id: "sec-empty", order: 2, label: "Unit 2", title: "Health", due_count: 0, new_count: 0 },
+            { id: "sec-1", order: 1, label: "Unit 1", title: "Education", due_count: 0, new_count: 2, total_cards: 4, done_cards: 2 },
+            { id: "sec-empty", order: 2, label: "Unit 2", title: "Health", due_count: 0, new_count: 0, total_cards: 6, done_cards: 0 },
           ],
         },
       ],

@@ -24,9 +24,31 @@ const catalog: CatalogOut = {
           order: 1,
           due_count: 3,
           new_count: 20,
+          total_cards: 100,
+          done_cards: 50,
           sections: [
-            { id: "sec-1", order: 1, label: "Unit 1", title: "Education", due_count: 3, new_count: 17 },
-            { id: "sec-2", order: 2, label: "Unit 2", title: "Health", due_count: 0, new_count: 0 },
+            { id: "sec-1", order: 1, label: "Unit 1", title: "Education", due_count: 3, new_count: 17, total_cards: 40, done_cards: 40 },
+            { id: "sec-2", order: 2, label: "Unit 2", title: "Health", due_count: 0, new_count: 0, total_cards: 60, done_cards: 10 },
+          ],
+        },
+      ],
+    },
+    {
+      track: "sentence",
+      books: [
+        {
+          id: "book-2",
+          slug: "sentences",
+          title: "1000 Common Sentences",
+          track: "sentence",
+          grouping_label: "Part",
+          order: 1,
+          due_count: 0,
+          new_count: 5,
+          total_cards: 200,
+          done_cards: 200,
+          sections: [
+            { id: "sec-s1", order: 1, label: "Part 1", title: "Greetings", due_count: 0, new_count: 5, total_cards: 200, done_cards: 200 },
           ],
         },
       ],
@@ -48,26 +70,48 @@ test("due_now = 0 shows calm empty state", async () => {
   expect(await screen.findByText(/Không có thẻ nào đến hạn/)).toBeInTheDocument();
 });
 
-test("renders book, sections, badges and section links", async () => {
-  server.use(me, ...homeHandlers({ catalog }));
+test("daily goal progress shows x/y and streak", async () => {
+  server.use(
+    me,
+    ...homeHandlers({
+      counts: { reviews_today: 3, daily_target: 5, daily_met: false, streak_days: 3 },
+    }),
+  );
   renderRoute("/");
-  expect(await screen.findByText("IELTS Vocabulary")).toBeInTheDocument();
-  const link = await screen.findByRole("link", { name: /Unit 1/ });
-  expect(link).toHaveAttribute("href", "/review?book=ielts-vocab&section=sec-1");
-  expect(link).toHaveAccessibleName(/đến hạn 3(\D|$)/);
-  expect(link).toHaveAccessibleName(/mới 17(\D|$)/);
-  const zero = screen.getByRole("link", { name: /Unit 2/ });
-  expect(zero).toHaveAccessibleName(/đến hạn 0(\D|$)/);
-  expect(zero).toHaveAccessibleName(/mới 0(\D|$)/);
+  expect(await screen.findByText(/3\/5 thẻ/)).toBeInTheDocument();
+  expect(screen.getByText(/3 ngày liên tiếp/)).toBeInTheDocument();
 });
 
-test("grouping_label null never renders null/undefined", async () => {
-  const c: CatalogOut = structuredClone(catalog);
-  c.tracks[0].books[0].grouping_label = null;
-  server.use(me, ...homeHandlers({ catalog: c }));
-  const { container } = renderRoute("/");
-  expect(await screen.findByText("IELTS Vocabulary")).toBeInTheDocument();
-  expect(container.textContent).not.toMatch(/null|undefined/);
+test("daily goal met shows celebration, not a blocker", async () => {
+  server.use(
+    me,
+    ...homeHandlers({
+      counts: { due_now: 2, reviews_today: 12, daily_target: 10, daily_met: true, streak_days: 7 },
+    }),
+  );
+  renderRoute("/");
+  expect(await screen.findByText(/Đã đạt mục tiêu/)).toBeInTheDocument();
+  // Queue still returns cards: review entry stays available.
+  expect(screen.getByRole("link", { name: /Ôn 2 thẻ/ })).toBeInTheDocument();
+});
+
+test("renders book cards with cover, progress and links to /book/:slug", async () => {
+  server.use(me, ...homeHandlers({ catalog }));
+  renderRoute("/");
+  const bookLink = await screen.findByRole("link", { name: /IELTS Vocabulary/ });
+  expect(bookLink).toHaveAttribute("href", "/book/ielts-vocab");
+  expect(screen.getByAltText(/IELTS Vocabulary/)).toHaveAttribute("src", "/covers/collocation.png");
+  expect(screen.getByRole("progressbar", { name: /Tiến độ IELTS Vocabulary/ })).toHaveAttribute(
+    "aria-valuenow",
+    "50",
+  );
+  const sentenceLink = screen.getByRole("link", { name: /1000 Common Sentences/ });
+  expect(sentenceLink).toHaveAttribute("href", "/book/sentences");
+  expect(screen.getByAltText(/1000 Common Sentences/)).toHaveAttribute("src", "/covers/sentence.jpg");
+  expect(screen.getByRole("progressbar", { name: /Tiến độ 1000 Common Sentences/ })).toHaveAttribute(
+    "aria-valuenow",
+    "100",
+  );
 });
 
 test("empty catalog shows empty state", async () => {
@@ -109,6 +153,15 @@ test("present goal shows progress, points and streak", async () => {
   expect(screen.getByText(/1234/)).toBeInTheDocument();
   expect(screen.getByText(/Chuỗi hiện tại: 2 tuần/)).toBeInTheDocument();
   expect(screen.getByText(/Tốt nhất: 5 tuần/)).toBeInTheDocument();
+});
+
+test("header title never crops on mobile viewport (wrap not truncate)", async () => {
+  server.use(me, ...homeHandlers());
+  renderRoute("/");
+  const h1 = await screen.findByRole("heading", { name: "Trang chủ" });
+  expect(h1.className).not.toMatch(/truncate/);
+  const header = h1.closest("header");
+  expect(header?.className).toMatch(/flex-wrap/);
 });
 
 test("logout navigates to /login", async () => {
