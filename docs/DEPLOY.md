@@ -46,6 +46,11 @@ Edit `.env`:
 
 ## 3. First boot (migrate + seed)
 
+**Populate seed data first.** The seeder reads `pdf_vocabulary/` on the host (bind-mounted read-only at
+`/data`), and it must contain `all_vocabulary_merged.json`, `1000_common_phrases.json` and
+`oxford_dictionary.json` before first boot. A fresh `git clone` may leave it empty (it is tracked as a
+gitlink); if files are missing the api exits with a message naming them.
+
 ```sh
 docker compose -f docker-compose.prod.yml up -d --build
 docker compose -f docker-compose.prod.yml logs -f api   # wait for "Uvicorn running"
@@ -68,7 +73,7 @@ Check health: `docker compose -f docker-compose.prod.yml ps` (api should be `hea
 ## 4. Backups and restore
 
 The `backup` service writes compressed `pg_dump` files to the `backups` volume on `BACKUP_CRON`
-and keeps the newest `BACKUP_KEEP`. List them:
+(evaluated on the container clock, which is UTC, not local time) and keeps the newest `BACKUP_KEEP`. List them:
 
 ```sh
 docker compose -f docker-compose.prod.yml exec backup ls -lh /backups
@@ -95,7 +100,7 @@ Alembic's version table is part of the dump, so the api's migrate-on-start is a 
   memory; with more workers each would keep its own counters and the effective limit would multiply.
   Scale up only after moving the limiter to shared storage.
 - **X-Forwarded-For is trusted end-to-end.** The lightweight anti-spam limiter keys on the client IP
-  taken from `X-Forwarded-For` (uvicorn `--proxy-headers`, `TRUSTED_PROXY_HOSTS=*`). `*` is acceptable
+  taken from `X-Forwarded-For` (via the app's `ProxyHeadersMiddleware`, driven by `TRUSTED_PROXY_HOSTS=*`; uvicorn is not started with `--proxy-headers`). `*` is acceptable
   only because api is unpublished and reachable solely through `web`. This is best-effort for v1: a
   determined client could spoof XFF through the proxy chain. Acceptable per spec section 10.
 - Do not add `ports:` to `api`/`db`/`backup`; doing so breaks the trust assumption above.
