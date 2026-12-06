@@ -8,6 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.gamification.service import award_new_card
 from app.models.item import Card
 from app.models.review import Review, ReviewLog
+from app.models.user import User
 from app.review.budget import maybe_award_daily_bonus
 from app.review.fsrs import (
     SCHEDULER,
@@ -53,7 +54,17 @@ async def grade_card(
             review = await db.get(Review, (user_id, card_id))
             if review is None:
                 raise
-            return await _grade_existing(db, user_id, review, card_id, rating, duration_ms, now)
+            # I-2.1: pass user so the daily bonus is not skipped when a concurrent
+            # first-grade race routes us through this fallback (bonus stays
+            # once-per-day via the guard inside maybe_award_daily_bonus).
+            # db.rollback() expired the ORM user, so re-fetch it by the id
+            # captured before the rollback — otherwise attribute access inside
+            # maybe_award_daily_bonus would trigger an implicit async refresh.
+            fresh_user = await db.get(User, user_id)
+            return await _grade_existing(
+                db, user_id, review, card_id, rating, duration_ms, now,
+                user=fresh_user if fresh_user is not None else user,
+            )
         return GradeOut(
             card_id=card_id, due=fields["due"], state=fields["state"],
             reps=reps, lapses=lapses, is_new_introduced=True,

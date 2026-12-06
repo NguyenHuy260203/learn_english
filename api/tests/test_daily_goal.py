@@ -26,6 +26,7 @@ from app.review.budget import (
     maybe_award_daily_bonus,
     reviews_today_count,
 )
+from app.security import hash_password
 
 PW = "correct-horse-battery"
 UTC = timezone.utc
@@ -297,3 +298,85 @@ async def test_counts_due_and_learning_exclude_suspended(client, db_session):
     body = (await client.get("/api/review/counts")).json()
     assert body["due_now"] == 1
     assert body["learning"] == 1
+
+
+@pytest.mark.asyncio
+async def test_bonus_awarded_on_concurrent_first_grade_fallback(client, db_session):
+    """I-2.1: a concurrent first-grade race routes grade_card through the
+    IntegrityError fallback (_grade_existing); the daily bonus must still be
+    awarded there.
+
+    Deterministic race simulation, entirely inside the request session's
+    transaction (no cross-connection locks):
+    - the "rival winner's" rows (Review + target-reaching ReviewLogs) are seeded
+      in the same transaction;
+    - an interceptor on db_session.get hides the rival Review row from the
+      initial lookup — exactly what happens when a concurrent transaction wins
+      the INSERT race and this request's first read misses it;
+    - the new-card INSERT therefore hits the real unique-constraint
+      IntegrityError at commit time, and the real except-branch runs.
+    """
+    cards = await _seed_cards(db_session, 5)
+    card = cards[0]
+    user = User(id=uuid.uuid4(), email=f"{uuid.uuid4()}@x.io",
+                password_hash=hash_password(PW), pace="chill", points_total=0)
+    db_session.add(user)
+    await db_session.flush()  # user first: UoW doesn't infer User->Review order
+    now = datetime.now(UTC)
+    # Rival winner of the race: their committed Review row + ReviewLogs putting
+    # reviews_today at the chill target (5).
+    db_session.add(Review(
+        user_id=user.id, card_id=card.id, due=now + timedelta(days=1),
+        stability=1.0, difficulty=5.0, reps=1, lapses=0, state=1,
+        last_reviewed=now,
+    ))
+    for c in cards:
+        db_session.add(ReviewLog(
+            id=uuid.uuid4(), user_id=user.id, card_id=c.id, rating=3,
+            reviewed_at=now,
+        ))
+    await db_session.flush()
+    # Commit to the OUTER fixture transaction: the rival's race-winning state
+    # must survive the app's db.rollback() inside the fallback (with
+    # join_transaction_mode="create_savepoint", commit() only releases this
+    # request's savepoint; the fixture teardown still rolls everything back).
+    await db_session.commit()
+
+    # Hide the rival Review row from the initial db.get only — the re-fetch
+    # inside the fallback (after rollback) must find it. Capture the key now:
+    # after the app's rollback the ORM user is expired and touching attributes
+    # inside the interceptor would trigger an implicit async refresh.
+    rival_key = (user.id, card.id)
+    real_get = db_session.get
+
+    async def get_hiding_rival_row(*args, **kwargs):
+        if args[:2] == (Review, rival_key):
+            get_hiding_rival_row.called = True
+            if not get_hiding_rival_row.raced:
+                get_hiding_rival_row.raced = True
+                return None
+        return await real_get(*args, **kwargs)
+
+    get_hiding_rival_row.raced = False
+    get_hiding_rival_row.called = False
+    db_session.get = get_hiding_rival_row  # type: ignore[method-assign]
+
+    r = await client.post("/api/auth/login",
+                          json={"email": user.email, "password": PW})
+    assert r.status_code == 200, r.text
+
+    r = await client.post(
+        "/api/review/grade", json={"card_id": str(card.id), "rating": 3}
+    )
+    assert r.status_code == 200
+    body = r.json()
+    assert body["is_new_introduced"] is False  # went through _grade_existing
+    assert get_hiding_rival_row.called, "interceptor never saw the rival lookup"
+
+    # The fallback path awarded the daily bonus exactly once.
+    events = await _daily_goal_events(db_session, user.id)
+    assert len(events) == 1
+    assert events[0].points == settings.POINTS_DAILY_BONUS
+    # new-card points were NOT re-awarded on the fallback (the rival's grade
+    # points belong to the rival's transaction); the bonus is the only extra.
+    assert await _user_points(db_session, user.id) == settings.POINTS_DAILY_BONUS
