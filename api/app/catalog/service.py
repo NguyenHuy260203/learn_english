@@ -1,5 +1,6 @@
 from collections import defaultdict
 from datetime import datetime
+from uuid import UUID
 
 import sqlalchemy as sa
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -7,7 +8,15 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.models.book import Book, Section
 from app.models.item import Card, Item
 from app.models.review import Review
-from app.schemas.catalog import BookNode, CatalogOut, SectionNode, TrackNode
+from app.schemas.catalog import (
+    BookNode,
+    CatalogOut,
+    SectionCardNode,
+    SectionItemNode,
+    SectionItemsOut,
+    SectionNode,
+    TrackNode,
+)
 
 
 async def build_catalog(db: AsyncSession, user, now: datetime) -> CatalogOut:
@@ -58,3 +67,45 @@ async def build_catalog(db: AsyncSession, user, now: datetime) -> CatalogOut:
         node.new_count += sec.new_count
 
     return CatalogOut(tracks=[TrackNode(track=t, books=b) for t, b in tracks.items()])
+
+
+async def list_section_items(
+    db: AsyncSession, user, section_id: UUID
+) -> SectionItemsOut:
+    """Items -> cards in a Section with this user's per-card `is_new`.
+
+    is_new = this user has no Review row for the card (same as catalog "new").
+    Ordered by Item.order then Card.order. Unknown section -> empty list.
+    """
+    rows_q = (
+        sa.select(
+            Item.id, Item.order, Item.kind, Item.term,
+            Card.id, Card.template, Card.order, Review.card_id,
+        )
+        .select_from(Item)
+        .join(Card, Card.item_id == Item.id)
+        .outerjoin(Review, sa.and_(Review.card_id == Card.id, Review.user_id == user.id))
+        .where(Item.section_id == section_id)
+        .order_by(Item.order, Card.order)
+    )
+
+    items: dict = {}
+    order: list = []
+    for item_id, item_order, kind, term, card_id, template, card_order, reviewed in (
+        await db.execute(rows_q)
+    ).all():
+        node = items.get(item_id)
+        if node is None:
+            node = SectionItemNode(
+                item_id=item_id, order=item_order, kind=kind, term=term, cards=[]
+            )
+            items[item_id] = node
+            order.append(item_id)
+        node.cards.append(
+            SectionCardNode(
+                card_id=card_id, template=template, order=card_order,
+                is_new=reviewed is None,
+            )
+        )
+
+    return SectionItemsOut(section_id=section_id, items=[items[i] for i in order])

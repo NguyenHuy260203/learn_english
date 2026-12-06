@@ -30,3 +30,23 @@ class TrackNode(BaseModel):
 
 class CatalogOut(BaseModel):
     tracks: list[TrackNode]
+
+
+class SectionCardNode(BaseModel):
+    card_id: UUID
+    template: str
+    order: int
+    is_new: bool
+
+
+class SectionItemNode(BaseModel):
+    item_id: UUID
+    order: int
+    kind: str
+    term: str
+    cards: list[SectionCardNode]
+
+
+class SectionItemsOut(BaseModel):
+    section_id: UUID
+    items: list[SectionItemNode]
