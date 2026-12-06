@@ -2,6 +2,7 @@ import logging
 
 from fastapi import APIRouter, FastAPI
 from starlette.middleware.sessions import SessionMiddleware
+from uvicorn.middleware.proxy_headers import ProxyHeadersMiddleware
 
 from app.api.auth import router as auth_router
 from app.api.catalog import router as catalog_router
@@ -28,6 +29,12 @@ def create_app() -> FastAPI:
         same_site="lax",
         max_age=settings.SESSION_MAX_AGE,
     )
+
+    # Added last => outermost: rewrites request.client from X-Forwarded-For (only when
+    # the peer is trusted) before anything else, so the auth limiter keys on the real IP.
+    trusted = [h.strip() for h in settings.TRUSTED_PROXY_HOSTS.split(",") if h.strip()]
+    if trusted:
+        app.add_middleware(ProxyHeadersMiddleware, trusted_hosts=trusted)
 
     api = APIRouter(prefix="/api")
 

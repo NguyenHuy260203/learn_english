@@ -91,3 +91,34 @@ def test_limiter_direct_keys_and_none_host():
     assert ei.value.status_code == 429
     ratelimit.check("1.2.3.4", "login")  # other host unaffected
     ratelimit.check(None, "register")  # other route unaffected
+
+
+@pytest.mark.asyncio
+async def test_rate_limit_keys_on_forwarded_ip(monkeypatch, db_session):
+    from app.api.deps import get_db
+    from app.main import create_app
+
+    monkeypatch.setattr(settings, "TRUSTED_PROXY_HOSTS", "*", raising=False)
+    monkeypatch.setattr(settings, "AUTH_RATELIMIT_MAX", 3)
+    application = create_app()
+
+    async def _override():
+        yield db_session
+
+    application.dependency_overrides[get_db] = _override
+
+    async with httpx.AsyncClient(
+        transport=httpx.ASGITransport(app=application), base_url="http://test"
+    ) as c:
+        body = {"email": "nobody@example.com", "password": PW}
+        h1 = {"X-Forwarded-For": "1.1.1.1"}
+        codes = [
+            (await c.post("/api/auth/login", json=body, headers=h1)).status_code
+            for _ in range(4)
+        ]
+        assert codes[:3] == [401, 401, 401]
+        assert codes[3] == 429
+        r = await c.post(
+            "/api/auth/login", json=body, headers={"X-Forwarded-For": "2.2.2.2"}
+        )
+        assert r.status_code == 401

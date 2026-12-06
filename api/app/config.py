@@ -17,6 +17,8 @@ class Settings(BaseSettings):
     TZ: str = "Asia/Ho_Chi_Minh"
     AUTH_RATELIMIT_MAX: int = 10
     AUTH_RATELIMIT_WINDOW_SEC: int = 60
+    # Comma-separated peers whose X-Forwarded-For is trusted (or "*"). Empty disables.
+    TRUSTED_PROXY_HOSTS: str = "127.0.0.1"
     NEW_PER_DAY: dict[str, int] = {"chill": 5, "standard": 10, "hardcore": 20}
     POINTS_PER_NEW_CARD: int = 10
     GOAL_COMPLETION_BONUS: int = 50
