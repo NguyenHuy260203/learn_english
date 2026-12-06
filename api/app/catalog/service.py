@@ -48,12 +48,15 @@ async def build_catalog(db: AsyncSession, user, now: datetime) -> CatalogOut:
             new[section_id] += 1
             total[section_id] += 1
             continue
-        # Review row exists (suspended or not) -> done.
+        if suspended:
+            # Suspended cards are excluded from ALL progress counters
+            # (total/done/due) so they never block unit completion: a unit is
+            # completed when every NON-suspended card has a Review.
+            continue
         done[section_id] += 1
+        total[section_id] += 1
         if review_due <= now:
             due[section_id] += 1
-        if not suspended:
-            total[section_id] += 1
 
     books: dict = {}
     tracks: dict[str, list[BookNode]] = {}

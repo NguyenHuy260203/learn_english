@@ -11,7 +11,7 @@ class SectionNode(BaseModel):
     due_count: int
     new_count: int
     # Progress: total = cards not suspended for this user; done = cards with a
-    # Review row (suspended or not). completed = done_cards == total_cards.
+    # Review row AND not suspended. completed = done_cards == total_cards.
     total_cards: int
     done_cards: int
 

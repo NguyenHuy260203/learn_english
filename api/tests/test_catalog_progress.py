@@ -1,10 +1,13 @@
 """Catalog progress: total_cards / done_cards per Section and Book.
 
-Semantics (spec 2026-12-06-study-ux-v2, "Backend — catalog progress"):
+Semantics (spec 2026-12-06-study-ux-v2, "Backend — catalog progress",
+user requirement #4):
 - total_cards = cards NOT suspended for this user (unseen cards count too).
-- done_cards  = cards that have a Review row, suspended or not.
+- done_cards  = cards that have a Review row AND are not suspended.
 - completed (frontend) = done_cards == total_cards.
-Pin: suspending a card WITHOUT a Review lowers total by 1, leaves done alone.
+Pin: suspending a card (with or without a prior Review) removes it from BOTH
+total and done, so the unit completes once every non-suspended card has a
+Review.
 """
 import uuid
 from datetime import datetime, timedelta, timezone
@@ -103,15 +106,13 @@ async def test_progress_completed(client, db_session):
 
 
 @pytest.mark.asyncio
-async def test_progress_suspend_without_review(client, db_session):
-    """Suspend a never-reviewed card: total drops 1, done unchanged.
+async def test_progress_suspend_with_review(client, db_session):
+    """Suspend a card that already has a Review: excluded from total AND done.
 
-    A card is "suspended" here via the Review.suspended flag — so to pin the
-    "suspend a card with no prior Review row" path we simulate exactly what the
-    suspend endpoint does NOT do (it creates a Review). Instead: 3 cards, 2
-    reviewed, then suspend card 3 by flipping its Review's suspended flag on a
-    card that DOES have a Review → total excludes it (still not done-equal),
-    done counts it (has a Review row).
+    3 cards, all graded -> completed. Then suspend card 3: per spec semantics
+    (done = reviewed AND not suspended) both counters drop -> the unit is
+    STILL completed. The old buggy semantics reported (total=2, done=3) which
+    broke the completed badge forever after any suspend.
     """
     book = await _book(db_session)
     sec, cards = await _section(db_session, book, 1, 3)
@@ -128,13 +129,14 @@ async def test_progress_suspend_without_review(client, db_session):
     s = b["sections"][0]
     assert (s["total_cards"], s["done_cards"]) == (3, 3)
 
-    # Suspend card 3 (it HAS a Review): total -> 2, done stays 3.
+    # Suspend card 3 (it HAS a Review): both total and done drop to 2 -> done == total.
     reviews[2].suspended = True
     await db_session.flush()
     b = await _acatalog(client)
     s = b["sections"][0]
-    assert (s["total_cards"], s["done_cards"]) == (2, 3)
-    assert (b["total_cards"], b["done_cards"]) == (2, 3)
+    assert (s["total_cards"], s["done_cards"]) == (2, 2)
+    assert (b["total_cards"], b["done_cards"]) == (2, 2)
+    assert s["done_cards"] == s["total_cards"]
 
 
 @pytest.mark.asyncio
@@ -157,6 +159,42 @@ async def test_progress_suspend_endpoint_on_unreviewed_card(client, app, db_sess
 
     b = await _acatalog(client)
     s = b["sections"][0]
-    assert (s["total_cards"], s["done_cards"]) == (2, 1)
-    assert (b["total_cards"], b["done_cards"]) == (2, 1)
+    assert (s["total_cards"], s["done_cards"]) == (2, 0)
+    assert (b["total_cards"], b["done_cards"]) == (2, 0)
     # Not completed yet: the 2 unseen cards still count toward total.
+    assert s["done_cards"] != s["total_cards"]
+
+
+@pytest.mark.asyncio
+async def test_progress_suspend_then_grade_rest_completed(client, app, db_session):
+    """Reviewer-focus case: suspend 1 card, grade the remaining 2 -> completed.
+
+    Per spec + user requirement #4, a unit is complete when every NON-suspended
+    card has a Review. A suspended card must never block completion (old
+    semantics: done included suspended Reviews -> done=3 > total=2 -> the
+    completed badge could never come back).
+    """
+    book = await _book(db_session)
+    sec, cards = await _section(db_session, book, 1, 3)
+    uid = await _register(client)
+
+    # Suspend card 1 first (no Review yet -> endpoint creates a suspended Review).
+    r = await client.post("/api/review/suspend", json={"card_id": str(cards[0].id)})
+    assert r.status_code == 200
+    b = await _acatalog(client)
+    s = b["sections"][0]
+    assert (s["total_cards"], s["done_cards"]) == (2, 0)
+
+    # Grade the remaining 2 cards.
+    now = datetime.now(timezone.utc)
+    db_session.add_all(
+        [Review(user_id=uid, card_id=c.id, due=now + timedelta(days=1)) for c in cards[1:]]
+    )
+    await db_session.flush()
+
+    # done == total == 2 -> completed, suspended card does not block it.
+    b = await _acatalog(client)
+    s = b["sections"][0]
+    assert (s["total_cards"], s["done_cards"]) == (2, 2)
+    assert (b["total_cards"], b["done_cards"]) == (2, 2)
+    assert s["done_cards"] == s["total_cards"]
