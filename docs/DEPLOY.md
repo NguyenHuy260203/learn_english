@@ -74,24 +74,20 @@ and keeps the newest `BACKUP_KEEP`. List them:
 docker compose -f docker-compose.prod.yml exec backup ls -lh /backups
 ```
 
+Backups are plain SQL, gzip-compressed (`ielts-YYYYmmdd-HHMMSS.sql.gz`, i.e. `pg_dump | gzip`).
+
 Restore (replaces current data). Stop the api so nothing writes during the restore:
 
 ```sh
 docker compose -f docker-compose.prod.yml stop api web
-# copy the chosen dump out of the backup container, then load it into db
-docker compose -f docker-compose.prod.yml cp backup:/backups/<dump-file> ./restore.dump
-docker compose -f docker-compose.prod.yml exec -T db sh -c \
-  'dropdb -U "$POSTGRES_USER" --if-exists "$POSTGRES_DB" && createdb -U "$POSTGRES_USER" "$POSTGRES_DB"'
-# custom-format dump (.dump):
-docker compose -f docker-compose.prod.yml exec -T db sh -c \
-  'pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --no-owner' < restore.dump
-# plain SQL dump (.sql.gz) instead:
-#   gunzip -c restore.sql.gz | docker compose -f docker-compose.prod.yml exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
+# copy the chosen dump out of the backup container
+docker compose -f docker-compose.prod.yml cp backup:/backups/<ielts-file>.sql.gz ./restore.sql.gz
+docker compose -f docker-compose.prod.yml exec -T db sh -c   'dropdb -U "$POSTGRES_USER" --if-exists "$POSTGRES_DB" && createdb -U "$POSTGRES_USER" "$POSTGRES_DB"'
+gunzip -c restore.sql.gz | docker compose -f docker-compose.prod.yml exec -T db sh -c   'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
 docker compose -f docker-compose.prod.yml up -d
 ```
 
-Use whichever restore line matches the dump's format (see `ops/backup`). Alembic's version table is
-part of the dump, so the api's migrate-on-start is a no-op afterwards.
+Alembic's version table is part of the dump, so the api's migrate-on-start is a no-op afterwards.
 
 ## 5. Constraints and caveats
 
