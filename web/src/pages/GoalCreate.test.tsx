@@ -1,0 +1,149 @@
+import { screen, waitFor, fireEvent } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { http, HttpResponse } from "msw";
+import { server } from "../test/server";
+import { renderRoute } from "../test/utils";
+import { homeHandlers } from "../test/homeMocks";
+import type { CatalogOut, CurrentStateOut } from "../api/types";
+
+const me = http.get("/api/me", () =>
+  HttpResponse.json({ id: "u1", email: "a@b.co", pace: "standard", onboarded: true }),
+);
+
+const catalog: CatalogOut = {
+  tracks: [
+    {
+      track: "collocation",
+      books: [
+        {
+          id: "book-1",
+          slug: "ielts-vocab",
+          title: "IELTS Vocabulary",
+          track: "collocation",
+          grouping_label: "Unit",
+          order: 1,
+          due_count: 0,
+          new_count: 20,
+          sections: [
+            { id: "sec-1", order: 1, label: "Unit 1", title: "Education", due_count: 0, new_count: 17 },
+            { id: "sec-2", order: 2, label: "Unit 2", title: "Health", due_count: 0, new_count: 0 },
+          ],
+        },
+        {
+          id: "book-empty",
+          slug: "empty",
+          title: "Empty Book",
+          track: "collocation",
+          grouping_label: "Unit",
+          order: 2,
+          due_count: 0,
+          new_count: 0,
+          sections: [],
+        },
+      ],
+    },
+  ],
+};
+
+const goalState = (over: Partial<CurrentStateOut> = {}): CurrentStateOut => ({
+  week_start: "2026-12-01",
+  goal: null,
+  reminder: true,
+  suggested_target: 50,
+  points_total: 0,
+  streak: { current_weeks: 0, best_weeks: 0, active: false },
+  ...over,
+});
+
+function mountAt(path = "/goal", over: Partial<CurrentStateOut> = {}) {
+  server.use(
+    me,
+    http.get("/api/catalog", () => HttpResponse.json(catalog)),
+    http.get("/api/goals/current", () => HttpResponse.json(goalState(over))),
+  );
+  return renderRoute(path);
+}
+
+test("selecting a book shows its new_count and pre-fills target = min(suggested, newRemaining)", async () => {
+  mountAt();
+  await screen.findByLabelText("Theo sách");
+  await userEvent.selectOptions(screen.getByLabelText("Chọn sách"), "book-1");
+  expect(screen.getByText(/20 thẻ mới/)).toBeInTheDocument();
+  const target = screen.getByLabelText("Số thẻ mới mục tiêu") as HTMLInputElement;
+  expect(target.value).toBe("20"); // min(50, 20)
+});
+
+test("target above newRemaining clamps to newRemaining; below 1 clamps to 1", async () => {
+  mountAt();
+  await screen.findByLabelText("Theo sách");
+  await userEvent.selectOptions(screen.getByLabelText("Chọn sách"), "book-1");
+  const target = screen.getByLabelText("Số thẻ mới mục tiêu") as HTMLInputElement;
+  fireEvent.change(target, { target: { value: "99" } });
+  expect(target.value).toBe("20");
+  fireEvent.change(target, { target: { value: "0" } });
+  expect(target.value).toBe("1");
+});
+
+test("submit posts book scope then navigates home", async () => {
+  let posted: unknown = null;
+  const { router } = mountAt();
+  server.use(
+    ...homeHandlers({ catalog }),
+    http.post("/api/goals", async ({ request }) => {
+      posted = await request.json();
+      return HttpResponse.json({
+        id: "g1", week_start: "2026-12-01", scope_type: "book",
+        scope_ref: { book_id: "book-1" }, target_new_cards: 20,
+        achieved_new_cards: 0, status: "active", completed_at: null,
+      });
+    }),
+  );
+  await screen.findByLabelText("Theo sách");
+  await userEvent.selectOptions(screen.getByLabelText("Chọn sách"), "book-1");
+  await userEvent.click(screen.getByRole("button", { name: "Đặt mục tiêu" }));
+  await waitFor(() => expect(router.state.location.pathname).toBe("/"));
+  expect(posted).toEqual({ scope_type: "book", scope_ref: { book_id: "book-1" }, target_new_cards: 20 });
+});
+
+test("section scope posts a section_id ref", async () => {
+  let posted: unknown = null;
+  const { router } = mountAt();
+  server.use(
+    ...homeHandlers({ catalog }),
+    http.post("/api/goals", async ({ request }) => {
+      posted = await request.json();
+      return HttpResponse.json({
+        id: "g1", week_start: "2026-12-01", scope_type: "section",
+        scope_ref: { section_id: "sec-1" }, target_new_cards: 17,
+        achieved_new_cards: 0, status: "active", completed_at: null,
+      });
+    }),
+  );
+  await screen.findByLabelText("Theo phần");
+  await userEvent.click(screen.getByLabelText("Theo phần"));
+  await userEvent.selectOptions(screen.getByLabelText("Chọn phần"), "sec-1");
+  await userEvent.click(screen.getByRole("button", { name: "Đặt mục tiêu" }));
+  await waitFor(() => expect(router.state.location.pathname).toBe("/"));
+  expect(posted).toEqual({ scope_type: "section", scope_ref: { section_id: "sec-1" }, target_new_cards: 17 });
+});
+
+test("scope with 0 new cards disables submit and shows a message", async () => {
+  mountAt();
+  await screen.findByLabelText("Theo sách");
+  await userEvent.selectOptions(screen.getByLabelText("Chọn sách"), "book-empty");
+  expect(screen.getByText("Phạm vi này không còn thẻ mới")).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Đặt mục tiêu" })).toBeDisabled();
+});
+
+test("a 409 from POST shows the already-completed notice without crashing", async () => {
+  mountAt();
+  server.use(
+    http.post("/api/goals", () =>
+      HttpResponse.json({ detail: "goal already completed" }, { status: 409 }),
+    ),
+  );
+  await screen.findByLabelText("Theo sách");
+  await userEvent.selectOptions(screen.getByLabelText("Chọn sách"), "book-1");
+  await userEvent.click(screen.getByRole("button", { name: "Đặt mục tiêu" }));
+  expect(await screen.findByText(/đã hoàn thành/)).toBeInTheDocument();
+});

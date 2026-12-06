@@ -13,6 +13,7 @@ class SectionNode(BaseModel):
 
 
 class BookNode(BaseModel):
+    id: UUID
     slug: str
     title: str
     track: str

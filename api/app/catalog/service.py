@@ -52,7 +52,7 @@ async def build_catalog(db: AsyncSession, user, now: datetime) -> CatalogOut:
         node = books.get(book.id)
         if node is None:
             node = BookNode(
-                slug=book.slug, title=book.title, track=book.track,
+                id=book.id, slug=book.slug, title=book.title, track=book.track,
                 grouping_label=book.grouping_label, order=book.order,
                 due_count=0, new_count=0, sections=[],
             )

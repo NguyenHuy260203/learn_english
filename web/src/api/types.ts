@@ -49,6 +49,7 @@ export interface SectionNode {
 }
 
 export interface BookNode {
+  id: string;
   slug: string;
   title: string;
   track: string;

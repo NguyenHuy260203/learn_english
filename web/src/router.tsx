@@ -1,5 +1,6 @@
 import type { RouteObject } from "react-router-dom";
 import RequireAuth from "./auth/RequireAuth";
+import GoalCreate from "./pages/GoalCreate";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Onboarding from "./pages/Onboarding";
@@ -12,4 +13,5 @@ export const routes: RouteObject[] = [
   { path: "/", element: <RequireAuth><Home /></RequireAuth> },
   { path: "/onboarding", element: <RequireAuth><Onboarding /></RequireAuth> },
   { path: "/review", element: <RequireAuth><Review /></RequireAuth> },
+  { path: "/goal", element: <RequireAuth><GoalCreate /></RequireAuth> },
 ];

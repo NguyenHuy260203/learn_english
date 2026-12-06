@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useGoalCurrent } from "../api/hooks";
 
 export default function GoalCard() {
@@ -22,11 +23,13 @@ export default function GoalCard() {
             value={goal.achieved_new_cards}
             aria-label="Tiến độ thẻ mới"
           />
+          <Link to="/goal" className="text-sm text-blue-700 underline">Sửa mục tiêu</Link>
         </div>
       ) : (
         reminder && (
           <p className="mb-2 rounded bg-yellow-50 p-2 text-yellow-800">
-            Bạn chưa đặt mục tiêu tuần này. Hãy đặt mục tiêu tuần để giữ nhịp học.
+            Bạn chưa đặt mục tiêu tuần này.{" "}
+            <Link to="/goal" className="font-medium underline">Đặt mục tiêu tuần</Link> để giữ nhịp học.
           </p>
         )
       )}

@@ -16,6 +16,7 @@ const catalog: CatalogOut = {
       track: "collocation",
       books: [
         {
+          id: "book-1",
           slug: "ielts-vocab",
           title: "IELTS Vocabulary",
           track: "collocation",
@@ -75,11 +76,11 @@ test("empty catalog shows empty state", async () => {
   expect(await screen.findByText(/Chưa có sách/)).toBeInTheDocument();
 });
 
-test("reminder banner shown when no goal; not a link", async () => {
+test("reminder banner shown when no goal links to goal creation", async () => {
   server.use(me, ...homeHandlers({ goal: { ...defaultGoalState, reminder: true } }));
   renderRoute("/");
-  const banner = await screen.findByText(/đặt mục tiêu tuần/i);
-  expect(banner.closest("a")).toBeNull();
+  const link = await screen.findByRole("link", { name: /Đặt mục tiêu tuần/ });
+  expect(link).toHaveAttribute("href", "/goal");
 });
 
 test("present goal shows progress, points and streak", async () => {

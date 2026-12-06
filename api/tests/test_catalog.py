@@ -90,6 +90,7 @@ async def test_catalog_counts_due_and_new(client, db_session):
     t = body["tracks"][0]
     assert t["track"] == "collocation"
     b = t["books"][0]
+    assert b["id"] == str(book.id)
     assert b["slug"] == book.slug
     assert b["track"] == "collocation"
     assert b["grouping_label"] == "Unit"
