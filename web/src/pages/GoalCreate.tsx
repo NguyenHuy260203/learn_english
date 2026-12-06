@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useCatalog, useGoalCurrent, useSetGoal } from "../api/hooks";
 import { ApiError } from "../api/client";
 import type { BookNode, GoalInput, SectionNode } from "../api/types";
+import CardsetPicker from "../components/CardsetPicker";
 
 type Scope = "book" | "section" | "cardset";
 
@@ -19,6 +20,8 @@ export default function GoalCreate() {
   const [scope, setScope] = useState<Scope>("book");
   const [bookId, setBookId] = useState("");
   const [sectionId, setSectionId] = useState("");
+  const [cardIds, setCardIds] = useState<string[]>([]);
+  const [cardsetNew, setCardsetNew] = useState(0);
   const [target, setTarget] = useState(1);
 
   const books: BookNode[] = useMemo(
@@ -37,7 +40,9 @@ export default function GoalCreate() {
       ? books.find((b) => b.id === bookId)?.new_count
       : scope === "section"
         ? sections.find((x) => x.section.id === sectionId)?.section.new_count
-        : undefined; // cardset branch is filled in Task 4
+        : cardIds.length > 0
+          ? cardsetNew // hand-pick cap = count of selected cards that are new
+          : undefined;
 
   // Pre-fill target when the scope's new-remaining changes.
   useEffect(() => {
@@ -70,7 +75,11 @@ export default function GoalCreate() {
     newRemaining != null &&
     newRemaining > 0 &&
     target >= 1 &&
-    (scope === "book" ? !!bookId : scope === "section" ? !!sectionId : false);
+    (scope === "book"
+      ? !!bookId
+      : scope === "section"
+        ? !!sectionId
+        : cardIds.length > 0);
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -78,7 +87,9 @@ export default function GoalCreate() {
     const scope_ref =
       scope === "book"
         ? { book_id: bookId }
-        : { section_id: sectionId };
+        : scope === "section"
+          ? { section_id: sectionId }
+          : { card_ids: cardIds };
     const body: GoalInput = { scope_type: scope, scope_ref, target_new_cards: target };
     setGoal.mutate(body, { onSuccess: () => navigate("/") });
   }
@@ -149,9 +160,12 @@ export default function GoalCreate() {
         )}
 
         {scope === "cardset" && (
-          <p className="rounded bg-gray-50 p-3 text-gray-600">
-            Chức năng tự chọn thẻ sẽ có ở bước tiếp theo.
-          </p>
+          <CardsetPicker
+            onChange={(ids, n) => {
+              setCardIds(ids);
+              setCardsetNew(n);
+            }}
+          />
         )}
 
         {newRemaining === 0 ? (

@@ -135,6 +135,46 @@ test("scope with 0 new cards disables submit and shows a message", async () => {
   expect(screen.getByRole("button", { name: "Đặt mục tiêu" })).toBeDisabled();
 });
 
+test("hand-pick scope posts checked card_ids with target clamped to the new-count", async () => {
+  let posted: unknown = null;
+  const { router } = mountAt();
+  server.use(
+    ...homeHandlers({ catalog }),
+    http.get("/api/catalog/sections/:id/items", ({ params }) =>
+      HttpResponse.json({
+        section_id: params.id,
+        items: [
+          {
+            item_id: "it-1", order: 1, kind: "collocation", term: "set up",
+            cards: [
+              { card_id: "c1", template: "term", order: 0, is_new: true },
+              { card_id: "c2", template: "example", order: 1, is_new: true },
+            ],
+          },
+        ],
+      }),
+    ),
+    http.post("/api/goals", async ({ request }) => {
+      posted = await request.json();
+      return HttpResponse.json({
+        id: "g1", week_start: "2026-12-01", scope_type: "cardset",
+        scope_ref: { card_ids: ["c1", "c2"] }, target_new_cards: 2,
+        achieved_new_cards: 0, status: "active", completed_at: null,
+      });
+    }),
+  );
+  await screen.findByLabelText("Tự chọn thẻ");
+  await userEvent.click(screen.getByLabelText("Tự chọn thẻ"));
+  await userEvent.selectOptions(await screen.findByLabelText("Chọn phần"), "sec-1");
+  await userEvent.click(await screen.findByRole("checkbox", { name: "set up · term" }));
+  await userEvent.click(screen.getByRole("checkbox", { name: "set up · example" }));
+  await userEvent.click(screen.getByRole("button", { name: "Đặt mục tiêu" }));
+  await waitFor(() => expect(router.state.location.pathname).toBe("/"));
+  expect(posted).toEqual({
+    scope_type: "cardset", scope_ref: { card_ids: ["c1", "c2"] }, target_new_cards: 2,
+  });
+});
+
 test("a 409 from POST shows the already-completed notice without crashing", async () => {
   mountAt();
   server.use(
