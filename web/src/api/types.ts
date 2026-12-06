@@ -68,10 +68,30 @@ export interface CatalogOut {
   tracks: TrackNode[];
 }
 
-export interface GoalCreateIn {
-  scope_type: string;
+export interface GoalInput {
+  scope_type: "book" | "section" | "cardset";
   scope_ref: Record<string, unknown>;
   target_new_cards: number;
+}
+
+export interface SectionCardNode {
+  card_id: string;
+  template: string;
+  order: number;
+  is_new: boolean;
+}
+
+export interface SectionItemNode {
+  item_id: string;
+  order: number;
+  kind: string;
+  term: string;
+  cards: SectionCardNode[];
+}
+
+export interface SectionItemsOut {
+  section_id: string;
+  items: SectionItemNode[];
 }
 
 // --- Plan 07 ---

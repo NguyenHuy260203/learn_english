@@ -4,9 +4,12 @@ import type {
   CatalogOut,
   CountsOut,
   CurrentStateOut,
+  GoalInput,
+  GoalOut,
   GradeOut,
   LookupOut,
   QueueOut,
+  SectionItemsOut,
   UserOut,
 } from "./types";
 
@@ -29,6 +32,26 @@ export const useGoalCurrent = () =>
     queryKey: ["goal", "current"],
     queryFn: () => apiFetch<CurrentStateOut>("/api/goals/current"),
   });
+
+/** Cards inside a Section (hand-pick candidates). Disabled while sectionId is null. */
+export const useSectionItems = (sectionId: string | null) =>
+  useQuery({
+    queryKey: ["section-items", sectionId],
+    queryFn: () => apiFetch<SectionItemsOut>(`/api/catalog/sections/${sectionId}/items`),
+    enabled: !!sectionId,
+  });
+
+export function useSetGoal() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: GoalInput) =>
+      apiFetch<GoalOut>("/api/goals", { method: "POST", body }),
+    onSuccess: async () => {
+      await qc.invalidateQueries({ queryKey: ["goal", "current"] });
+      void qc.invalidateQueries({ queryKey: ["catalog"] });
+    },
+  });
+}
 
 // Mutations use the QueryClient from context (so tests with their own client work).
 function useAuthMutation(path: "/api/auth/login" | "/api/auth/register") {
