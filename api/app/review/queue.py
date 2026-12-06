@@ -40,8 +40,9 @@ async def build_queue(
     section_id: UUID | None = None,
     limit: int | None = None,
 ) -> QueueOut:
-    # new_remaining is the budget at queue-open, BEFORE the new cards served here
-    # are graded: a card only counts as "introduced" on its first grade (Task 4).
+    # new_remaining is the budget at queue-open (kept for display only — pace is
+    # a daily target now and no longer caps the new cards served here: a card
+    # only counts as "introduced" on its first grade).
     budget = await remaining_new_today(db, user, now)
 
     def scoped(stmt):
@@ -59,7 +60,10 @@ async def build_queue(
     )
 
     # Due: any FSRS state, soonest first (scope filters apply here too).
-    due_filter = sa.and_(Review.card_id == Card.id, Review.user_id == user.id)
+    # Suspended ("Biết rồi") cards never come back as due.
+    due_filter = sa.and_(
+        Review.card_id == Card.id, Review.user_id == user.id, Review.suspended == False
+    )
     count_stmt = scoped(
         sa.select(sa.func.count())
         .select_from(Card)
@@ -98,21 +102,29 @@ async def build_queue(
     ]
 
     # New: cards this user has no Review row for, in curriculum order.
-    # New cards fill whatever room the page has left after due cards; skip the
-    # query entirely when there is none (due filled the page, or limit=0).
+    # Pace is a daily TARGET, not a cap (Study UX v2): new cards fill whatever
+    # room the page has left after due cards regardless of remaining budget —
+    # skip the query entirely when there is none (due filled the page, or limit=0).
     new_room = max(0, effective_due_cap - len(due_cards))
-    new_take = min(budget, new_room)
+    new_take = new_room
     new_cards: list[QueueCard] = []
     if new_take > 0:
         # An item with a due sibling is already represented by that due card; among
-        # an item's new cards keep only the lowest Card.order.
+        # an item's new cards keep only the lowest Card.order. A suspended sibling
+        # is not "due", so its item's other cards may surface as new.
         sib = sa.orm.aliased(Card)
         due_sibling = (
             sa.exists()
             .where(sib.item_id == Card.item_id)
-            .where(Review.card_id == sib.id, Review.user_id == user.id)
-            .where(Review.due <= now)
+            .where(
+                Review.card_id == sib.id,
+                Review.user_id == user.id,
+                Review.due <= now,
+                Review.suspended == False,
+            )
         )
+        # New = cards with no Review row at all. A suspended card always has a
+        # Review row, so it is naturally excluded here (never re-served as new).
         new_pick = scoped(
             sa.select(Card.id)
             .join(Item, Card.item_id == Item.id)

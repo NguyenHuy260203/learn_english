@@ -8,6 +8,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.gamification.service import award_new_card
 from app.models.item import Card
 from app.models.review import Review, ReviewLog
+from app.models.user import User
+from app.review.budget import maybe_award_daily_bonus
 from app.review.fsrs import (
     SCHEDULER,
     apply,
@@ -44,6 +46,7 @@ async def grade_card(
             # Review insert, so a concurrent-insert IntegrityError can surface here too.
             # Atomic with the Review insert (single commit).
             await award_new_card(db, user, card_id, now)
+            await maybe_award_daily_bonus(db, user, now)
             await db.commit()
         except IntegrityError:
             # Concurrent first grade inserted the row already: fall back to UPDATE.
@@ -51,12 +54,24 @@ async def grade_card(
             review = await db.get(Review, (user_id, card_id))
             if review is None:
                 raise
-            return await _grade_existing(db, user_id, review, card_id, rating, duration_ms, now)
+            # I-2.1: pass user so the daily bonus is not skipped when a concurrent
+            # first-grade race routes us through this fallback (bonus stays
+            # once-per-day via the guard inside maybe_award_daily_bonus).
+            # db.rollback() expired the ORM user, so re-fetch it by the id
+            # captured before the rollback — otherwise attribute access inside
+            # maybe_award_daily_bonus would trigger an implicit async refresh.
+            fresh_user = await db.get(User, user_id)
+            return await _grade_existing(
+                db, user_id, review, card_id, rating, duration_ms, now,
+                user=fresh_user if fresh_user is not None else user,
+            )
         return GradeOut(
             card_id=card_id, due=fields["due"], state=fields["state"],
             reps=reps, lapses=lapses, is_new_introduced=True,
         )
-    return await _grade_existing(db, user_id, review, card_id, rating, duration_ms, now)
+    return await _grade_existing(
+        db, user_id, review, card_id, rating, duration_ms, now, user=user
+    )
 
 
 def _lapse_inc(rating: int) -> int:
@@ -76,7 +91,9 @@ def _add_log(db, user_id, card_id, rating, now, fields, duration_ms) -> None:
     )
 
 
-async def _grade_existing(db, user_id, review, card_id, rating, duration_ms, now) -> GradeOut:
+async def _grade_existing(
+    db, user_id, review, card_id, rating, duration_ms, now, *, user=None
+) -> GradeOut:
     # v1: no row lock here. A rare same-user double-submit of the SAME card can
     # under-count reps by one and write two ReviewLogs; impact is analytics-only (the
     # final FSRS state is still a valid transition). Accepted for v1 to keep the grade
@@ -90,6 +107,8 @@ async def _grade_existing(db, user_id, review, card_id, rating, duration_ms, now
     review.lapses = review.lapses + _lapse_inc(rating)
     reps, lapses = review.reps, review.lapses
     _add_log(db, user_id, card_id, rating, now, fields, duration_ms)
+    if user is not None:
+        await maybe_award_daily_bonus(db, user, now)
     await db.commit()
     return GradeOut(
         card_id=card_id, due=fields["due"], state=fields["state"],

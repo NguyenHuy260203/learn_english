@@ -10,6 +10,7 @@ import type {
   LookupOut,
   QueueOut,
   SectionItemsOut,
+  SuspendedListOut,
   UserOut,
 } from "./types";
 
@@ -128,6 +129,23 @@ export function useGrade() {
   });
 }
 
+export interface SuspendInput {
+  card_id: string;
+}
+
+/** POST /review/suspend — marks the card as "Biết rồi" (never due again). No rating, no goal credit. */
+export function useSuspend() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (s: SuspendInput) => apiFetch<{ ok: boolean }>("/api/review/suspend", { method: "POST", body: s }),
+    onSuccess: () => {
+      // Fire-and-forget: suspended cards vanish from future queues and Home counts.
+      void qc.invalidateQueries({ queryKey: ["counts"] });
+      void qc.invalidateQueries({ queryKey: ["catalog"] });
+    },
+  });
+}
+
 /** Lazy dictionary lookup; disabled while `word` is null. */
 export const useLookup = (word: string | null) =>
   useQuery({
@@ -136,3 +154,25 @@ export const useLookup = (word: string | null) =>
     enabled: !!word,
     staleTime: 24 * 60 * 60 * 1000,
   });
+
+// --- Study UX v2: suspended cards ("Biết rồi") ---
+
+export const useSuspendedList = () =>
+  useQuery({
+    queryKey: ["suspended"],
+    queryFn: () => apiFetch<SuspendedListOut>("/api/review/suspended"),
+  });
+
+/** POST /review/unsuspend — puts a "Biết rồi" card back into the deck. */
+export function useUnsuspend() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (s: SuspendInput) =>
+      apiFetch<{ ok: boolean }>("/api/review/unsuspend", { method: "POST", body: s }),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: ["suspended"] });
+      void qc.invalidateQueries({ queryKey: ["counts"] });
+      void qc.invalidateQueries({ queryKey: ["catalog"] });
+    },
+  });
+}

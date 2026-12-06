@@ -42,3 +42,28 @@ class CountsOut(BaseModel):
     due_now: int
     new_remaining_today: int
     learning: int
+    reviews_today: int
+    daily_target: int
+    daily_met: bool
+    streak_days: int
+
+
+class SuspendIn(BaseModel):
+    card_id: UUID
+
+
+class SuspendedCardOut(BaseModel):
+    card_id: UUID
+    term: str
+    template: str
+    book_slug: str
+    book_title: str
+    section_label: str
+    suspended_at: datetime | None
+
+
+class SuspendedListOut(BaseModel):
+    items: list[SuspendedCardOut]
+    total: int
+    limit: int
+    offset: int

@@ -21,6 +21,7 @@ class Settings(BaseSettings):
     TRUSTED_PROXY_HOSTS: str = "127.0.0.1"
     NEW_PER_DAY: dict[str, int] = {"chill": 5, "standard": 10, "hardcore": 20}
     POINTS_PER_NEW_CARD: int = 10
+    POINTS_DAILY_BONUS: int = 10
     GOAL_COMPLETION_BONUS: int = 50
     STREAK_STEP: float = 0.1
     STREAK_CAP: float = 2.0

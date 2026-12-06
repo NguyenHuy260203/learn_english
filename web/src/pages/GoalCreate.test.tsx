@@ -24,9 +24,11 @@ const catalog: CatalogOut = {
           order: 1,
           due_count: 0,
           new_count: 20,
+          total_cards: 100,
+          done_cards: 50,
           sections: [
-            { id: "sec-1", order: 1, label: "Unit 1", title: "Education", due_count: 0, new_count: 17 },
-            { id: "sec-2", order: 2, label: "Unit 2", title: "Health", due_count: 0, new_count: 0 },
+            { id: "sec-1", order: 1, label: "Unit 1", title: "Education", due_count: 0, new_count: 17, total_cards: 40, done_cards: 40 },
+            { id: "sec-2", order: 2, label: "Unit 2", title: "Health", due_count: 0, new_count: 0, total_cards: 60, done_cards: 10 },
           ],
         },
         {
@@ -38,6 +40,8 @@ const catalog: CatalogOut = {
           order: 2,
           due_count: 0,
           new_count: 0,
+          total_cards: 0,
+          done_cards: 0,
           sections: [],
         },
       ],

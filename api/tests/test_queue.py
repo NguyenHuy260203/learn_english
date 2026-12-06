@@ -55,10 +55,11 @@ async def test_queue_new_user_gets_pace_new_cards(client, db_session):
     r = await client.get("/api/review/queue")
     assert r.status_code == 200
     body = r.json()
-    assert body["new_remaining"] == 10
+    assert body["new_remaining"] == 10  # budget is display-only now
     assert body["due_count"] == 0
+    # pace no longer caps the queue: all available new cards are served
     new = [c for c in body["cards"] if c["is_new"]]
-    assert len(new) == 10
+    assert len(new) == 12
     assert body["cards"][0]["card_id"] == str(cards[0].id)
     assert body["cards"][0]["due"] is None
     assert body["cards"][0]["track"] == "collocation"
@@ -113,12 +114,12 @@ async def test_queue_due_after_seeded_review(client, db_session):
 
 
 @pytest.mark.asyncio
-async def test_queue_respects_new_budget(client, db_session):
+async def test_queue_serves_new_even_when_budget_spent(client, db_session):
     _, _, cards = await _seed_book(db_session, 1, 15)
     uid = await _register(client)
     now = datetime.now(timezone.utc)
-    # 8 cards introduced today -> remaining 2 (they have no Review row, so
-    # they stay "new"; only the budget matters here)
+    # 8 cards introduced today -> budget remaining 2, but pace no longer caps:
+    # they have no Review row, so all 15 still come back as new cards.
     for c in cards[:8]:
         db_session.add(ReviewLog(
             id=uuid.uuid4(), user_id=uid, card_id=c.id, rating=3, reviewed_at=now
@@ -126,8 +127,8 @@ async def test_queue_respects_new_budget(client, db_session):
     await db_session.flush()
     r = await client.get("/api/review/queue")
     body = r.json()
-    assert body["new_remaining"] == 2
-    assert len([c for c in body["cards"] if c["is_new"]]) == 2
+    assert body["new_remaining"] == 2  # budget still reported for display
+    assert len([c for c in body["cards"] if c["is_new"]]) == 15
 
 
 @pytest.mark.asyncio
@@ -155,7 +156,8 @@ async def test_queue_user_isolation(client, db_session):
 
 
 @pytest.mark.asyncio
-async def test_queue_budget_zero_serves_no_new(client, db_session):
+async def test_queue_budget_zero_still_serves_new(client, db_session):
+    """Pace is a daily target, not a cap: exhausted budget (0) no longer blocks."""
     _, _, cards = await _seed_book(db_session, 1, 12)
     uid = await _register(client)
     now = datetime.now(timezone.utc)
@@ -166,7 +168,9 @@ async def test_queue_budget_zero_serves_no_new(client, db_session):
     await db_session.flush()
     body = (await client.get("/api/review/queue")).json()
     assert body["new_remaining"] == 0
-    assert body["cards"] == []
+    new = [c for c in body["cards"] if c["is_new"]]
+    assert len(new) == 12
+    assert {c["card_id"] for c in new} == {str(c.id) for c in cards}
 
 
 @pytest.mark.asyncio

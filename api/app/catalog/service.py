@@ -32,7 +32,7 @@ async def build_catalog(db: AsyncSession, user, now: datetime) -> CatalogOut:
         .order_by(Book.order, Book.slug, Section.order)
     )
     cards_q = (
-        sa.select(Item.section_id, Review.due)
+        sa.select(Item.section_id, Review.due, Review.suspended)
         .select_from(Card)
         .join(Item, Card.item_id == Item.id)
         .outerjoin(Review, sa.and_(Review.card_id == Card.id, Review.user_id == user.id))
@@ -40,10 +40,22 @@ async def build_catalog(db: AsyncSession, user, now: datetime) -> CatalogOut:
 
     due: dict = defaultdict(int)
     new: dict = defaultdict(int)
-    for section_id, review_due in (await db.execute(cards_q)).all():
+    total: dict = defaultdict(int)
+    done: dict = defaultdict(int)
+    for section_id, review_due, suspended in (await db.execute(cards_q)).all():
         if review_due is None:
+            # No Review row: unseen -> counts toward total, not done.
             new[section_id] += 1
-        elif review_due <= now:
+            total[section_id] += 1
+            continue
+        if suspended:
+            # Suspended cards are excluded from ALL progress counters
+            # (total/done/due) so they never block unit completion: a unit is
+            # completed when every NON-suspended card has a Review.
+            continue
+        done[section_id] += 1
+        total[section_id] += 1
+        if review_due <= now:
             due[section_id] += 1
 
     books: dict = {}
@@ -54,17 +66,21 @@ async def build_catalog(db: AsyncSession, user, now: datetime) -> CatalogOut:
             node = BookNode(
                 id=book.id, slug=book.slug, title=book.title, track=book.track,
                 grouping_label=book.grouping_label, order=book.order,
-                due_count=0, new_count=0, sections=[],
+                due_count=0, new_count=0, total_cards=0, done_cards=0, sections=[],
             )
             books[book.id] = node
             tracks.setdefault(book.track, []).append(node)
         sec = SectionNode(
             id=section.id, order=section.order, label=section.label,
-            title=section.title, due_count=due.get(section.id, 0), new_count=new.get(section.id, 0),
+            title=section.title, due_count=due.get(section.id, 0),
+            new_count=new.get(section.id, 0), total_cards=total.get(section.id, 0),
+            done_cards=done.get(section.id, 0),
         )
         node.sections.append(sec)
         node.due_count += sec.due_count
         node.new_count += sec.new_count
+        node.total_cards += sec.total_cards
+        node.done_cards += sec.done_cards
 
     return CatalogOut(tracks=[TrackNode(track=t, books=b) for t, b in tracks.items()])
 

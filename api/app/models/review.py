@@ -27,8 +27,13 @@ class Review(Base):
     # FSRS Card.step; NULL in Review state
     step: Mapped[int | None] = mapped_column(sa.Integer, nullable=True)
     last_reviewed: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))
+    # "Biết rồi": user excludes the card from all future review sessions.
+    suspended: Mapped[bool] = mapped_column(sa.Boolean, nullable=False, default=False)
 
-    __table_args__ = (sa.Index("ix_review_user_due", "user_id", "due"),)
+    __table_args__ = (
+        sa.Index("ix_review_user_due", "user_id", "due"),
+        sa.Index("ix_review_user_suspended", "user_id", "suspended"),
+    )
 
 
 class ReviewLog(Base):

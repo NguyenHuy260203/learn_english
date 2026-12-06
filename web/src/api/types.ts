@@ -11,6 +11,14 @@ export interface CountsOut {
   due_now: number;
   new_remaining_today: number;
   learning: number;
+  /** Reviewed cards today (all grades). */
+  reviews_today: number;
+  /** Daily target derived from pace (chill=5, standard=10, hardcore=20). */
+  daily_target: number;
+  /** true once reviews_today >= daily_target — informational, never blocks. */
+  daily_met: boolean;
+  /** Consecutive days (ending today or yesterday) with the daily goal met. */
+  streak_days: number;
 }
 
 export interface GoalOut {
@@ -46,6 +54,10 @@ export interface SectionNode {
   title: string;
   due_count: number;
   new_count: number;
+  /** Cards not suspended for this user. */
+  total_cards: number;
+  /** Cards with a Review row AND not suspended. */
+  done_cards: number;
 }
 
 export interface BookNode {
@@ -57,6 +69,8 @@ export interface BookNode {
   order: number;
   due_count: number;
   new_count: number;
+  total_cards: number;
+  done_cards: number;
   sections: SectionNode[];
 }
 
@@ -140,4 +154,23 @@ export interface LookupOut {
   matched_via: "exact" | "lemma" | "none";
   entry: DictEntry | null;
   fallback_url: string;
+}
+
+// --- Study UX v2: suspended ("Biết rồi") management ---
+
+export interface SuspendedCardOut {
+  card_id: string;
+  term: string;
+  template: string;
+  book_slug: string;
+  book_title: string;
+  section_label: string;
+  suspended_at: string | null;
+}
+
+export interface SuspendedListOut {
+  items: SuspendedCardOut[];
+  total: number;
+  limit: number;
+  offset: number;
 }
