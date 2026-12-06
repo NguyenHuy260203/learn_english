@@ -32,7 +32,7 @@ export function ClickableText({ text, className }: { text: string; className?: s
           <span key={i} className="relative inline-block">
             <button
               type="button"
-              className="cursor-pointer rounded-sm hover:bg-amber-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+              className="cursor-pointer rounded-sm transition-colors duration-150 hover:bg-primary-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-1"
               onClick={() => setOpen(open === i ? null : i)}
             >
               {p.text}

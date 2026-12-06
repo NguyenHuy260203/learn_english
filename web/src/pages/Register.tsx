@@ -2,6 +2,9 @@ import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ApiError } from "../api/client";
 import { useRegister } from "../api/hooks";
+import { Button } from "../components/ui/Button";
+import { Card } from "../components/ui/Card";
+import { Input } from "../components/ui/Input";
 
 const MIN_PASSWORD = 8;
 
@@ -31,50 +34,52 @@ export default function Register() {
   };
 
   return (
-    <main className="mx-auto max-w-sm p-6">
-      <h1 className="mb-4 text-2xl font-bold">Đăng ký</h1>
-      <form onSubmit={onSubmit} className="flex flex-col gap-3">
-        <label className="flex flex-col gap-1">
-          Email
-          <input
-            type="email"
-            autoComplete="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="rounded border px-3 py-2"
-          />
-        </label>
-        <label className="flex flex-col gap-1">
-          Mật khẩu
-          <input
-            type="password"
-            autoComplete="new-password"
-            required
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="rounded border px-3 py-2"
-          />
-        </label>
-        {(validation || register.isError) && (
-          <p role="alert" className="text-red-600">
-            {validation ?? messageFor(register.error)}
+    <main className="mx-auto flex min-h-screen max-w-sm flex-col justify-start p-4">
+      <Card className="mt-16 p-8">
+        <div className="animate-fade-up">
+          <h1 className="mb-1 text-3xl font-bold tracking-tight text-slate-900">Đăng ký</h1>
+          <p className="mb-6 text-sm text-slate-600">Tạo tài khoản để bắt đầu luyện từ vựng IELTS.</p>
+          <form onSubmit={onSubmit} className="flex flex-col gap-4">
+            <label className="flex flex-col gap-1.5 text-sm font-medium text-slate-700">
+              Email
+              <Input
+                type="email"
+                autoComplete="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+            </label>
+            <label className="flex flex-col gap-1.5 text-sm font-medium text-slate-700">
+              Mật khẩu
+              <Input
+                type="password"
+                autoComplete="new-password"
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
+            </label>
+            {(validation || register.isError) && (
+              <p role="alert" className="text-sm text-red-600">
+                {validation ?? messageFor(register.error)}
+              </p>
+            )}
+            <Button type="submit" variant="primary" size="lg" className="w-full" disabled={register.isPending}>
+              Đăng ký
+            </Button>
+          </form>
+          <p className="mt-6 text-sm text-slate-600">
+            Đã có tài khoản?{" "}
+            <Link
+              to="/login"
+              className="font-semibold text-primary-700 underline underline-offset-2 transition-colors duration-200 hover:text-primary-800"
+            >
+              Đăng nhập
+            </Link>
           </p>
-        )}
-        <button
-          type="submit"
-          disabled={register.isPending}
-          className="rounded bg-blue-600 px-3 py-2 text-white disabled:opacity-50"
-        >
-          Đăng ký
-        </button>
-      </form>
-      <p className="mt-4 text-sm">
-        Đã có tài khoản?{" "}
-        <Link to="/login" className="text-blue-600 underline">
-          Đăng nhập
-        </Link>
-      </p>
+        </div>
+      </Card>
     </main>
   );
 }

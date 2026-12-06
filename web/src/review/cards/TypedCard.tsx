@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react";
+import { Button } from "../../components/ui/Button";
 import { ClickableText } from "../../dictionary/ClickableText";
 import { isAcceptable } from "../tolerance";
 import { GradeBar, type Rating } from "../GradeBar";
@@ -52,7 +53,7 @@ export function TypedCard({
       spellCheck={false}
       value={typed}
       onChange={(e) => setTyped(e.target.value)}
-      className="mx-1 inline-block min-w-[8rem] border-b-2 border-blue-500 bg-transparent px-1 focus:outline-none"
+      className="mx-1 inline-block min-w-[8rem] border-b-2 border-primary-500 bg-transparent px-1 transition-colors duration-200 focus:border-primary-600 focus:outline-none"
     />
   );
 
@@ -64,9 +65,9 @@ export function TypedCard({
           <div>{input}</div>
         </>
       )}
-      <button type="submit" className="rounded bg-blue-600 px-4 py-2 text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400">
+      <Button type="submit" variant="primary" className="w-full sm:w-auto">
         Kiểm tra
-      </button>
+      </Button>
     </form>
   );
 }
