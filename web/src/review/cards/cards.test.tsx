@@ -119,4 +119,64 @@ describe("cards", () => {
     const hint = screen.getByTestId("hint");
     expect(within(hint).getByRole("button", { name: "Good" })).toBeInTheDocument();
   });
+
+  it("TermDefCard: example + example_source on answer side; definition_vi not clickable", async () => {
+    const card: QueueCard = {
+      ...termDef,
+      payload: {
+        ...termDef.payload,
+        definition_vi: "tiến bộ",
+        example: "We make progress daily.",
+        example_source: "Unit 1, p.10",
+      },
+    };
+    renderWithProviders(<CardView card={card} onGrade={vi.fn()} />);
+    await userEvent.click(screen.getByRole("button", { name: "Hiện đáp án" }));
+
+    const answer = screen.getByTestId("answer");
+    expect(answer).toHaveTextContent("tiến bộ");
+    // Vietnamese definition: plain text, no lookup buttons.
+    expect(within(answer).queryByRole("button", { name: "tiến" })).toBeNull();
+    expect(within(answer).queryByRole("button", { name: "bộ" })).toBeNull();
+    // English term on front stays clickable.
+    expect(screen.getByRole("button", { name: "make" })).toBeInTheDocument();
+
+    expect(screen.getByTestId("example")).toHaveTextContent("We make progress daily.");
+    // Bolded term inside the example.
+    expect(screen.getByTestId("example")).toContainElement(screen.getByTestId("example-term"));
+    expect(screen.getByTestId("example-term")).toHaveTextContent("make progress");
+
+    expect(screen.getByTestId("example-source")).toHaveTextContent("Unit 1, p.10");
+  });
+
+  it("TermDefCard: no example in payload -> no example section rendered", async () => {
+    renderWithProviders(<CardView card={termDef} onGrade={vi.fn()} />);
+    await userEvent.click(screen.getByRole("button", { name: "Hiện đáp án" }));
+    expect(screen.queryByTestId("example")).toBeNull();
+    expect(screen.queryByTestId("example-source")).toBeNull();
+  });
+
+  it("EnViCard: revealed vietnamese not clickable; ViEnCard front vietnamese not clickable", async () => {
+    renderWithProviders(<CardView card={enVi} onGrade={vi.fn()} />);
+    await userEvent.type(screen.getByRole("textbox"), "chào buổi sáng{Enter}");
+    const answer = screen.getByTestId("answer");
+    expect(answer).toHaveTextContent("Chào buổi sáng");
+    expect(within(answer).queryByRole("button", { name: "Chào" })).toBeNull();
+    expect(within(answer).queryByRole("button", { name: "sáng" })).toBeNull();
+
+    // Vietnamese front of ViEnCard: plain text.
+    renderWithProviders(<CardView card={viEn} onGrade={vi.fn()} />);
+    const front = screen.getByTestId("front");
+    expect(front).toHaveTextContent("Chào buổi sáng");
+    expect(within(front).queryByRole("button", { name: "Chào" })).toBeNull();
+    expect(within(front).queryByRole("button", { name: "sáng" })).toBeNull();
+  });
+
+  it("ViEnCard: revealed english is clickable", async () => {
+    renderWithProviders(<CardView card={viEn} onGrade={vi.fn()} />);
+    await userEvent.type(screen.getByRole("textbox"), "Good evening{Enter}");
+    const answer = screen.getByTestId("answer");
+    expect(answer).toHaveTextContent("Good morning");
+    expect(within(answer).getByRole("button", { name: "Good" })).toBeInTheDocument();
+  });
 });

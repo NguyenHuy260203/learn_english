@@ -10,9 +10,10 @@ export function EnViCard({ card, onGrade }: { card: QueueCard; onGrade: (r: Rati
     <TypedCard
       expected={vietnamese}
       label="Nhập nghĩa tiếng Việt"
+      expectedInteractive={false}
       onGrade={onGrade}
       front={<ClickableText text={english} />}
-      revealed={<ClickableText text={vietnamese} />}
+      revealed={<ClickableText text={vietnamese} interactive={false} />}
     />
   );
 }

@@ -11,7 +11,7 @@ export function ViEnCard({ card, onGrade }: { card: QueueCard; onGrade: (r: Rati
       expected={english}
       label="Nhập câu tiếng Anh"
       onGrade={onGrade}
-      front={<ClickableText text={vietnamese} />}
+      front={<ClickableText text={vietnamese} interactive={false} />}
       revealed={<ClickableText text={english} />}
     />
   );

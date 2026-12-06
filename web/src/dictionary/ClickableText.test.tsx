@@ -26,4 +26,20 @@ describe("ClickableText", () => {
     expect(await screen.findByRole("link", { name: /Oxford/ })).toHaveAttribute("href", "https://o/world");
     expect(screen.getAllByRole("dialog")).toHaveLength(1);
   });
+
+  describe("interactive=false", () => {
+    it("renders a plain span: no buttons, no popover, text intact", () => {
+      renderWithProviders(<ClickableText text={'Anh ấy nói "xin chào" thế giới!'} interactive={false} />);
+      const el = screen.getByText('Anh ấy nói "xin chào" thế giới!');
+      expect(el.tagName).toBe("SPAN");
+      expect(el).not.toHaveClass("cursor-pointer");
+      expect(screen.queryByRole("button")).toBeNull();
+      expect(screen.queryByRole("dialog")).toBeNull();
+    });
+
+    it("defaults to interactive (buttons present)", () => {
+      renderWithProviders(<ClickableText text="make progress" />);
+      expect(screen.getAllByRole("button").map((b) => b.textContent)).toEqual(["make", "progress"]);
+    });
+  });
 });

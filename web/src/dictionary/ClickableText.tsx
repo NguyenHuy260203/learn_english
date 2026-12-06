@@ -19,9 +19,20 @@ function split(text: string): Part[] {
   return parts;
 }
 
-export function ClickableText({ text, className }: { text: string; className?: string }) {
+export function ClickableText({
+  text,
+  className,
+  interactive = true,
+}: {
+  text: string;
+  className?: string;
+  /** When false, render plain text — no lookup buttons, no popover, no hover background. */
+  interactive?: boolean;
+}) {
   const [open, setOpen] = useState<number | null>(null); // index of the part with the open popover
   const close = useCallback(() => setOpen(null), []);
+
+  if (!interactive) return <span className={className}>{text}</span>;
 
   return (
     <span className={className}>

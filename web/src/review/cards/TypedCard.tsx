@@ -11,6 +11,7 @@ export function TypedCard({
   front,
   blankInput,
   revealed: revealedView,
+  expectedInteractive = true,
   onGrade,
 }: {
   expected: string;
@@ -20,6 +21,8 @@ export function TypedCard({
   /** Optional renderer for an inline blank; receives the input element. */
   blankInput?: (input: ReactNode) => ReactNode;
   revealed: ReactNode;
+  /** false when `expected` is Vietnamese (no dictionary lookup on non-English text). */
+  expectedInteractive?: boolean;
   onGrade: (r: Rating) => void;
 }) {
   const [typed, setTyped] = useState("");
@@ -36,7 +39,7 @@ export function TypedCard({
       <div className="space-y-3">
         <div data-testid="answer" className="text-lg">{revealedView}</div>
         <p data-testid="hint" className={ok ? "text-green-700" : "text-red-700"}>
-          {ok ? "✓ khớp" : (<>chưa khớp — đáp án: <ClickableText text={expected} /></>)}
+          {ok ? "✓ khớp" : (<>chưa khớp — đáp án: <ClickableText text={expected} interactive={expectedInteractive} /></>)}
         </p>
         <GradeBar onGrade={onGrade} />
       </div>
