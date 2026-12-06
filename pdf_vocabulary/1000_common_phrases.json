@@ -1,0 +1,3430 @@
+[
+  {
+    "english": "Be careful driving.",
+    "vietnamese": "Lái xe cẩn thận."
+  },
+  {
+    "english": "Be careful.",
+    "vietnamese": "Hãy cẩn thận."
+  },
+  {
+    "english": "Can you translate this for me?",
+    "vietnamese": "Bạn có thể dịch cho tôi cái này được không?"
+  },
+  {
+    "english": "Chicago is very different from Boston.",
+    "vietnamese": "Chicago rất khác Boston."
+  },
+  {
+    "english": "Don't worry.",
+    "vietnamese": "Đừng lo."
+  },
+  {
+    "english": "Everyone knows it.",
+    "vietnamese": "Mọi người biết điều đó."
+  },
+  {
+    "english": "Everything is ready.",
+    "vietnamese": "Mọi thứ đã sẵn sàng."
+  },
+  {
+    "english": "Excellent.",
+    "vietnamese": "Xuất sắc."
+  },
+  {
+    "english": "From time to time.",
+    "vietnamese": "Thỉnh thoảng."
+  },
+  {
+    "english": "Good idea.",
+    "vietnamese": "Ý kiến hay."
+  },
+  {
+    "english": "He likes it very much.",
+    "vietnamese": "Anh ta thích nó lắm."
+  },
+  {
+    "english": "Help!",
+    "vietnamese": "Giúp tôi!"
+  },
+  {
+    "english": "He's coming soon.",
+    "vietnamese": "Anh ta sắp tới."
+  },
+  {
+    "english": "He's right.",
+    "vietnamese": "Anh ta đúng."
+  },
+  {
+    "english": "He's very annoying.",
+    "vietnamese": "Anh ta rất phiền phức."
+  },
+  {
+    "english": "He's very famous.",
+    "vietnamese": "Anh ta rất nổi tiếng."
+  },
+  {
+    "english": "How are you?",
+    "vietnamese": "Bạn khỏe không?"
+  },
+  {
+    "english": "How's work going?",
+    "vietnamese": "Công việc thế nào?"
+  },
+  {
+    "english": "Hurry!",
+    "vietnamese": "Nhanh lên!"
+  },
+  {
+    "english": "I ate already.",
+    "vietnamese": "Tôi đã ăn rồi."
+  },
+  {
+    "english": "I can't hear you.",
+    "vietnamese": "Tôi không thể nghe bạn nói."
+  },
+  {
+    "english": "I don't know how to use it.",
+    "vietnamese": "Tôi không biết cách dùng nó."
+  },
+  {
+    "english": "I don't like him.",
+    "vietnamese": "Tôi không thích anh ta."
+  },
+  {
+    "english": "I don't like it.",
+    "vietnamese": "Tôi không thích nó."
+  },
+  {
+    "english": "I don't speak very well.",
+    "vietnamese": "Tôi không nói giỏi lắm."
+  },
+  {
+    "english": "I don't understand.",
+    "vietnamese": "Tôi không hiểu."
+  },
+  {
+    "english": "I don't want it.",
+    "vietnamese": "Tôi không muốn nó."
+  },
+  {
+    "english": "I don't want that.",
+    "vietnamese": "Tôi không muốn cái đó."
+  },
+  {
+    "english": "I don't want to bother you.",
+    "vietnamese": "Tôi không muốn làm phiền bạn."
+  },
+  {
+    "english": "I feel good.",
+    "vietnamese": "Tôi cảm thấy khỏe."
+  },
+  {
+    "english": "I get off work at 6.",
+    "vietnamese": "Tôi xong việc lúc 6 giờ."
+  },
+  {
+    "english": "I have a headache.",
+    "vietnamese": "Tôi bị nhức đầu."
+  },
+  {
+    "english": "I hope you and your wife have a nice trip.",
+    "vietnamese": "Tôi hy vọng bạn và vợ bạn có một chuyến đi thú vị."
+  },
+  {
+    "english": "I know.",
+    "vietnamese": "Tôi biết."
+  },
+  {
+    "english": "I like her.",
+    "vietnamese": "Tôi thích cô ta."
+  },
+  {
+    "english": "I lost my watch.",
+    "vietnamese": "Tôi bị mất đồng hồ."
+  },
+  {
+    "english": "I love you.",
+    "vietnamese": "Tôi yêu bạn."
+  },
+  {
+    "english": "I need to change clothes.",
+    "vietnamese": "Tôi cần thay quần áo."
+  },
+  {
+    "english": "I need to go home.",
+    "vietnamese": "Tôi cần về nhà."
+  },
+  {
+    "english": "I only want a snack.",
+    "vietnamese": "Tôi chỉ muốn một món ăn nhẹ."
+  },
+  {
+    "english": "I think it tastes good.",
+    "vietnamese": "Tôi nghĩ nó ngon."
+  },
+  {
+    "english": "I think it's very good.",
+    "vietnamese": "Tôi nghĩ nó rất tốt."
+  },
+  {
+    "english": "I thought the clothes were cheaper.",
+    "vietnamese": "Tôi cứ tưởng quần áo rẻ hơn."
+  },
+  {
+    "english": "I was about to leave the restaurant when my friends arrived.",
+    "vietnamese": "Tôi sắp rời nhà hàng khi những người bạn của tôi tới."
+  },
+  {
+    "english": "I'd like to go for a walk.",
+    "vietnamese": "Tôi muốn đi dạo."
+  },
+  {
+    "english": "If you need my help, please let me know.",
+    "vietnamese": "Nếu bạn cần tôi giúp đỡ, làm ơn cho tôi biết."
+  },
+  {
+    "english": "I'll call you when I leave.",
+    "vietnamese": "Tôi sẽ gọi bạn khi tôi rời đi."
+  },
+  {
+    "english": "I'll come back later.",
+    "vietnamese": "Tôi sẽ trở lại sau."
+  },
+  {
+    "english": "I'll pay.",
+    "vietnamese": "Để tôi trả tiền."
+  },
+  {
+    "english": "I'll take it.",
+    "vietnamese": "Tôi sẽ mua nó."
+  },
+  {
+    "english": "I'll take you to the bus stop.",
+    "vietnamese": "Tôi sẽ đưa bạn tới trạm xe buýt."
+  },
+  {
+    "english": "I'm an American.",
+    "vietnamese": "Tôi là một người Mỹ."
+  },
+  {
+    "english": "I'm cleaning my room.",
+    "vietnamese": "Tôi đang dọn phòng."
+  },
+  {
+    "english": "I'm cold.",
+    "vietnamese": "Tôi lạnh."
+  },
+  {
+    "english": "I'm coming to pick you up.",
+    "vietnamese": "Tôi đang tới đón bạn."
+  },
+  {
+    "english": "I'm going to leave.",
+    "vietnamese": "Tôi sắp đi."
+  },
+  {
+    "english": "I'm good, and you?",
+    "vietnamese": "Tôi khỏe, còn bạn?"
+  },
+  {
+    "english": "I'm happy.",
+    "vietnamese": "Tôi vui."
+  },
+  {
+    "english": "I'm hungry.",
+    "vietnamese": "Tôi đói."
+  },
+  {
+    "english": "I'm married.",
+    "vietnamese": "Tôi có gia đình."
+  },
+  {
+    "english": "I'm not busy.",
+    "vietnamese": "Tôi không bận."
+  },
+  {
+    "english": "I'm not married.",
+    "vietnamese": "Tôi chưa kết hôn."
+  },
+  {
+    "english": "I'm not ready yet.",
+    "vietnamese": "Tôi chưa sẵn sàng."
+  },
+  {
+    "english": "I'm not sure.",
+    "vietnamese": "Tôi không chắc."
+  },
+  {
+    "english": "I'm sorry, we're sold out.",
+    "vietnamese": "Tôi rất tiếc, chúng tôi hết hàng."
+  },
+  {
+    "english": "I'm thirsty.",
+    "vietnamese": "Tôi khát."
+  },
+  {
+    "english": "I'm very busy. I don't have time now.",
+    "vietnamese": "Tôi rất bận. Bây giờ tôi không có thời gian."
+  },
+  {
+    "english": "Is Mr. Smith an American?",
+    "vietnamese": "Ông Smith có phải là người Mỹ không?"
+  },
+  {
+    "english": "Is that enough?",
+    "vietnamese": "Như vậy đủ không?"
+  },
+  {
+    "english": "It's longer than 2 miles.",
+    "vietnamese": "Nó dài hơn 2 dặm."
+  },
+  {
+    "english": "I've been here for two days.",
+    "vietnamese": "Tôi đã ở đây 2 ngày."
+  },
+  {
+    "english": "I've heard Texas is a beautiful place.",
+    "vietnamese": "Tôi đã nghe Texas là một nơi đẹp."
+  },
+  {
+    "english": "I've never seen that before.",
+    "vietnamese": "Tôi chưa bao giờ thấy cái đó trước đây."
+  },
+  {
+    "english": "Just a little.",
+    "vietnamese": "Một ít thôi."
+  },
+  {
+    "english": "Just a moment.",
+    "vietnamese": "Chờ một chút."
+  },
+  {
+    "english": "Let me check.",
+    "vietnamese": "Để tôi kiểm tra."
+  },
+  {
+    "english": "Let me think about it.",
+    "vietnamese": "Để tôi suy nghĩ về việc đó."
+  },
+  {
+    "english": "Let's go have a look.",
+    "vietnamese": "Chúng ta hãy đi xem."
+  },
+  {
+    "english": "Let's practice English.",
+    "vietnamese": "Chúng ta hãy thực hành tiếng Anh."
+  },
+  {
+    "english": "May I speak to Mrs. Smith, please?",
+    "vietnamese": "Làm ơn cho tôi nói chuyện với bà Smith được không?"
+  },
+  {
+    "english": "More than that.",
+    "vietnamese": "Hơn thế."
+  },
+  {
+    "english": "Never mind.",
+    "vietnamese": "Đừng bận tâm."
+  },
+  {
+    "english": "Next time.",
+    "vietnamese": "Lần tới."
+  },
+  {
+    "english": "No, thank you.",
+    "vietnamese": "Không, cám ơn."
+  },
+  {
+    "english": "No.",
+    "vietnamese": "Không."
+  },
+  {
+    "english": "Nonsense.",
+    "vietnamese": "Vô lý."
+  },
+  {
+    "english": "Not recently.",
+    "vietnamese": "Gần đây thì không."
+  },
+  {
+    "english": "Not yet.",
+    "vietnamese": "Chưa."
+  },
+  {
+    "english": "Nothing else.",
+    "vietnamese": "Không còn gì khác."
+  },
+  {
+    "english": "Of course.",
+    "vietnamese": "Dĩ nhiên."
+  },
+  {
+    "english": "Okay.",
+    "vietnamese": "Được."
+  },
+  {
+    "english": "Please fill out this form.",
+    "vietnamese": "Làm ơn điền vào đơn này."
+  },
+  {
+    "english": "Please take me to this address.",
+    "vietnamese": "Làm ơn đưa tôi tới địa chỉ này."
+  },
+  {
+    "english": "Please write it down.",
+    "vietnamese": "Làm ơn viết ra giấy."
+  },
+  {
+    "english": "Really?",
+    "vietnamese": "Thực sao?"
+  },
+  {
+    "english": "Right here.",
+    "vietnamese": "Ngay đây."
+  },
+  {
+    "english": "Right there.",
+    "vietnamese": "Ngay đó."
+  },
+  {
+    "english": "See you later.",
+    "vietnamese": "Gặp bạn sau."
+  },
+  {
+    "english": "See you tomorrow.",
+    "vietnamese": "Gặp bạn ngày mai."
+  },
+  {
+    "english": "See you tonight.",
+    "vietnamese": "Gặp bạn tối nay."
+  },
+  {
+    "english": "She's pretty.",
+    "vietnamese": "Cô ta đẹp."
+  },
+  {
+    "english": "Sorry to bother you.",
+    "vietnamese": "Xin lỗi làm phiền bạn."
+  },
+  {
+    "english": "Stop!",
+    "vietnamese": "Dừng lại!"
+  },
+  {
+    "english": "Take a chance.",
+    "vietnamese": "Thử vận may."
+  },
+  {
+    "english": "Take it outside.",
+    "vietnamese": "Mang nó ra ngoài."
+  },
+  {
+    "english": "Tell me.",
+    "vietnamese": "Nói với tôi."
+  },
+  {
+    "english": "Thank you, miss.",
+    "vietnamese": "Cám ơn cô."
+  },
+  {
+    "english": "Thank you, sir.",
+    "vietnamese": "Cám ơn ông."
+  },
+  {
+    "english": "Thank you very much.",
+    "vietnamese": "Cám ơn rất nhiều."
+  },
+  {
+    "english": "Thank you.",
+    "vietnamese": "Cám ơn."
+  },
+  {
+    "english": "Thanks for everything.",
+    "vietnamese": "Cám ơn về mọi việc."
+  },
+  {
+    "english": "Thanks for your help.",
+    "vietnamese": "Cám ơn về sự giúp đỡ của bạn."
+  },
+  {
+    "english": "That looks great.",
+    "vietnamese": "Cái đó trông tuyệt."
+  },
+  {
+    "english": "That smells bad.",
+    "vietnamese": "Cái đó có mùi hôi."
+  },
+  {
+    "english": "That's alright.",
+    "vietnamese": "Được thôi."
+  },
+  {
+    "english": "That's enough.",
+    "vietnamese": "Như vậy đủ rồi."
+  },
+  {
+    "english": "That's fine.",
+    "vietnamese": "Như vậy tốt rồi."
+  },
+  {
+    "english": "That's it.",
+    "vietnamese": "Như vậy đó."
+  },
+  {
+    "english": "That's not fair.",
+    "vietnamese": "Như vậy không công bằng."
+  },
+  {
+    "english": "That's not right.",
+    "vietnamese": "Như vậy không đúng."
+  },
+  {
+    "english": "That's right.",
+    "vietnamese": "Đúng rồi."
+  },
+  {
+    "english": "That's too bad.",
+    "vietnamese": "Thật đáng tiếc."
+  },
+  {
+    "english": "That's too many.",
+    "vietnamese": "Như vậy nhiều quá."
+  },
+  {
+    "english": "That's too much.",
+    "vietnamese": "Như vậy nhiều quá."
+  },
+  {
+    "english": "The book is under the table.",
+    "vietnamese": "Quyển sách ở dưới cái bàn."
+  },
+  {
+    "english": "They'll be right back.",
+    "vietnamese": "Họ sẽ trở lại ngay."
+  },
+  {
+    "english": "They're the same.",
+    "vietnamese": "Chúng giống nhau."
+  },
+  {
+    "english": "They're very busy.",
+    "vietnamese": "Họ rất bận."
+  },
+  {
+    "english": "This doesn't work.",
+    "vietnamese": "Cái này không hoạt động."
+  },
+  {
+    "english": "This is very difficult.",
+    "vietnamese": "Cái này rất khó."
+  },
+  {
+    "english": "This is very important.",
+    "vietnamese": "Điều này rất quan trọng."
+  },
+  {
+    "english": "Try it.",
+    "vietnamese": "Thử nó."
+  },
+  {
+    "english": "Very good, thanks.",
+    "vietnamese": "Rất tốt, cám ơn."
+  },
+  {
+    "english": "We like it very much.",
+    "vietnamese": "Chúng tôi thích nó lắm."
+  },
+  {
+    "english": "Would you take a message, please?",
+    "vietnamese": "Bạn nhận giùm một tin nhắn được không?"
+  },
+  {
+    "english": "Yes, really.",
+    "vietnamese": "Vâng, thực sự."
+  },
+  {
+    "english": "You're beautiful.",
+    "vietnamese": "Bạn đẹp."
+  },
+  {
+    "english": "Certainly!",
+    "vietnamese": "Dĩ nhiên!"
+  },
+  {
+    "english": "Happy Birthday.",
+    "vietnamese": "Chúc mừng sinh nhật."
+  },
+  {
+    "english": "Good afternoon.",
+    "vietnamese": "Chào (buổi chiều)."
+  },
+  {
+    "english": "Have a good trip.",
+    "vietnamese": "Chúc một chuyến đi tốt đẹp."
+  },
+  {
+    "english": "Good evening, sir.",
+    "vietnamese": "Chào ông (buổi tối)."
+  },
+  {
+    "english": "Hello.",
+    "vietnamese": "Chào."
+  },
+  {
+    "english": "Good luck.",
+    "vietnamese": "Chúc may mắn."
+  },
+  {
+    "english": "Nice to meet you.",
+    "vietnamese": "Rất vui được gặp bạn."
+  },
+  {
+    "english": "Good morning.",
+    "vietnamese": "Chào (buổi sáng)."
+  },
+  {
+    "english": "Please call me.",
+    "vietnamese": "Làm ơn gọi cho tôi."
+  },
+  {
+    "english": "Great.",
+    "vietnamese": "Tuyệt."
+  },
+  {
+    "english": "Your things are all here.",
+    "vietnamese": "Tất cả đồ của bạn ở đây."
+  },
+  {
+    "english": "You're very nice.",
+    "vietnamese": "Bạn rất dễ thương."
+  },
+  {
+    "english": "You're very smart.",
+    "vietnamese": "Bạn rất thông minh."
+  },
+  {
+    "english": "A one-way ticket.",
+    "vietnamese": "Vé một chiều."
+  },
+  {
+    "english": "A round-trip ticket.",
+    "vietnamese": "Vé khứ hồi."
+  },
+  {
+    "english": "About 300 kilometers.",
+    "vietnamese": "Khoảng 300 cây số."
+  },
+  {
+    "english": "Are you going to help her?",
+    "vietnamese": "Bạn sẽ giúp cô ta không?"
+  },
+  {
+    "english": "At what time?",
+    "vietnamese": "Lúc mấy giờ?"
+  },
+  {
+    "english": "Can I make an appointment for next Wednesday?",
+    "vietnamese": "Tôi có thể xin hẹn vào thứ tư tới không?"
+  },
+  {
+    "english": "Can you repeat that, please?",
+    "vietnamese": "Bạn có thể lặp lại điều đó được không?"
+  },
+  {
+    "english": "Do you have enough money?",
+    "vietnamese": "Bạn có đủ tiền không?"
+  },
+  {
+    "english": "Do you know how to cook?",
+    "vietnamese": "Bạn có biết nấu ăn không?"
+  },
+  {
+    "english": "Do you know what this says?",
+    "vietnamese": "Bạn có biết chỗ này viết gì không?"
+  },
+  {
+    "english": "Do you want me to come and pick you up?",
+    "vietnamese": "Bạn có muốn tôi tới đón bạn không?"
+  },
+  {
+    "english": "Does this road go to New York?",
+    "vietnamese": "Con đường này có tới New York không?"
+  },
+  {
+    "english": "Follow me.",
+    "vietnamese": "Theo tôi."
+  },
+  {
+    "english": "From here to there.",
+    "vietnamese": "Từ đây đến đó."
+  },
+  {
+    "english": "Go straight ahead.",
+    "vietnamese": "Đi thẳng về phía trước."
+  },
+  {
+    "english": "Have you arrived?",
+    "vietnamese": "Bạn tới chưa?"
+  },
+  {
+    "english": "Have you been to Boston?",
+    "vietnamese": "Bạn từng tới Boston chưa?"
+  },
+  {
+    "english": "How do I get there?",
+    "vietnamese": "Làm sao tôi tới đó?"
+  },
+  {
+    "english": "How do I get to Daniel Street?",
+    "vietnamese": "Làm sao tôi tới đường Daniel?"
+  },
+  {
+    "english": "How do I get to the American Embassy?",
+    "vietnamese": "Làm sao tôi tới tòa đại sứ Mỹ?"
+  },
+  {
+    "english": "How long does it take by car?",
+    "vietnamese": "Đi bằng ô tô mất bao lâu?"
+  },
+  {
+    "english": "How long does it take to get to Georgia?",
+    "vietnamese": "Tới Georgia mất bao lâu?"
+  },
+  {
+    "english": "How long is the flight?",
+    "vietnamese": "Chuyến bay kéo dài bao lâu?"
+  },
+  {
+    "english": "How was the movie?",
+    "vietnamese": "Bộ phim thế nào?"
+  },
+  {
+    "english": "I have a question I want to ask you.",
+    "vietnamese": "Tôi có câu hỏi muốn hỏi bạn."
+  },
+  {
+    "english": "I want to ask you a question.",
+    "vietnamese": "Tôi muốn hỏi bạn một câu hỏi."
+  },
+  {
+    "english": "I wish I had one.",
+    "vietnamese": "Tôi ước gì có một cái."
+  },
+  {
+    "english": "I'd like to make a phone call.",
+    "vietnamese": "Tôi muốn gọi điện thoại."
+  },
+  {
+    "english": "I'd like to make a reservation.",
+    "vietnamese": "Tôi muốn đặt trước."
+  },
+  {
+    "english": "I'll take that one also.",
+    "vietnamese": "Tôi cũng sẽ mua cái đó."
+  },
+  {
+    "english": "I'm coming right now.",
+    "vietnamese": "Tôi tới ngay."
+  },
+  {
+    "english": "I'm going home in four days.",
+    "vietnamese": "Tôi sẽ đi về nhà trong 4 ngày nữa."
+  },
+  {
+    "english": "I'm leaving tomorrow.",
+    "vietnamese": "Ngày mai tôi sẽ đi."
+  },
+  {
+    "english": "I'm looking for the post office.",
+    "vietnamese": "Tôi đang tìm bưu điện."
+  },
+  {
+    "english": "Is this pen yours?",
+    "vietnamese": "Cái bút này có phải của bạn không?"
+  },
+  {
+    "english": "One ticket to New York, please.",
+    "vietnamese": "Một vé đi New York, làm ơn."
+  },
+  {
+    "english": "One way or round trip?",
+    "vietnamese": "Một chiều hay khứ hồi?"
+  },
+  {
+    "english": "Please speak slower.",
+    "vietnamese": "Làm ơn nói chậm hơn."
+  },
+  {
+    "english": "Please take me to the airport.",
+    "vietnamese": "Làm ơn đưa tôi tới phi trường."
+  },
+  {
+    "english": "That way.",
+    "vietnamese": "Lối đó."
+  },
+  {
+    "english": "The plane departs at 5:30 PM.",
+    "vietnamese": "Máy bay cất cánh lúc 5:30 chiều."
+  },
+  {
+    "english": "They arrived yesterday.",
+    "vietnamese": "Họ tới ngày hôm qua."
+  },
+  {
+    "english": "Turn around.",
+    "vietnamese": "Quay lại."
+  },
+  {
+    "english": "Turn left.",
+    "vietnamese": "Rẽ trái."
+  },
+  {
+    "english": "Turn right.",
+    "vietnamese": "Rẽ phải."
+  },
+  {
+    "english": "What time are you going to the bus station?",
+    "vietnamese": "Mấy giờ bạn sẽ ra trạm xe buýt?"
+  },
+  {
+    "english": "When did this happen?",
+    "vietnamese": "Việc này xảy ra khi nào?"
+  },
+  {
+    "english": "When did you arrive in Boston?",
+    "vietnamese": "Bạn tới Boston khi nào?"
+  },
+  {
+    "english": "When do we arrive?",
+    "vietnamese": "Khi nào chúng ta tới nơi?"
+  },
+  {
+    "english": "When do we leave?",
+    "vietnamese": "Khi nào chúng ta đi?"
+  },
+  {
+    "english": "When does he arrive?",
+    "vietnamese": "Khi nào anh ta tới?"
+  },
+  {
+    "english": "When does it arrive?",
+    "vietnamese": "Khi nào nó tới?"
+  },
+  {
+    "english": "When does the bank open?",
+    "vietnamese": "Khi nào ngân hàng mở cửa?"
+  },
+  {
+    "english": "When does the bus leave?",
+    "vietnamese": "Khi nào xe buýt khởi hành?"
+  },
+  {
+    "english": "Will you remind me?",
+    "vietnamese": "Bạn sẽ nhắc tôi chứ?"
+  },
+  {
+    "english": "Where can I mail this?",
+    "vietnamese": "Tôi có thể gửi bưu điện cái này ở đâu?"
+  },
+  {
+    "english": "Where is she from?",
+    "vietnamese": "Cô ta từ đâu tới?"
+  },
+  {
+    "english": "Where is the bathroom?",
+    "vietnamese": "Phòng tắm ở đâu?"
+  },
+  {
+    "english": "Why not?",
+    "vietnamese": "Tại sao không?"
+  },
+  {
+    "english": "11 dollars.",
+    "vietnamese": "11 đô."
+  },
+  {
+    "english": "52 cents.",
+    "vietnamese": "52 xu."
+  },
+  {
+    "english": "A few.",
+    "vietnamese": "Một vài."
+  },
+  {
+    "english": "A little.",
+    "vietnamese": "Một ít."
+  },
+  {
+    "english": "Call the police.",
+    "vietnamese": "Gọi cảnh sát."
+  },
+  {
+    "english": "Did your wife like California?",
+    "vietnamese": "Vợ của bạn có thích California không?"
+  },
+  {
+    "english": "Do you have any coffee?",
+    "vietnamese": "Bạn có cà phê không?"
+  },
+  {
+    "english": "Do you have anything cheaper?",
+    "vietnamese": "Bạn có thứ gì rẻ hơn không?"
+  },
+  {
+    "english": "Do you take credit cards?",
+    "vietnamese": "Bạn có nhận thẻ tín dụng không?"
+  },
+  {
+    "english": "How are you paying?",
+    "vietnamese": "Bạn trả bằng gì?"
+  },
+  {
+    "english": "How many people are there in New York?",
+    "vietnamese": "Ở New York có bao nhiêu người?"
+  },
+  {
+    "english": "How much are these earrings?",
+    "vietnamese": "Đôi bông tai này giá bao nhiêu?"
+  },
+  {
+    "english": "How much do I owe you?",
+    "vietnamese": "Tôi nợ bạn bao nhiêu?"
+  },
+  {
+    "english": "How much does it cost per day?",
+    "vietnamese": "Giá bao nhiêu một ngày?"
+  },
+  {
+    "english": "How much does this cost?",
+    "vietnamese": "Cái này giá bao nhiêu?"
+  },
+  {
+    "english": "How much is it to go to Miami?",
+    "vietnamese": "Tới Miami giá bao nhiêu?"
+  },
+  {
+    "english": "How much money do you make?",
+    "vietnamese": "Bạn kiếm bao nhiêu tiền?"
+  },
+  {
+    "english": "I don't have a girlfriend.",
+    "vietnamese": "Tôi không có bạn gái."
+  },
+  {
+    "english": "I don't have any money.",
+    "vietnamese": "Tôi không có tiền."
+  },
+  {
+    "english": "I have a reservation.",
+    "vietnamese": "Tôi đã đặt trước."
+  },
+  {
+    "english": "I need to practice my English.",
+    "vietnamese": "Tôi cần thực hành tiếng Anh."
+  },
+  {
+    "english": "I'd like to eat at the 5th Street restaurant.",
+    "vietnamese": "Tôi muốn ăn ở nhà hàng trên đường số 5."
+  },
+  {
+    "english": "I'll have the same thing.",
+    "vietnamese": "Tôi sẽ gọi món giống vậy."
+  },
+  {
+    "english": "I'll pay for dinner.",
+    "vietnamese": "Tôi sẽ trả tiền cho bữa tối."
+  },
+  {
+    "english": "I'll pay for the tickets.",
+    "vietnamese": "Tôi sẽ trả tiền vé."
+  },
+  {
+    "english": "I'm 26 years old.",
+    "vietnamese": "Tôi 26 tuổi."
+  },
+  {
+    "english": "Is that OK?",
+    "vietnamese": "Như vậy được không?"
+  },
+  {
+    "english": "Is there any mail for me?",
+    "vietnamese": "Có thư cho tôi không?"
+  },
+  {
+    "english": "Isn't it?",
+    "vietnamese": "Phải không?"
+  },
+  {
+    "english": "It's 11:30 PM.",
+    "vietnamese": "Bây giờ là 11:30 tối."
+  },
+  {
+    "english": "It's a quarter past nine.",
+    "vietnamese": "Bây giờ là 9 giờ 15."
+  },
+  {
+    "english": "Please come in.",
+    "vietnamese": "Làm ơn vào đi."
+  },
+  {
+    "english": "Sorry, we don't accept credit cards.",
+    "vietnamese": "Xin lỗi, chúng tôi không nhận thẻ tín dụng."
+  },
+  {
+    "english": "Sorry, we only accept cash.",
+    "vietnamese": "Xin lỗi, chúng tôi chỉ nhận tiền mặt."
+  },
+  {
+    "english": "That restaurant is not expensive.",
+    "vietnamese": "Nhà hàng đó không đắt."
+  },
+  {
+    "english": "That's too expensive.",
+    "vietnamese": "Như vậy đắt quá."
+  },
+  {
+    "english": "There are many people here.",
+    "vietnamese": "Ở đây có nhiều người."
+  },
+  {
+    "english": "They charge 26 dollars per day.",
+    "vietnamese": "Họ tính 26 đô một ngày."
+  },
+  {
+    "english": "What's the exchange rate for dollars?",
+    "vietnamese": "Hối suất đô la là bao nhiêu?"
+  },
+  {
+    "english": "What's the phone number?",
+    "vietnamese": "Số điện thoại là gì?"
+  },
+  {
+    "english": "Where can I buy tickets?",
+    "vietnamese": "Tôi có thể mua vé ở đâu?"
+  },
+  {
+    "english": "Where would you like to meet?",
+    "vietnamese": "Bạn muốn gặp nhau ở đâu?"
+  },
+  {
+    "english": "Which one is better?",
+    "vietnamese": "Cái nào tốt hơn?"
+  },
+  {
+    "english": "Across from the post office.",
+    "vietnamese": "Đối diện bưu điện."
+  },
+  {
+    "english": "At 3 o'clock.",
+    "vietnamese": "Lúc 3 giờ."
+  },
+  {
+    "english": "Be quiet.",
+    "vietnamese": "Hãy yên lặng."
+  },
+  {
+    "english": "Can you recommend a good restaurant?",
+    "vietnamese": "Bạn có thể giới thiệu một nhà hàng ngon không?"
+  },
+  {
+    "english": "He studies at Boston University.",
+    "vietnamese": "Anh ta học ở đại học Boston."
+  },
+  {
+    "english": "Here it is.",
+    "vietnamese": "Nó đây."
+  },
+  {
+    "english": "Here you are.",
+    "vietnamese": "Đây nè."
+  },
+  {
+    "english": "He's in the kitchen.",
+    "vietnamese": "Anh ta ở trong bếp."
+  },
+  {
+    "english": "How far is it to Chicago?",
+    "vietnamese": "Tới Chicago bao xa?"
+  },
+  {
+    "english": "How far is it?",
+    "vietnamese": "Nó bao xa?"
+  },
+  {
+    "english": "How many miles is it to Pennsylvania?",
+    "vietnamese": "Tới Pennsylvania bao nhiêu dặm?"
+  },
+  {
+    "english": "I like to watch TV.",
+    "vietnamese": "Tôi thích xem tivi."
+  },
+  {
+    "english": "I was going to the library.",
+    "vietnamese": "Tôi đã định đi tới thư viện."
+  },
+  {
+    "english": "I was in the library.",
+    "vietnamese": "Tôi đã ở trong thư viện."
+  },
+  {
+    "english": "I'd like a single room.",
+    "vietnamese": "Tôi muốn một phòng đơn."
+  },
+  {
+    "english": "It's delicious!",
+    "vietnamese": "Món này ngon!"
+  },
+  {
+    "english": "It's half past 11.",
+    "vietnamese": "Bây giờ là 11 giờ rưỡi."
+  },
+  {
+    "english": "It's less than 5 dollars.",
+    "vietnamese": "Nó ít hơn 5 đô."
+  },
+  {
+    "english": "It's more than 5 dollars.",
+    "vietnamese": "Nó hơn 5 đô."
+  },
+  {
+    "english": "It's near the supermarket.",
+    "vietnamese": "Nó gần siêu thị."
+  },
+  {
+    "english": "It's not supposed to rain today.",
+    "vietnamese": "Theo dự báo hôm nay sẽ không mưa."
+  },
+  {
+    "english": "It's OK.",
+    "vietnamese": "Được rồi."
+  },
+  {
+    "english": "It's on 7th Street.",
+    "vietnamese": "Nó trên đường số 7."
+  },
+  {
+    "english": "It's really hot.",
+    "vietnamese": "Thật là nóng."
+  },
+  {
+    "english": "It's supposed to rain tomorrow.",
+    "vietnamese": "Theo dự báo ngày mai trời sẽ mưa."
+  },
+  {
+    "english": "Let's go.",
+    "vietnamese": "Chúng ta đi."
+  },
+  {
+    "english": "Maybe.",
+    "vietnamese": "Có lẽ."
+  },
+  {
+    "english": "More than 200 miles.",
+    "vietnamese": "Hơn 200 dặm."
+  },
+  {
+    "english": "My house is close to the bank.",
+    "vietnamese": "Nhà tôi gần ngân hàng."
+  },
+  {
+    "english": "Near the bank.",
+    "vietnamese": "Gần ngân hàng."
+  },
+  {
+    "english": "On the left.",
+    "vietnamese": "Bên trái."
+  },
+  {
+    "english": "On the right.",
+    "vietnamese": "Bên phải."
+  },
+  {
+    "english": "On the second floor.",
+    "vietnamese": "Trên tầng hai."
+  },
+  {
+    "english": "Outside the hotel.",
+    "vietnamese": "Bên ngoài khách sạn."
+  },
+  {
+    "english": "Over here.",
+    "vietnamese": "Ở đây."
+  },
+  {
+    "english": "Over there.",
+    "vietnamese": "Ở đằng kia."
+  },
+  {
+    "english": "The book is behind the table.",
+    "vietnamese": "Quyển sách ở sau cái bàn."
+  },
+  {
+    "english": "The book is in front of the table.",
+    "vietnamese": "Quyển sách ở trước cái bàn."
+  },
+  {
+    "english": "The book is near the table.",
+    "vietnamese": "Quyển sách ở gần cái bàn."
+  },
+  {
+    "english": "The book is next to the table.",
+    "vietnamese": "Quyển sách ở cạnh cái bàn."
+  },
+  {
+    "english": "The book is on top of the table.",
+    "vietnamese": "Quyển sách ở trên mặt bàn."
+  },
+  {
+    "english": "There are some books on the table.",
+    "vietnamese": "Có vài quyển sách trên bàn."
+  },
+  {
+    "english": "There's a book under the table.",
+    "vietnamese": "Có một quyển sách dưới bàn."
+  },
+  {
+    "english": "We're from California.",
+    "vietnamese": "Chúng tôi đến từ California."
+  },
+  {
+    "english": "What's the address?",
+    "vietnamese": "Địa chỉ là gì?"
+  },
+  {
+    "english": "Where are you going?",
+    "vietnamese": "Bạn sẽ đi đâu?"
+  },
+  {
+    "english": "Where is it?",
+    "vietnamese": "Nó ở đâu?"
+  },
+  {
+    "english": "Where would you like to go?",
+    "vietnamese": "Bạn muốn đi đâu?"
+  },
+  {
+    "english": "Can I see your passport, please?",
+    "vietnamese": "Cho tôi xem hộ chiếu của bạn được không?"
+  },
+  {
+    "english": "Can I take a message?",
+    "vietnamese": "Tôi có thể nhận một lời nhắn không?"
+  },
+  {
+    "english": "Can I try it on?",
+    "vietnamese": "Tôi có thể mặc thử không?"
+  },
+  {
+    "english": "Can we sit over there?",
+    "vietnamese": "Chúng tôi có thể ngồi ở đằng kia không?"
+  },
+  {
+    "english": "Did you come with your family?",
+    "vietnamese": "Bạn tới với gia đình hả?"
+  },
+  {
+    "english": "Do you think it's possible?",
+    "vietnamese": "Bạn có nghĩ điều đó có thể xảy ra không?"
+  },
+  {
+    "english": "Here's my number.",
+    "vietnamese": "Đây là số của tôi."
+  },
+  {
+    "english": "He's not in right now.",
+    "vietnamese": "Ngay lúc này anh ta không có đây."
+  },
+  {
+    "english": "Hi, is Mrs. Smith there, please?",
+    "vietnamese": "Chào, bà Smith có ở đó không?"
+  },
+  {
+    "english": "I have three children, two girls and one boy.",
+    "vietnamese": "Tôi có ba người con, hai gái một trai."
+  },
+  {
+    "english": "I need some tissues.",
+    "vietnamese": "Tôi cần một ít khăn giấy."
+  },
+  {
+    "english": "I want to give you a gift.",
+    "vietnamese": "Tôi muốn tặng bạn một món quà."
+  },
+  {
+    "english": "I'd like some water too, please.",
+    "vietnamese": "Làm ơn cho tôi thêm một ít nước nữa."
+  },
+  {
+    "english": "I'd like to buy a bottle of water, please.",
+    "vietnamese": "Làm ơn cho tôi mua một chai nước."
+  },
+  {
+    "english": "Who won?",
+    "vietnamese": "Ai đã thắng?"
+  },
+  {
+    "english": "I'd like to buy something.",
+    "vietnamese": "Tôi muốn mua một món đồ."
+  },
+  {
+    "english": "I'd like to go to the store.",
+    "vietnamese": "Tôi muốn đến cửa hàng."
+  },
+  {
+    "english": "I'd like to rent a car.",
+    "vietnamese": "Tôi muốn thuê xe hơi."
+  },
+  {
+    "english": "I'd like to send a fax.",
+    "vietnamese": "Tôi muốn gửi fax."
+  },
+  {
+    "english": "I'd like to send this to America.",
+    "vietnamese": "Tôi muốn gửi cái này đi Mỹ."
+  },
+  {
+    "english": "I'd like to speak to Mr. Smith, please.",
+    "vietnamese": "Làm ơn cho tôi nói chuyện với ông Smith."
+  },
+  {
+    "english": "I'll be right back.",
+    "vietnamese": "Tôi sẽ trở lại ngay."
+  },
+  {
+    "english": "I'll call back later.",
+    "vietnamese": "Tôi sẽ gọi lại sau."
+  },
+  {
+    "english": "I'll call you on Friday.",
+    "vietnamese": "Tôi sẽ gọi bạn vào thứ sáu."
+  },
+  {
+    "english": "I'll teach you.",
+    "vietnamese": "Tôi sẽ dạy bạn."
+  },
+  {
+    "english": "I'm OK.",
+    "vietnamese": "Tôi ổn."
+  },
+  {
+    "english": "Is there an English-speaking guide?",
+    "vietnamese": "Có hướng dẫn viên nói tiếng Anh không?"
+  },
+  {
+    "english": "Male or female?",
+    "vietnamese": "Nam hay nữ?"
+  },
+  {
+    "english": "My cell phone doesn't have good reception.",
+    "vietnamese": "Điện thoại di động của tôi không nhận tín hiệu tốt."
+  },
+  {
+    "english": "My cell phone doesn't work.",
+    "vietnamese": "Điện thoại di động của tôi bị hỏng."
+  },
+  {
+    "english": "Please take off your shoes.",
+    "vietnamese": "Làm ơn cởi giày ra."
+  },
+  {
+    "english": "Sorry, I think I have the wrong number.",
+    "vietnamese": "Xin lỗi, tôi nghĩ tôi gọi nhầm số."
+  },
+  {
+    "english": "What is the area code?",
+    "vietnamese": "Mã vùng là bao nhiêu?"
+  },
+  {
+    "english": "What's the name of the company you work for?",
+    "vietnamese": "Tên của công ty bạn làm việc là gì?"
+  },
+  {
+    "english": "What's wrong?",
+    "vietnamese": "Có gì không ổn?"
+  },
+  {
+    "english": "What's your address?",
+    "vietnamese": "Địa chỉ của bạn là gì?"
+  },
+  {
+    "english": "Where can I find a hospital?",
+    "vietnamese": "Tôi có thể tìm được một bệnh viện ở đâu?"
+  },
+  {
+    "english": "Where's the closest restaurant?",
+    "vietnamese": "Nhà hàng gần nhất ở đâu?"
+  },
+  {
+    "english": "Where's the pharmacy?",
+    "vietnamese": "Hiệu thuốc ở đâu?"
+  },
+  {
+    "english": "Who are you?",
+    "vietnamese": "Bạn là ai?"
+  },
+  {
+    "english": "Who is that?",
+    "vietnamese": "Đó là ai?"
+  },
+  {
+    "english": "Who would you like to speak to?",
+    "vietnamese": "Bạn muốn nói chuyện với ai?"
+  },
+  {
+    "english": "Will you take me home?",
+    "vietnamese": "Bạn đưa tôi về nhà được không?"
+  },
+  {
+    "english": "Would you like water or milk?",
+    "vietnamese": "Bạn muốn uống nước hay sữa?"
+  },
+  {
+    "english": "11 days ago.",
+    "vietnamese": "Cách đây 11 ngày."
+  },
+  {
+    "english": "2 hours.",
+    "vietnamese": "2 tiếng."
+  },
+  {
+    "english": "A long time ago.",
+    "vietnamese": "Cách nay đã lâu."
+  },
+  {
+    "english": "All day.",
+    "vietnamese": "Suốt ngày."
+  },
+  {
+    "english": "Are they coming this evening?",
+    "vietnamese": "Tối nay họ có tới không?"
+  },
+  {
+    "english": "Are you comfortable?",
+    "vietnamese": "Bạn có thoải mái không?"
+  },
+  {
+    "english": "Are your children with you?",
+    "vietnamese": "Con của bạn có đi với bạn không?"
+  },
+  {
+    "english": "As soon as possible.",
+    "vietnamese": "Càng sớm càng tốt."
+  },
+  {
+    "english": "At 3 o'clock in the afternoon.",
+    "vietnamese": "Lúc 3 giờ chiều."
+  },
+  {
+    "english": "On 5th Street.",
+    "vietnamese": "Trên đường số 5."
+  },
+  {
+    "english": "At 7 o'clock at night.",
+    "vietnamese": "Lúc 7 giờ tối."
+  },
+  {
+    "english": "At 7 o'clock in the morning.",
+    "vietnamese": "Lúc 7 giờ sáng."
+  },
+  {
+    "english": "At what time did it happen?",
+    "vietnamese": "Việc đó xảy ra lúc mấy giờ?"
+  },
+  {
+    "english": "Can I help you?",
+    "vietnamese": "Tôi có thể giúp gì bạn?"
+  },
+  {
+    "english": "Do you have a swimming pool?",
+    "vietnamese": "Bạn có hồ bơi không?"
+  },
+  {
+    "english": "Do you have this in size 11?",
+    "vietnamese": "Bạn có món này cỡ 11 không?"
+  },
+  {
+    "english": "Do you think you'll be back by 11:30?",
+    "vietnamese": "Bạn có nghĩ là bạn sẽ trở lại trước 11:30 không?"
+  },
+  {
+    "english": "Every week.",
+    "vietnamese": "Hàng tuần."
+  },
+  {
+    "english": "Every day I get up at 6 AM.",
+    "vietnamese": "Hàng ngày tôi dậy lúc 6 giờ sáng."
+  },
+  {
+    "english": "Expiration date.",
+    "vietnamese": "Ngày hết hạn."
+  },
+  {
+    "english": "Have you been waiting long?",
+    "vietnamese": "Bạn đợi đã lâu chưa?"
+  },
+  {
+    "english": "He'll be back in 20 minutes.",
+    "vietnamese": "Anh ta sẽ trở lại trong vòng 20 phút nữa."
+  },
+  {
+    "english": "His family is coming tomorrow.",
+    "vietnamese": "Gia đình anh ta sẽ tới vào ngày mai."
+  },
+  {
+    "english": "How about Saturday?",
+    "vietnamese": "Còn thứ bảy thì sao?"
+  },
+  {
+    "english": "How long are you going to stay in California?",
+    "vietnamese": "Bạn sẽ ở California bao lâu?"
+  },
+  {
+    "english": "How long are you going to stay?",
+    "vietnamese": "Bạn sẽ ở bao lâu?"
+  },
+  {
+    "english": "How long will it take?",
+    "vietnamese": "Sẽ mất bao lâu?"
+  },
+  {
+    "english": "How much altogether?",
+    "vietnamese": "Tất cả bao nhiêu?"
+  },
+  {
+    "english": "How much will it cost?",
+    "vietnamese": "Sẽ tốn bao nhiêu?"
+  },
+  {
+    "english": "I don't have enough money.",
+    "vietnamese": "Tôi không có đủ tiền."
+  },
+  {
+    "english": "I'm getting ready to go out.",
+    "vietnamese": "Tôi đang chuẩn bị đi ra ngoài."
+  },
+  {
+    "english": "I'm just looking.",
+    "vietnamese": "Tôi chỉ xem thôi. (mua sắm)"
+  },
+  {
+    "english": "I'm worried too.",
+    "vietnamese": "Tôi cũng lo."
+  },
+  {
+    "english": "It rained very hard today.",
+    "vietnamese": "Hôm nay trời mưa rất lớn."
+  },
+  {
+    "english": "It'll be cold this evening.",
+    "vietnamese": "Tối nay trời sẽ lạnh."
+  },
+  {
+    "english": "It's 17 dollars.",
+    "vietnamese": "Giá 17 đô la."
+  },
+  {
+    "english": "It's 6 AM.",
+    "vietnamese": "Bây giờ là 6 giờ sáng."
+  },
+  {
+    "english": "It's 8:45.",
+    "vietnamese": "Bây giờ là 8:45."
+  },
+  {
+    "english": "It's a quarter to 7.",
+    "vietnamese": "Bây giờ là 7 giờ thiếu 15."
+  },
+  {
+    "english": "It's going to snow today.",
+    "vietnamese": "Hôm nay trời sẽ có tuyết rơi."
+  },
+  {
+    "english": "It's here.",
+    "vietnamese": "Nó đây."
+  },
+  {
+    "english": "It's there.",
+    "vietnamese": "Nó ở đó."
+  },
+  {
+    "english": "I've already seen it.",
+    "vietnamese": "Tôi đã xem nó rồi."
+  },
+  {
+    "english": "John is going on vacation tomorrow.",
+    "vietnamese": "Ngày mai John sẽ đi nghỉ mát."
+  },
+  {
+    "english": "My birthday is August 27th.",
+    "vietnamese": "Sinh nhật của tôi là 27 tháng 8."
+  },
+  {
+    "english": "Now or later?",
+    "vietnamese": "Bây giờ hay để sau?"
+  },
+  {
+    "english": "October 22nd.",
+    "vietnamese": "22 tháng mười."
+  },
+  {
+    "english": "She wants to know when you're coming.",
+    "vietnamese": "Cô ta muốn biết khi nào bạn tới."
+  },
+  {
+    "english": "Sometimes I go to sleep at 11 PM, sometimes at 11:30 PM.",
+    "vietnamese": "Thỉnh thoảng tôi đi ngủ lúc 11 giờ tối, thỉnh thoảng 11:30."
+  },
+  {
+    "english": "The whole day.",
+    "vietnamese": "Cả ngày."
+  },
+  {
+    "english": "There's plenty of time.",
+    "vietnamese": "Có nhiều thời gian."
+  },
+  {
+    "english": "We're late.",
+    "vietnamese": "Chúng ta trễ."
+  },
+  {
+    "english": "What day are they coming over?",
+    "vietnamese": "Ngày nào họ sẽ tới?"
+  },
+  {
+    "english": "What day of the week is it?",
+    "vietnamese": "Hôm nay là thứ mấy?"
+  },
+  {
+    "english": "What is today's date?",
+    "vietnamese": "Hôm nay ngày mấy?"
+  },
+  {
+    "english": "What time are they arriving?",
+    "vietnamese": "Mấy giờ họ sẽ tới?"
+  },
+  {
+    "english": "What time did you get up?",
+    "vietnamese": "Bạn đã thức dậy lúc mấy giờ?"
+  },
+  {
+    "english": "What time did you go to sleep?",
+    "vietnamese": "Bạn đã đi ngủ lúc mấy giờ?"
+  },
+  {
+    "english": "What time did you wake up?",
+    "vietnamese": "Bạn tỉnh giấc lúc mấy giờ?"
+  },
+  {
+    "english": "What time do you think you'll arrive?",
+    "vietnamese": "Bạn nghĩ bạn sẽ tới lúc mấy giờ?"
+  },
+  {
+    "english": "What time does it start?",
+    "vietnamese": "Mấy giờ nó bắt đầu?"
+  },
+  {
+    "english": "What time is it?",
+    "vietnamese": "Bây giờ là mấy giờ?"
+  },
+  {
+    "english": "What's your religion?",
+    "vietnamese": "Bạn theo tôn giáo nào?"
+  },
+  {
+    "english": "When are they coming?",
+    "vietnamese": "Khi nào họ tới?"
+  },
+  {
+    "english": "When are you coming back?",
+    "vietnamese": "Khi nào bạn trở lại?"
+  },
+  {
+    "english": "When are you going to pick up your friend?",
+    "vietnamese": "Khi nào bạn đón người bạn của bạn?"
+  },
+  {
+    "english": "When are you leaving?",
+    "vietnamese": "Khi nào bạn rời đi?"
+  },
+  {
+    "english": "When are you moving?",
+    "vietnamese": "Khi nào bạn chuyển đi?"
+  },
+  {
+    "english": "When I went to the store, they didn't have any apples.",
+    "vietnamese": "Khi tôi tới cửa hàng, họ không có táo."
+  },
+  {
+    "english": "When is the next bus to Philadelphia?",
+    "vietnamese": "Chuyến xe buýt kế tiếp đi Philadelphia khi nào?"
+  },
+  {
+    "english": "When is your birthday?",
+    "vietnamese": "Sinh nhật bạn khi nào?"
+  },
+  {
+    "english": "When was the last time you talked to your mother?",
+    "vietnamese": "Bạn nói chuyện với mẹ bạn lần cuối khi nào?"
+  },
+  {
+    "english": "When will he be back?",
+    "vietnamese": "Khi nào anh ta sẽ trở lại?"
+  },
+  {
+    "english": "When will it be ready?",
+    "vietnamese": "Khi nào nó sẽ sẵn sàng?"
+  },
+  {
+    "english": "Where are you going to go?",
+    "vietnamese": "Bạn sẽ đi đâu?"
+  },
+  {
+    "english": "Are you busy?",
+    "vietnamese": "Bạn có bận không?"
+  },
+  {
+    "english": "Can we have some more bread, please?",
+    "vietnamese": "Làm ơn cho thêm ít bánh mì."
+  },
+  {
+    "english": "Do you have any money?",
+    "vietnamese": "Bạn có tiền không?"
+  },
+  {
+    "english": "For how many nights?",
+    "vietnamese": "Cho mấy đêm?"
+  },
+  {
+    "english": "How long will you be staying?",
+    "vietnamese": "Bạn sẽ ở bao lâu?"
+  },
+  {
+    "english": "I need a doctor.",
+    "vietnamese": "Tôi cần một bác sĩ."
+  },
+  {
+    "english": "I'd like a map of the city.",
+    "vietnamese": "Tôi muốn một tấm bản đồ của thành phố."
+  },
+  {
+    "english": "I'd like a non-smoking room.",
+    "vietnamese": "Tôi muốn một phòng không hút thuốc."
+  },
+  {
+    "english": "I'd like a room with two beds, please.",
+    "vietnamese": "Làm ơn cho tôi một phòng 2 giường."
+  },
+  {
+    "english": "I'd like a room.",
+    "vietnamese": "Tôi muốn một phòng."
+  },
+  {
+    "english": "Is there a nightclub in town?",
+    "vietnamese": "Có hộp đêm trong thị xã không?"
+  },
+  {
+    "english": "Is there a restaurant in the hotel?",
+    "vietnamese": "Trong khách sạn có nhà hàng không?"
+  },
+  {
+    "english": "Is there a store near here?",
+    "vietnamese": "Có cửa hàng gần đây không?"
+  },
+  {
+    "english": "Sorry, we don't have any vacancies.",
+    "vietnamese": "Xin lỗi, chúng tôi không còn phòng trống."
+  },
+  {
+    "english": "Take me to the Marriott Hotel.",
+    "vietnamese": "Đưa tôi tới khách sạn Marriott."
+  },
+  {
+    "english": "What time is check-out?",
+    "vietnamese": "Mấy giờ trả phòng?"
+  },
+  {
+    "english": "What's the charge per night?",
+    "vietnamese": "Giá bao nhiêu một đêm? (Khách sạn)"
+  },
+  {
+    "english": "Where is the airport?",
+    "vietnamese": "Phi trường ở đâu?"
+  },
+  {
+    "english": "Where's the mailbox?",
+    "vietnamese": "Hộp thư ở đâu?"
+  },
+  {
+    "english": "Are you here alone?",
+    "vietnamese": "Bạn ở đây một mình hả?"
+  },
+  {
+    "english": "Can I bring my friend?",
+    "vietnamese": "Tôi có thể dẫn bạn theo không?"
+  },
+  {
+    "english": "Can I have a receipt, please?",
+    "vietnamese": "Làm ơn cho tôi hóa đơn."
+  },
+  {
+    "english": "Can it be cheaper?",
+    "vietnamese": "Có thể rẻ hơn không?"
+  },
+  {
+    "english": "Can we have a menu, please?",
+    "vietnamese": "Làm ơn cho chúng tôi xem thực đơn."
+  },
+  {
+    "english": "Can you hold this for me?",
+    "vietnamese": "Bạn có thể giữ giùm tôi cái này được không?"
+  },
+  {
+    "english": "Do you have any children?",
+    "vietnamese": "Bạn có con không?"
+  },
+  {
+    "english": "Do you know how much it costs?",
+    "vietnamese": "Bạn có biết nó giá bao nhiêu không?"
+  },
+  {
+    "english": "Have you eaten at that restaurant?",
+    "vietnamese": "Bạn đã ăn ở nhà hàng đó chưa?"
+  },
+  {
+    "english": "Have you eaten yet?",
+    "vietnamese": "Bạn đã ăn chưa?"
+  },
+  {
+    "english": "Have you ever had potato soup?",
+    "vietnamese": "Bạn đã từng ăn xúp khoai tây chưa?"
+  },
+  {
+    "english": "He likes juice but he doesn't like milk.",
+    "vietnamese": "Anh ta thích nước trái cây nhưng anh ta không thích sữa."
+  },
+  {
+    "english": "Here is your salad.",
+    "vietnamese": "Sa lát của bạn đây."
+  },
+  {
+    "english": "Here's your order.",
+    "vietnamese": "Đây là món ăn bạn đặt."
+  },
+  {
+    "english": "How does it taste?",
+    "vietnamese": "Nó có vị ra sao?"
+  },
+  {
+    "english": "How many people?",
+    "vietnamese": "Bao nhiêu người? (nhà hàng)"
+  },
+  {
+    "english": "I agree.",
+    "vietnamese": "Tôi đồng ý."
+  },
+  {
+    "english": "I haven't been there.",
+    "vietnamese": "Tôi chưa từng đến đó."
+  },
+  {
+    "english": "I haven't finished eating.",
+    "vietnamese": "Tôi chưa ăn xong."
+  },
+  {
+    "english": "I like it.",
+    "vietnamese": "Tôi thích nó."
+  },
+  {
+    "english": "I only have 5 dollars.",
+    "vietnamese": "Tôi chỉ có 5 đô la."
+  },
+  {
+    "english": "I think I need to see a doctor.",
+    "vietnamese": "Tôi nghĩ tôi cần gặp bác sĩ."
+  },
+  {
+    "english": "I understand.",
+    "vietnamese": "Tôi hiểu."
+  },
+  {
+    "english": "I'd like a table near the window.",
+    "vietnamese": "Tôi muốn một bàn gần cửa sổ."
+  },
+  {
+    "english": "I'd like to call the United States.",
+    "vietnamese": "Tôi muốn gọi sang Mỹ."
+  },
+  {
+    "english": "I'll give you a call.",
+    "vietnamese": "Tôi sẽ gọi điện cho bạn."
+  },
+  {
+    "english": "I'll have a cup of tea, please.",
+    "vietnamese": "Làm ơn cho tôi một tách trà."
+  },
+  {
+    "english": "I'll have a glass of water, please.",
+    "vietnamese": "Làm ơn cho tôi một ly nước."
+  },
+  {
+    "english": "I'm from America.",
+    "vietnamese": "Tôi từ Mỹ tới."
+  },
+  {
+    "english": "I'm going to bed.",
+    "vietnamese": "Tôi sẽ đi ngủ."
+  },
+  {
+    "english": "I'm here on business.",
+    "vietnamese": "Tôi đến đây để công tác."
+  },
+  {
+    "english": "I'm sorry.",
+    "vietnamese": "Tôi rất tiếc."
+  },
+  {
+    "english": "It's August 25th.",
+    "vietnamese": "Hôm nay là 25 tháng 8."
+  },
+  {
+    "english": "June 3rd.",
+    "vietnamese": "Mùng 3 tháng 6."
+  },
+  {
+    "english": "The food was delicious.",
+    "vietnamese": "Thức ăn ngon."
+  },
+  {
+    "english": "There are some apples in the refrigerator.",
+    "vietnamese": "Có vài trái táo trong tủ lạnh."
+  },
+  {
+    "english": "There's a restaurant near here.",
+    "vietnamese": "Có một nhà hàng gần đây."
+  },
+  {
+    "english": "There's a restaurant over there, but I don't think it's very good.",
+    "vietnamese": "Có một nhà hàng ở đằng kia, nhưng tôi không nghĩ là nó ngon lắm."
+  },
+  {
+    "english": "Waiter!",
+    "vietnamese": "Anh phục vụ!"
+  },
+  {
+    "english": "Waitress!",
+    "vietnamese": "Cô phục vụ!"
+  },
+  {
+    "english": "We can eat Italian or Chinese food.",
+    "vietnamese": "Chúng tôi có thể ăn thức ăn Ý hoặc Trung Hoa."
+  },
+  {
+    "english": "We'll have two glasses of water, please.",
+    "vietnamese": "Làm ơn cho chúng tôi 2 ly nước."
+  },
+  {
+    "english": "What are you going to have?",
+    "vietnamese": "Bạn sẽ dùng gì?"
+  },
+  {
+    "english": "What do you recommend?",
+    "vietnamese": "Bạn gợi ý gì?"
+  },
+  {
+    "english": "What would you like to drink?",
+    "vietnamese": "Bạn muốn uống gì?"
+  },
+  {
+    "english": "What would you like to eat?",
+    "vietnamese": "Bạn muốn ăn gì?"
+  },
+  {
+    "english": "What's your email address?",
+    "vietnamese": "Địa chỉ email của bạn là gì?"
+  },
+  {
+    "english": "Where is an ATM?",
+    "vietnamese": "Máy rút tiền tự động ở đâu?"
+  },
+  {
+    "english": "Where is there a doctor who speaks English?",
+    "vietnamese": "Ở đâu có một bác sĩ nói tiếng Anh?"
+  },
+  {
+    "english": "Which one?",
+    "vietnamese": "Cái nào?"
+  },
+  {
+    "english": "Would you ask him to come here?",
+    "vietnamese": "Làm ơn nói anh ta tới đây."
+  },
+  {
+    "english": "Would you like a glass of water?",
+    "vietnamese": "Bạn muốn một ly nước không?"
+  },
+  {
+    "english": "Would you like coffee or tea?",
+    "vietnamese": "Bạn muốn uống cà phê hay trà?"
+  },
+  {
+    "english": "Would you like some water?",
+    "vietnamese": "Bạn muốn một ít nước không?"
+  },
+  {
+    "english": "Would you like some wine?",
+    "vietnamese": "Bạn muốn một ít rượu không?"
+  },
+  {
+    "english": "Would you like something to drink?",
+    "vietnamese": "Bạn muốn uống thứ gì không?"
+  },
+  {
+    "english": "Would you like to go for a walk?",
+    "vietnamese": "Bạn muốn đi dạo không?"
+  },
+  {
+    "english": "Would you like to watch TV?",
+    "vietnamese": "Bạn muốn xem tivi không?"
+  },
+  {
+    "english": "Are you American?",
+    "vietnamese": "Bạn có phải là người Mỹ không?"
+  },
+  {
+    "english": "Are you coming this evening?",
+    "vietnamese": "Tối nay bạn tới không?"
+  },
+  {
+    "english": "Are you free tonight?",
+    "vietnamese": "Tối nay bạn rảnh không?"
+  },
+  {
+    "english": "Are you going to take a plane or train?",
+    "vietnamese": "Bạn sẽ đi máy bay hay tàu hỏa?"
+  },
+  {
+    "english": "Are you hungry?",
+    "vietnamese": "Bạn có đói không?"
+  },
+  {
+    "english": "Are you sure?",
+    "vietnamese": "Bạn chắc không?"
+  },
+  {
+    "english": "Are you working tomorrow?",
+    "vietnamese": "Ngày mai bạn có làm việc không?"
+  },
+  {
+    "english": "Business is good.",
+    "vietnamese": "Việc làm ăn tốt."
+  },
+  {
+    "english": "Cheers!",
+    "vietnamese": "Chúc sức khỏe!"
+  },
+  {
+    "english": "Did it snow yesterday?",
+    "vietnamese": "Trời có tuyết hôm qua không?"
+  },
+  {
+    "english": "Did you get my email?",
+    "vietnamese": "Bạn có nhận được email của tôi không?"
+  },
+  {
+    "english": "Did you take your medicine?",
+    "vietnamese": "Bạn đã uống thuốc chưa?"
+  },
+  {
+    "english": "Do you feel better?",
+    "vietnamese": "Bạn có cảm thấy khỏe hơn không?"
+  },
+  {
+    "english": "Do you go to Florida often?",
+    "vietnamese": "Bạn có thường đi Florida không?"
+  },
+  {
+    "english": "Do you have another one?",
+    "vietnamese": "Bạn có cái khác không?"
+  },
+  {
+    "english": "Do you know where there's a store that sells towels?",
+    "vietnamese": "Bạn có biết ở đâu có cửa hàng bán khăn tắm không?"
+  },
+  {
+    "english": "Do you like it here?",
+    "vietnamese": "Bạn có thích nơi đây không?"
+  },
+  {
+    "english": "Do you like the book?",
+    "vietnamese": "Bạn có thích quyển sách này không?"
+  },
+  {
+    "english": "Do you need anything?",
+    "vietnamese": "Bạn có cần gì không?"
+  },
+  {
+    "english": "Do you play any sports?",
+    "vietnamese": "Bạn có chơi môn thể thao nào không?"
+  },
+  {
+    "english": "Do you sell medicine?",
+    "vietnamese": "Bạn có bán dược phẩm không? (cửa hàng)"
+  },
+  {
+    "english": "Do you study English?",
+    "vietnamese": "Bạn có học tiếng Anh không?"
+  },
+  {
+    "english": "Do you want to come with me?",
+    "vietnamese": "Bạn có muốn đi với tôi không?"
+  },
+  {
+    "english": "Do you want to go with me?",
+    "vietnamese": "Bạn có muốn đi với tôi không?"
+  },
+  {
+    "english": "Excuse me.",
+    "vietnamese": "Xin lỗi."
+  },
+  {
+    "english": "Give me a call.",
+    "vietnamese": "Gọi điện cho tôi."
+  },
+  {
+    "english": "Has your brother been to California?",
+    "vietnamese": "Anh (em trai) của bạn đã từng tới California chưa?"
+  },
+  {
+    "english": "Have they met her yet?",
+    "vietnamese": "Họ gặp cô ta chưa?"
+  },
+  {
+    "english": "Have you done this before?",
+    "vietnamese": "Bạn đã làm việc này trước đây chưa?"
+  },
+  {
+    "english": "How long have you been here?",
+    "vietnamese": "Bạn đã ở đây bao lâu?"
+  },
+  {
+    "english": "How long have you been in America?",
+    "vietnamese": "Bạn đã ở Mỹ bao lâu?"
+  },
+  {
+    "english": "How long have you lived here?",
+    "vietnamese": "Bạn đã sống ở đây bao lâu?"
+  },
+  {
+    "english": "How many children do you have?",
+    "vietnamese": "Bạn có bao nhiêu người con?"
+  },
+  {
+    "english": "How many languages do you speak?",
+    "vietnamese": "Bạn nói bao nhiêu ngôn ngữ?"
+  },
+  {
+    "english": "How many people do you have in your family?",
+    "vietnamese": "Bạn có bao nhiêu người trong gia đình?"
+  },
+  {
+    "english": "How much would you like?",
+    "vietnamese": "Bạn muốn bao nhiêu?"
+  },
+  {
+    "english": "How old are you?",
+    "vietnamese": "Bạn bao nhiêu tuổi?"
+  },
+  {
+    "english": "I bought a shirt yesterday.",
+    "vietnamese": "Hôm qua tôi mua một cái áo sơ mi."
+  },
+  {
+    "english": "I don't feel well.",
+    "vietnamese": "Tôi không cảm thấy khỏe."
+  },
+  {
+    "english": "I have pain in my arm.",
+    "vietnamese": "Tôi bị đau ở tay."
+  },
+  {
+    "english": "I have to wash my clothes.",
+    "vietnamese": "Tôi phải giặt quần áo."
+  },
+  {
+    "english": "I have two sisters.",
+    "vietnamese": "Tôi có 2 người chị (em gái)."
+  },
+  {
+    "english": "I remember.",
+    "vietnamese": "Tôi nhớ."
+  },
+  {
+    "english": "I speak a little English.",
+    "vietnamese": "Tôi nói một chút tiếng Anh."
+  },
+  {
+    "english": "I'll tell him you called.",
+    "vietnamese": "Tôi sẽ nói với anh ta là bạn đã gọi điện."
+  },
+  {
+    "english": "I'm 32.",
+    "vietnamese": "Tôi 32 tuổi."
+  },
+  {
+    "english": "I'm 6'2\".",
+    "vietnamese": "Tôi cao 6'2\"."
+  },
+  {
+    "english": "I'm a size 8.",
+    "vietnamese": "Tôi mặc cỡ 8."
+  },
+  {
+    "english": "I'm allergic to seafood.",
+    "vietnamese": "Tôi dị ứng hải sản."
+  },
+  {
+    "english": "I'm American.",
+    "vietnamese": "Tôi là người Mỹ."
+  },
+  {
+    "english": "I'm fine, and you?",
+    "vietnamese": "Tôi khỏe, còn bạn?"
+  },
+  {
+    "english": "I'm not afraid.",
+    "vietnamese": "Tôi không sợ."
+  },
+  {
+    "english": "I'm sick.",
+    "vietnamese": "Tôi ốm."
+  },
+  {
+    "english": "Is your house like this one?",
+    "vietnamese": "Nhà của bạn có giống căn nhà này không?"
+  },
+  {
+    "english": "Is your husband also from Boston?",
+    "vietnamese": "Chồng của bạn cũng từ Boston hả?"
+  },
+  {
+    "english": "It's not very expensive.",
+    "vietnamese": "Nó không đắt lắm."
+  },
+  {
+    "english": "I've been there.",
+    "vietnamese": "Tôi đã từng đến đó."
+  },
+  {
+    "english": "Let's share.",
+    "vietnamese": "Chúng ta hãy chia nhau."
+  },
+  {
+    "english": "My daughter is here.",
+    "vietnamese": "Con gái tôi ở đây."
+  },
+  {
+    "english": "My father has been there.",
+    "vietnamese": "Bố tôi đã từng đến đó."
+  },
+  {
+    "english": "My father is a lawyer.",
+    "vietnamese": "Bố tôi là luật sư."
+  },
+  {
+    "english": "My grandmother passed away last year.",
+    "vietnamese": "Bà tôi mất hồi năm ngoái."
+  },
+  {
+    "english": "My name is John Smith.",
+    "vietnamese": "Tên tôi là John Smith."
+  },
+  {
+    "english": "My son studies computers.",
+    "vietnamese": "Con trai tôi học máy tính."
+  },
+  {
+    "english": "My son.",
+    "vietnamese": "Con trai tôi."
+  },
+  {
+    "english": "No, I'm American.",
+    "vietnamese": "Không. Tôi là người Mỹ."
+  },
+  {
+    "english": "No, this is the first time.",
+    "vietnamese": "Không, đây là lần đầu tiên."
+  },
+  {
+    "english": "Our children are in America.",
+    "vietnamese": "Các con của chúng tôi ở Mỹ."
+  },
+  {
+    "english": "She's an expert.",
+    "vietnamese": "Cô ta là chuyên gia."
+  },
+  {
+    "english": "She's older than me.",
+    "vietnamese": "Cô ta lớn tuổi hơn tôi."
+  },
+  {
+    "english": "That car is similar to my car.",
+    "vietnamese": "Chiếc xe đó giống xe của tôi."
+  },
+  {
+    "english": "This is Mrs. Smith.",
+    "vietnamese": "Đây là bà Smith."
+  },
+  {
+    "english": "This is my mother.",
+    "vietnamese": "Đây là mẹ tôi."
+  },
+  {
+    "english": "This is the first time I've been here.",
+    "vietnamese": "Đây là lần đầu tiên tôi ở đây."
+  },
+  {
+    "english": "We have two boys and one girl.",
+    "vietnamese": "Chúng tôi có hai trai và một gái."
+  },
+  {
+    "english": "What are you going to do tonight?",
+    "vietnamese": "Bạn sẽ làm gì tối nay?"
+  },
+  {
+    "english": "What are your hobbies?",
+    "vietnamese": "Thú vui của bạn là gì?"
+  },
+  {
+    "english": "What do you study?",
+    "vietnamese": "Bạn học gì?"
+  },
+  {
+    "english": "What do you want to do?",
+    "vietnamese": "Bạn muốn làm gì?"
+  },
+  {
+    "english": "What school did you go to?",
+    "vietnamese": "Bạn đã đi học trường nào?"
+  },
+  {
+    "english": "What's your favorite movie?",
+    "vietnamese": "Bộ phim ưa thích của bạn là phim gì?"
+  },
+  {
+    "english": "What's your last name?",
+    "vietnamese": "Họ của bạn là gì?"
+  },
+  {
+    "english": "What's your name?",
+    "vietnamese": "Tên của bạn là gì?"
+  },
+  {
+    "english": "Where are the T-shirts?",
+    "vietnamese": "Áo thun ở đâu?"
+  },
+  {
+    "english": "Where did you go?",
+    "vietnamese": "Bạn đã đi đâu?"
+  },
+  {
+    "english": "Where did you learn English?",
+    "vietnamese": "Bạn đã học tiếng Anh ở đâu?"
+  },
+  {
+    "english": "Where did you work before you worked here?",
+    "vietnamese": "Bạn đã làm việc ở đâu trước khi bạn làm việc ở đây?"
+  },
+  {
+    "english": "Where do you live?",
+    "vietnamese": "Bạn sống ở đâu?"
+  },
+  {
+    "english": "Where were you?",
+    "vietnamese": "Bạn đã ở đâu?"
+  },
+  {
+    "english": "Who sent this letter?",
+    "vietnamese": "Ai đã gửi lá thư này?"
+  },
+  {
+    "english": "Would you like to buy this?",
+    "vietnamese": "Bạn muốn mua cái này không?"
+  },
+  {
+    "english": "You speak English very well.",
+    "vietnamese": "Bạn nói tiếng Anh rất giỏi."
+  },
+  {
+    "english": "Your children are very well behaved.",
+    "vietnamese": "Các con của bạn rất ngoan."
+  },
+  {
+    "english": "Your daughter.",
+    "vietnamese": "Con gái của bạn."
+  },
+  {
+    "english": "You're smarter than him.",
+    "vietnamese": "Bạn thông minh hơn anh ta."
+  },
+  {
+    "english": "Are there any concerts?",
+    "vietnamese": "Có buổi hòa nhạc nào không?"
+  },
+  {
+    "english": "Do you want to go to the movies?",
+    "vietnamese": "Bạn có muốn đi xem phim không?"
+  },
+  {
+    "english": "Have you seen this movie?",
+    "vietnamese": "Bạn đã xem phim này chưa?"
+  },
+  {
+    "english": "He said you like to watch movies.",
+    "vietnamese": "Anh ta nói bạn thích xem phim."
+  },
+  {
+    "english": "How tall are you?",
+    "vietnamese": "Bạn cao bao nhiêu?"
+  },
+  {
+    "english": "Is the bank far?",
+    "vietnamese": "Ngân hàng có xa không?"
+  },
+  {
+    "english": "Is there a movie theater nearby?",
+    "vietnamese": "Có rạp chiếu phim gần đây không?"
+  },
+  {
+    "english": "What do people usually do in the summer in Los Angeles?",
+    "vietnamese": "Người ta thường làm gì vào mùa hè ở Los Angeles?"
+  },
+  {
+    "english": "What kind of music do you like?",
+    "vietnamese": "Bạn thích loại nhạc gì?"
+  },
+  {
+    "english": "What time does the movie start?",
+    "vietnamese": "Mấy giờ phim bắt đầu?"
+  },
+  {
+    "english": "What's your favorite food?",
+    "vietnamese": "Thức ăn ưa thích của bạn là gì?"
+  },
+  {
+    "english": "Who was your teacher?",
+    "vietnamese": "Giáo viên của bạn từng là ai?"
+  },
+  {
+    "english": "Would you like to have dinner with me?",
+    "vietnamese": "Bạn muốn ăn tối với tôi không?"
+  },
+  {
+    "english": "Would you like to rent a movie?",
+    "vietnamese": "Bạn muốn thuê phim không?"
+  },
+  {
+    "english": "Can I have a glass of water please?",
+    "vietnamese": "Cho tôi một ly nước được không?"
+  },
+  {
+    "english": "Can I use your phone?",
+    "vietnamese": "Tôi có thể sử dụng điện thoại của bạn không?"
+  },
+  {
+    "english": "Do you have any vacancies?",
+    "vietnamese": "Ở đây có còn phòng trống không?"
+  },
+  {
+    "english": "Do you have the number for a taxi?",
+    "vietnamese": "Bạn có số điện thoại để gọi taxi không?"
+  },
+  {
+    "english": "Do you know her?",
+    "vietnamese": "Bạn có biết cô ta không?"
+  },
+  {
+    "english": "Do you know where she is?",
+    "vietnamese": "Bạn có biết cô ấy ở đâu không?"
+  },
+  {
+    "english": "Do you play basketball?",
+    "vietnamese": "Bạn có chơi bóng rổ không?"
+  },
+  {
+    "english": "Fill it up, please.",
+    "vietnamese": "Làm ơn đổ đầy. (cây xăng)"
+  },
+  {
+    "english": "He needs some new clothes.",
+    "vietnamese": "Anh ta cần một ít quần áo mới."
+  },
+  {
+    "english": "How much is that?",
+    "vietnamese": "Cái đó giá bao nhiêu?"
+  },
+  {
+    "english": "How much is this?",
+    "vietnamese": "Cái này giá bao nhiêu?"
+  },
+  {
+    "english": "I believe you.",
+    "vietnamese": "Tôi tin bạn."
+  },
+  {
+    "english": "I speak two languages.",
+    "vietnamese": "Tôi nói 2 thứ tiếng."
+  },
+  {
+    "english": "I thought he said something else.",
+    "vietnamese": "Tôi nghĩ anh ta đã nói một điều gì khác."
+  },
+  {
+    "english": "I usually drink coffee at breakfast.",
+    "vietnamese": "Tôi thường uống cà phê vào bữa điểm tâm."
+  },
+  {
+    "english": "I'd like the number for the Hilton Hotel please.",
+    "vietnamese": "Vui lòng cho tôi xin số điện thoại của khách sạn Hilton."
+  },
+  {
+    "english": "I'd like to buy a phone card please.",
+    "vietnamese": "Làm ơn cho tôi mua một thẻ điện thoại."
+  },
+  {
+    "english": "I'd like to go home.",
+    "vietnamese": "Tôi muốn về nhà."
+  },
+  {
+    "english": "I'd like to go shopping.",
+    "vietnamese": "Tôi muốn đi mua sắm."
+  },
+  {
+    "english": "If you like it I can buy more.",
+    "vietnamese": "Nếu bạn thích nó tôi có thể mua thêm."
+  },
+  {
+    "english": "I'm a beginner.",
+    "vietnamese": "Tôi mới bắt đầu."
+  },
+  {
+    "english": "I'm full.",
+    "vietnamese": "Tôi no rồi."
+  },
+  {
+    "english": "I'm just kidding.",
+    "vietnamese": "Tôi chỉ đùa thôi."
+  },
+  {
+    "english": "I'm single.",
+    "vietnamese": "Tôi độc thân."
+  },
+  {
+    "english": "It's not too far.",
+    "vietnamese": "Nó không xa lắm."
+  },
+  {
+    "english": "Sorry, we don't have any.",
+    "vietnamese": "Xin lỗi, chúng tôi không có cái nào."
+  },
+  {
+    "english": "The books are expensive.",
+    "vietnamese": "Những quyển sách đắt tiền."
+  },
+  {
+    "english": "Try it on.",
+    "vietnamese": "Mặc thử nó."
+  },
+  {
+    "english": "What do you want to buy?",
+    "vietnamese": "Bạn muốn mua gì?"
+  },
+  {
+    "english": "What size?",
+    "vietnamese": "Cỡ mấy?"
+  },
+  {
+    "english": "What time does the store open?",
+    "vietnamese": "Mấy giờ cửa hàng mở cửa?"
+  },
+  {
+    "english": "When does the plane arrive?",
+    "vietnamese": "Khi nào máy bay tới?"
+  },
+  {
+    "english": "Am I pronouncing it correctly?",
+    "vietnamese": "Tôi phát âm nó đúng không?"
+  },
+  {
+    "english": "Can you do me a favor?",
+    "vietnamese": "Bạn có thể giúp tôi một việc được không?"
+  },
+  {
+    "english": "Can you help me?",
+    "vietnamese": "Bạn có thể giúp tôi không?"
+  },
+  {
+    "english": "Can you please say that again?",
+    "vietnamese": "Bạn có thể nói lại điều đó được không?"
+  },
+  {
+    "english": "Can you show me?",
+    "vietnamese": "Bạn có thể chỉ cho tôi không?"
+  },
+  {
+    "english": "Can you throw that away for me?",
+    "vietnamese": "Bạn có thể quẳng cái đó đi giúp tôi được không?"
+  },
+  {
+    "english": "Do you believe that?",
+    "vietnamese": "Bạn có tin điều đó không?"
+  },
+  {
+    "english": "Do you have a pencil?",
+    "vietnamese": "Bạn có bút chì không?"
+  },
+  {
+    "english": "Do you smoke?",
+    "vietnamese": "Bạn có hút thuốc không?"
+  },
+  {
+    "english": "Do you speak English?",
+    "vietnamese": "Bạn có nói tiếng Anh không?"
+  },
+  {
+    "english": "Does anyone here speak English?",
+    "vietnamese": "Có ai ở đây nói tiếng Anh không?"
+  },
+  {
+    "english": "Don't do that.",
+    "vietnamese": "Đừng làm điều đó."
+  },
+  {
+    "english": "Excuse me, what did you say?",
+    "vietnamese": "Xin lỗi, bạn nói gì?"
+  },
+  {
+    "english": "Where are you?",
+    "vietnamese": "Bạn ở đâu?"
+  },
+  {
+    "english": "Would you like something to eat?",
+    "vietnamese": "Bạn muốn ăn thứ gì không?"
+  },
+  {
+    "english": "Forget it.",
+    "vietnamese": "Quên đi."
+  },
+  {
+    "english": "How do you pronounce that?",
+    "vietnamese": "Bạn phát âm chữ đó như thế nào?"
+  },
+  {
+    "english": "How do you say it in English?",
+    "vietnamese": "Bạn nói điều đó bằng tiếng Anh như thế nào?"
+  },
+  {
+    "english": "How do you spell it?",
+    "vietnamese": "Bạn đánh vần nó như thế nào?"
+  },
+  {
+    "english": "How do you spell the word Seattle?",
+    "vietnamese": "Bạn đánh vần chữ Seattle như thế nào?"
+  },
+  {
+    "english": "I can swim.",
+    "vietnamese": "Tôi có thể bơi."
+  },
+  {
+    "english": "I can't hear you clearly.",
+    "vietnamese": "Tôi nghe bạn không rõ."
+  },
+  {
+    "english": "I don't mind.",
+    "vietnamese": "Tôi không phiền."
+  },
+  {
+    "english": "I don't speak English very well.",
+    "vietnamese": "Tôi không nói tiếng Anh giỏi lắm."
+  },
+  {
+    "english": "I don't think so.",
+    "vietnamese": "Tôi không nghĩ vậy."
+  },
+  {
+    "english": "I don't understand what you're saying.",
+    "vietnamese": "Tôi không hiểu bạn nói gì."
+  },
+  {
+    "english": "I think you have too many clothes.",
+    "vietnamese": "Tôi nghĩ bạn có nhiều quần áo quá."
+  },
+  {
+    "english": "I trust you.",
+    "vietnamese": "Tôi tin bạn."
+  },
+  {
+    "english": "I understand now.",
+    "vietnamese": "Bây giờ tôi hiểu."
+  },
+  {
+    "english": "Is there air conditioning in the room?",
+    "vietnamese": "Trong phòng có điều hòa không khí không?"
+  },
+  {
+    "english": "Let's meet in front of the hotel.",
+    "vietnamese": "Chúng ta hãy gặp nhau trước khách sạn."
+  },
+  {
+    "english": "Please sit down.",
+    "vietnamese": "Xin mời ngồi."
+  },
+  {
+    "english": "Please speak English.",
+    "vietnamese": "Làm ơn nói tiếng Anh."
+  },
+  {
+    "english": "Please speak more slowly.",
+    "vietnamese": "Làm ơn nói chậm hơn."
+  },
+  {
+    "english": "Sorry, I didn't hear clearly.",
+    "vietnamese": "Xin lỗi, tôi nghe không rõ."
+  },
+  {
+    "english": "That means friend.",
+    "vietnamese": "Chữ đó có nghĩa là bạn bè."
+  },
+  {
+    "english": "That's wrong.",
+    "vietnamese": "Sai rồi."
+  },
+  {
+    "english": "Try to say it.",
+    "vietnamese": "Hãy cố nói xem."
+  },
+  {
+    "english": "What does this mean?",
+    "vietnamese": "Cái này có nghĩa gì?"
+  },
+  {
+    "english": "What does this say?",
+    "vietnamese": "Cái này viết gì vậy?"
+  },
+  {
+    "english": "What does this word mean?",
+    "vietnamese": "Chữ này nghĩa là gì?"
+  },
+  {
+    "english": "What's the exchange rate?",
+    "vietnamese": "Hối suất bao nhiêu?"
+  },
+  {
+    "english": "Whose book is that?",
+    "vietnamese": "Đó là quyển sách của ai?"
+  },
+  {
+    "english": "Why are you laughing?",
+    "vietnamese": "Tại sao bạn cười?"
+  },
+  {
+    "english": "Why aren't you going?",
+    "vietnamese": "Tại sao bạn không đi?"
+  },
+  {
+    "english": "Why did you do that?",
+    "vietnamese": "Tại sao bạn đã làm điều đó?"
+  },
+  {
+    "english": "Are you allergic to anything?",
+    "vietnamese": "Bạn có dị ứng với thứ gì không?"
+  },
+  {
+    "english": "Are you ready?",
+    "vietnamese": "Bạn sẵn sàng chưa?"
+  },
+  {
+    "english": "Call me.",
+    "vietnamese": "Gọi điện cho tôi."
+  },
+  {
+    "english": "Did you send me flowers?",
+    "vietnamese": "Bạn đã gửi hoa cho tôi hả?"
+  },
+  {
+    "english": "Do you sell batteries?",
+    "vietnamese": "Bạn có bán pin không?"
+  },
+  {
+    "english": "I don't care.",
+    "vietnamese": "Tôi không quan tâm."
+  },
+  {
+    "english": "I give up.",
+    "vietnamese": "Tôi bỏ cuộc."
+  },
+  {
+    "english": "I got in an accident.",
+    "vietnamese": "Tôi gặp tai nạn."
+  },
+  {
+    "english": "I have a cold.",
+    "vietnamese": "Tôi bị cảm."
+  },
+  {
+    "english": "I have one in my car.",
+    "vietnamese": "Tôi có một cái trong xe."
+  },
+  {
+    "english": "I made this cake.",
+    "vietnamese": "Tôi làm cái bánh này."
+  },
+  {
+    "english": "I still have a lot to do.",
+    "vietnamese": "Tôi còn nhiều thứ phải làm."
+  },
+  {
+    "english": "I still haven't decided.",
+    "vietnamese": "Tôi vẫn chưa quyết định."
+  },
+  {
+    "english": "I'm a teacher.",
+    "vietnamese": "Tôi là giáo viên."
+  },
+  {
+    "english": "I'm self-employed.",
+    "vietnamese": "Tôi tự làm chủ."
+  },
+  {
+    "english": "It depends on the weather.",
+    "vietnamese": "Tùy vào thời tiết."
+  },
+  {
+    "english": "It's very cold today.",
+    "vietnamese": "Hôm nay trời rất lạnh."
+  },
+  {
+    "english": "My luggage is missing.",
+    "vietnamese": "Hành lý của tôi bị thất lạc."
+  },
+  {
+    "english": "My stomach hurts.",
+    "vietnamese": "Tôi đau bụng."
+  },
+  {
+    "english": "My throat is sore.",
+    "vietnamese": "Tôi đau họng."
+  },
+  {
+    "english": "My watch has been stolen.",
+    "vietnamese": "Đồng hồ tôi đã bị đánh cắp."
+  },
+  {
+    "english": "Take this medicine.",
+    "vietnamese": "Dùng thuốc này."
+  },
+  {
+    "english": "The accident happened at the intersection.",
+    "vietnamese": "Tai nạn xảy ra tại giao lộ."
+  },
+  {
+    "english": "There has been a car accident.",
+    "vietnamese": "Đã có một tai nạn xe hơi."
+  },
+  {
+    "english": "Where can I exchange U.S. dollars?",
+    "vietnamese": "Tôi có thể đổi đô la Mỹ ở đâu?"
+  },
+  {
+    "english": "Where do you work?",
+    "vietnamese": "Bạn làm việc ở đâu?"
+  },
+  {
+    "english": "Where's the nearest hospital?",
+    "vietnamese": "Bệnh viện gần nhất ở đâu?"
+  },
+  {
+    "english": "And you?",
+    "vietnamese": "Còn bạn?"
+  },
+  {
+    "english": "Anything else?",
+    "vietnamese": "Còn gì nữa không?"
+  },
+  {
+    "english": "Are they the same?",
+    "vietnamese": "Chúng giống nhau không?"
+  },
+  {
+    "english": "Are you afraid?",
+    "vietnamese": "Bạn sợ không?"
+  },
+  {
+    "english": "Are you going to attend their wedding?",
+    "vietnamese": "Bạn sẽ dự đám cưới của họ không?"
+  },
+  {
+    "english": "Are you married?",
+    "vietnamese": "Bạn có gia đình không?"
+  },
+  {
+    "english": "Are you okay?",
+    "vietnamese": "Bạn có ổn không?"
+  },
+  {
+    "english": "Are you sick?",
+    "vietnamese": "Bạn ốm hả?"
+  },
+  {
+    "english": "Behind the bank.",
+    "vietnamese": "Sau ngân hàng."
+  },
+  {
+    "english": "Can I borrow some money?",
+    "vietnamese": "Tôi có thể mượn một ít tiền không?"
+  },
+  {
+    "english": "Can I have the bill, please?",
+    "vietnamese": "Cho tôi xin hóa đơn được không?"
+  },
+  {
+    "english": "Can you call back later?",
+    "vietnamese": "Bạn có thể gọi lại sau được không?"
+  },
+  {
+    "english": "Can you call me back later?",
+    "vietnamese": "Bạn có thể gọi lại cho tôi sau được không?"
+  },
+  {
+    "english": "Where's the post office?",
+    "vietnamese": "Bưu điện ở đâu?"
+  },
+  {
+    "english": "Can you carry this for me?",
+    "vietnamese": "Bạn có thể mang giúp tôi cái này được không?"
+  },
+  {
+    "english": "Can you fix this?",
+    "vietnamese": "Bạn có thể sửa cái này không?"
+  },
+  {
+    "english": "Can you give me an example?",
+    "vietnamese": "Bạn có thể cho tôi một thí dụ được không?"
+  },
+  {
+    "english": "Can you speak louder, please?",
+    "vietnamese": "Bạn có thể nói lớn hơn được không?"
+  },
+  {
+    "english": "Can you swim?",
+    "vietnamese": "Bạn biết bơi không?"
+  },
+  {
+    "english": "Do you accept U.S. dollars?",
+    "vietnamese": "Bạn có nhận đô Mỹ không?"
+  },
+  {
+    "english": "Do you have a girlfriend?",
+    "vietnamese": "Bạn có bạn gái không?"
+  },
+  {
+    "english": "Do you have a problem?",
+    "vietnamese": "Bạn đang gặp vấn đề gì à?"
+  },
+  {
+    "english": "Do you have an appointment?",
+    "vietnamese": "Bạn có hẹn không?"
+  },
+  {
+    "english": "Do you hear that?",
+    "vietnamese": "Bạn có nghe thấy tiếng đó không?"
+  },
+  {
+    "english": "Do you know how to get to the Marriott Hotel?",
+    "vietnamese": "Bạn có biết đường tới khách sạn Marriott không?"
+  },
+  {
+    "english": "Do you know what this means?",
+    "vietnamese": "Bạn có biết cái này nghĩa là gì không?"
+  },
+  {
+    "english": "Do you know where I can get a taxi?",
+    "vietnamese": "Bạn có biết tôi có thể gọi tắc xi ở đâu không?"
+  },
+  {
+    "english": "Do you know where my glasses are?",
+    "vietnamese": "Bạn có biết cặp kính của tôi ở đâu không?"
+  },
+  {
+    "english": "Do you like your co-workers?",
+    "vietnamese": "Bạn có thích bạn đồng nghiệp của bạn không?"
+  },
+  {
+    "english": "Do you need anything else?",
+    "vietnamese": "Bạn còn cần gì nữa không?"
+  },
+  {
+    "english": "Do you understand?",
+    "vietnamese": "Bạn có hiểu không?"
+  },
+  {
+    "english": "Does he like the school?",
+    "vietnamese": "Anh ta có thích trường đó không?"
+  },
+  {
+    "english": "Give me the pen.",
+    "vietnamese": "Đưa tôi cây viết."
+  },
+  {
+    "english": "How do you know?",
+    "vietnamese": "Làm sao bạn biết?"
+  },
+  {
+    "english": "How is she?",
+    "vietnamese": "Cô ta thế nào?"
+  },
+  {
+    "english": "How long is it?",
+    "vietnamese": "Nó dài bao nhiêu?"
+  },
+  {
+    "english": "How many?",
+    "vietnamese": "Bao nhiêu?"
+  },
+  {
+    "english": "How much is it?",
+    "vietnamese": "Nó giá bao nhiêu?"
+  },
+  {
+    "english": "I have a lot of things to do.",
+    "vietnamese": "Tôi có nhiều việc phải làm."
+  },
+  {
+    "english": "In 30 minutes.",
+    "vietnamese": "30 phút nữa."
+  },
+  {
+    "english": "Is anyone else coming?",
+    "vietnamese": "Còn ai khác tới không?"
+  },
+  {
+    "english": "Is everything OK?",
+    "vietnamese": "Mọi việc ổn không?"
+  },
+  {
+    "english": "Is it cold outside?",
+    "vietnamese": "Bên ngoài trời lạnh không?"
+  },
+  {
+    "english": "Is it far from here?",
+    "vietnamese": "Nó cách xa đây không?"
+  },
+  {
+    "english": "Is it hot?",
+    "vietnamese": "Nó nóng không?"
+  },
+  {
+    "english": "Is it raining?",
+    "vietnamese": "Trời đang mưa không?"
+  },
+  {
+    "english": "Is there anything cheaper?",
+    "vietnamese": "Có thứ gì rẻ hơn không?"
+  },
+  {
+    "english": "Is your son here?",
+    "vietnamese": "Con trai bạn có ở đây không?"
+  },
+  {
+    "english": "Should I wait?",
+    "vietnamese": "Tôi nên đợi không?"
+  },
+  {
+    "english": "The big one or the small one?",
+    "vietnamese": "Cái lớn hay cái nhỏ?"
+  },
+  {
+    "english": "The cars are American.",
+    "vietnamese": "Những chiếc xe là xe Mỹ."
+  },
+  {
+    "english": "Were there any problems?",
+    "vietnamese": "Đã có vấn đề gì không?"
+  },
+  {
+    "english": "Were you at the library last night?",
+    "vietnamese": "Bạn có ở thư viện tối qua không?"
+  },
+  {
+    "english": "What are you doing?",
+    "vietnamese": "Bạn đang làm gì?"
+  },
+  {
+    "english": "What are you thinking about?",
+    "vietnamese": "Bạn đang nghĩ gì?"
+  },
+  {
+    "english": "What are you two talking about?",
+    "vietnamese": "Hai bạn đang nói chuyện gì?"
+  },
+  {
+    "english": "What did you do last night?",
+    "vietnamese": "Tối qua bạn làm gì?"
+  },
+  {
+    "english": "What did you do yesterday?",
+    "vietnamese": "Hôm qua bạn làm gì?"
+  },
+  {
+    "english": "What did you think?",
+    "vietnamese": "Bạn đã nghĩ gì?"
+  },
+  {
+    "english": "What do they study?",
+    "vietnamese": "Họ học gì?"
+  },
+  {
+    "english": "What do you have?",
+    "vietnamese": "Bạn có gì?"
+  },
+  {
+    "english": "What do you think?",
+    "vietnamese": "Bạn nghĩ gì?"
+  },
+  {
+    "english": "What happened?",
+    "vietnamese": "Điều gì đã xảy ra?"
+  },
+  {
+    "english": "What is it?",
+    "vietnamese": "Nó là cái gì?"
+  },
+  {
+    "english": "What is that?",
+    "vietnamese": "Đó là cái gì?"
+  },
+  {
+    "english": "What should I wear?",
+    "vietnamese": "Tôi nên mặc gì?"
+  },
+  {
+    "english": "What's in it?",
+    "vietnamese": "Bên trong nó có gì?"
+  },
+  {
+    "english": "What's the temperature?",
+    "vietnamese": "Nhiệt độ bao nhiêu?"
+  },
+  {
+    "english": "What's this?",
+    "vietnamese": "Cái gì đây?"
+  },
+  {
+    "english": "What's up?",
+    "vietnamese": "Có chuyện gì vậy?"
+  },
+  {
+    "english": "Where are you from?",
+    "vietnamese": "Bạn từ đâu tới?"
+  },
+  {
+    "english": "Where can I rent a car?",
+    "vietnamese": "Tôi có thể thuê xe hơi ở đâu?"
+  },
+  {
+    "english": "Where did it happen?",
+    "vietnamese": "Nó đã xảy ra ở đâu?"
+  },
+  {
+    "english": "Where did you learn it?",
+    "vietnamese": "Bạn đã học nó ở đâu?"
+  },
+  {
+    "english": "Where is he from?",
+    "vietnamese": "Anh ta từ đâu tới?"
+  },
+  {
+    "english": "Where is he?",
+    "vietnamese": "Anh ta ở đâu?"
+  },
+  {
+    "english": "Which is better, the spaghetti or chicken salad?",
+    "vietnamese": "Món nào ngon hơn, mì Ý hay salad gà?"
+  },
+  {
+    "english": "Which one do you want?",
+    "vietnamese": "Bạn muốn cái nào?"
+  },
+  {
+    "english": "Which one is cheaper?",
+    "vietnamese": "Cái nào rẻ hơn?"
+  },
+  {
+    "english": "Which one is the best?",
+    "vietnamese": "Cái nào tốt nhất?"
+  },
+  {
+    "english": "Which school does he go to?",
+    "vietnamese": "Anh ta học trường nào?"
+  },
+  {
+    "english": "Who are they?",
+    "vietnamese": "Họ là ai?"
+  },
+  {
+    "english": "Who are you looking for?",
+    "vietnamese": "Bạn đang tìm ai?"
+  },
+  {
+    "english": "Who is it?",
+    "vietnamese": "Ai đấy? (hỏi khi có người gõ cửa)"
+  },
+  {
+    "english": "Who taught you that?",
+    "vietnamese": "Ai dạy bạn cái đó?"
+  },
+  {
+    "english": "Who's calling?",
+    "vietnamese": "Ai đang gọi?"
+  },
+  {
+    "english": "Who's that man over there?",
+    "vietnamese": "Người đàn ông đằng kia là ai?"
+  },
+  {
+    "english": "Why did you say that?",
+    "vietnamese": "Tại sao bạn đã nói điều đó?"
+  },
+  {
+    "english": "Will you pass me the salt, please?",
+    "vietnamese": "Làm ơn đưa giùm tôi lọ muối."
+  },
+  {
+    "english": "Will you put this in the car for me?",
+    "vietnamese": "Làm ơn đặt cái này vào trong xe giúp tôi."
+  },
+  {
+    "english": "Would you ask him to call me back, please?",
+    "vietnamese": "Làm ơn nói với anh ta gọi lại cho tôi."
+  },
+  {
+    "english": "Yes.",
+    "vietnamese": "Vâng."
+  },
+  {
+    "english": "You look like my sister.",
+    "vietnamese": "Bạn trông giống em gái (chị) của tôi."
+  },
+  {
+    "english": "You have a very nice car.",
+    "vietnamese": "Bạn có một chiếc xe rất đẹp."
+  },
+  {
+    "english": "6 dollars per hour.",
+    "vietnamese": "6 đô 1 giờ."
+  },
+  {
+    "english": "Are you waiting for someone?",
+    "vietnamese": "Bạn đang chờ ai đó hả?"
+  },
+  {
+    "english": "Are you working today?",
+    "vietnamese": "Hôm nay bạn có làm việc không?"
+  },
+  {
+    "english": "Bring me my shirt, please.",
+    "vietnamese": "Làm ơn mang giùm tôi cái áo sơ mi."
+  },
+  {
+    "english": "Do you like to watch TV?",
+    "vietnamese": "Bạn có thích xem tivi không?"
+  },
+  {
+    "english": "Do you like your boss?",
+    "vietnamese": "Bạn có thích sếp của bạn không?"
+  },
+  {
+    "english": "Have you finished studying?",
+    "vietnamese": "Bạn đã học xong chưa?"
+  },
+  {
+    "english": "He works at a computer company in New York.",
+    "vietnamese": "Anh ta làm việc tại một công ty máy tính ở New York."
+  },
+  {
+    "english": "He's an engineer.",
+    "vietnamese": "Anh ta là kỹ sư."
+  },
+  {
+    "english": "He's very hard-working.",
+    "vietnamese": "Anh ta rất chăm chỉ."
+  },
+  {
+    "english": "How long have you worked here?",
+    "vietnamese": "Bạn đã làm việc ở đây bao lâu?"
+  },
+  {
+    "english": "How many hours a week do you work?",
+    "vietnamese": "Bạn làm việc mấy giờ một tuần?"
+  },
+  {
+    "english": "How much money do you have?",
+    "vietnamese": "Bạn có bao nhiêu tiền?"
+  },
+  {
+    "english": "How was the trip?",
+    "vietnamese": "Chuyến đi thế nào?"
+  },
+  {
+    "english": "How's the weather?",
+    "vietnamese": "Thời tiết thế nào?"
+  },
+  {
+    "english": "I forget.",
+    "vietnamese": "Tôi quên."
+  },
+  {
+    "english": "I still have a lot of things to buy.",
+    "vietnamese": "Tôi còn nhiều thứ phải mua."
+  },
+  {
+    "english": "I'm good.",
+    "vietnamese": "Tôi khỏe."
+  },
+  {
+    "english": "I'm ready.",
+    "vietnamese": "Tôi sẵn sàng."
+  },
+  {
+    "english": "I've seen it.",
+    "vietnamese": "Tôi đã thấy nó."
+  },
+  {
+    "english": "What do you do for work?",
+    "vietnamese": "Bạn làm nghề gì?"
+  },
+  {
+    "english": "What do your parents do for work?",
+    "vietnamese": "Bố mẹ bạn làm nghề gì?"
+  },
+  {
+    "english": "What does he do for work?",
+    "vietnamese": "Anh ta làm nghề gì?"
+  },
+  {
+    "english": "What does your father do for work?",
+    "vietnamese": "Bố bạn làm nghề gì?"
+  },
+  {
+    "english": "What time do you go to work every day?",
+    "vietnamese": "Mỗi ngày bạn đi làm lúc mấy giờ?"
+  },
+  {
+    "english": "What's the matter?",
+    "vietnamese": "Có chuyện gì vậy?"
+  },
+  {
+    "english": "When do you arrive in the U.S.?",
+    "vietnamese": "Khi nào bạn tới Mỹ?"
+  },
+  {
+    "english": "When do you get off work?",
+    "vietnamese": "Khi nào bạn xong việc?"
+  },
+  {
+    "english": "Where did you put it?",
+    "vietnamese": "Bạn đã đặt nó ở đâu?"
+  },
+  {
+    "english": "Where do you want to go?",
+    "vietnamese": "Bạn muốn đi đâu?"
+  },
+  {
+    "english": "Where does it hurt?",
+    "vietnamese": "Đau ở đâu?"
+  },
+  {
+    "english": "Come here.",
+    "vietnamese": "Tới đây."
+  },
+  {
+    "english": "Do you think it'll rain today?",
+    "vietnamese": "Bạn có nghĩ hôm nay trời sẽ mưa không?"
+  },
+  {
+    "english": "Do you think it's going to rain tomorrow?",
+    "vietnamese": "Bạn có nghĩ ngày mai trời sẽ mưa không?"
+  },
+  {
+    "english": "Does it often snow in the winter in Massachusetts?",
+    "vietnamese": "Vào mùa đông ở Massachusetts trời có thường có tuyết rơi không?"
+  },
+  {
+    "english": "How's business?",
+    "vietnamese": "Việc làm ăn thế nào?"
+  },
+  {
+    "english": "Is it close?",
+    "vietnamese": "Nó gần không?"
+  },
+  {
+    "english": "Is it possible?",
+    "vietnamese": "Điều đó có thể không?"
+  },
+  {
+    "english": "Is it ready?",
+    "vietnamese": "Nó đã sẵn sàng chưa?"
+  },
+  {
+    "english": "It costs 20 dollars per hour.",
+    "vietnamese": "Giá 20 đô một giờ."
+  },
+  {
+    "english": "It hurts here.",
+    "vietnamese": "Đau ở đây."
+  },
+  {
+    "english": "It will arrive shortly.",
+    "vietnamese": "Nó sẽ sớm tới."
+  },
+  {
+    "english": "It's far from here.",
+    "vietnamese": "Nó cách xa đây."
+  },
+  {
+    "english": "It's going to be hot today.",
+    "vietnamese": "Hôm nay trời sẽ nóng."
+  },
+  {
+    "english": "It's north of here.",
+    "vietnamese": "Nó ở phía bắc nơi này."
+  },
+  {
+    "english": "It's over there.",
+    "vietnamese": "Nó ở đằng kia."
+  },
+  {
+    "english": "It's raining.",
+    "vietnamese": "Trời đang mưa."
+  },
+  {
+    "english": "It's too late.",
+    "vietnamese": "Muộn quá rồi."
+  },
+  {
+    "english": "It's very important.",
+    "vietnamese": "Nó rất quan trọng."
+  },
+  {
+    "english": "The roads are slippery.",
+    "vietnamese": "Đường trơn."
+  },
+  {
+    "english": "What will the weather be like tomorrow?",
+    "vietnamese": "Ngày mai thời tiết thế nào?"
+  },
+  {
+    "english": "What's the room rate?",
+    "vietnamese": "Giá phòng bao nhiêu?"
+  }
+]

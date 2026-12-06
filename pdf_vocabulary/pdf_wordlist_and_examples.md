@@ -1,0 +1,1338 @@
+# Từ vựng cốt lõi từ PDF Wordlist (Units 1–20)
+
+Tổng cộng **1275 từ & cụm từ** từ Wordlist chính thức của sách (`pages 167–172`), trong đó **874 mục** đã gắn sẵn câu ví dụ thực tế từ audio hoặc bài đọc trong PDF.
+
+## Unit 1: Growing up (31/52 có ví dụ)
+
+- **active role** *(cụm)* — `[audio:1b]` Both of my parents played a very active role in our school life, and our home life, and they taught us to resolve our conflicts in a very fair way.
+- **extended family** *(cụm)* — `[audio:1b]` But both of my parents come from very large families so my extended family is very large - I have 25 cousins!
+- **family gathering** *(cụm)*
+- **immediate family** *(cụm)* — `[audio:1b]` Well, my immediate family is relatively small, just my parents, my two brothers and me.
+- **maternal instinct** *(cụm)* — `[audio:1b]` I think I have a very strong maternal instinct, because I love taking care of small children.
+- **sibling rivalry** *(cụm)* — `[audio:1b]` When we were little there wasn't very much sibling rivalry between us.
+- **stable upbringing** *(cụm)* — `[audio:1b]` I think it's because we had a very stable upbringing.
+- **striking resemblance** *(cụm)*
+- **have sth in common** *(cụm)* — `[audio:1a]` I can't remember the last time I saw a film with my parents - we just don't have much in common any more.
+- **play a role** *(cụm)*
+- **break down** *(cụm)*
+- **relate to** *(cụm)* — `[pdf:p.9]` When parents relate to a child, they do a lot of the work, figuring out what the child needs and then accommodating those says Kramer.
+- **adolescence** *(nouns)*
+- **adulthood** *(nouns)*
+- **bond** *(nouns)* — `[audio:1a]` We used to fight a lot when we were growing up but there's a really close bond between us now.
+- **brotherhood** *(nouns)*
+- **character** *(nouns)*
+- **childhood** *(nouns)*
+- **conflict** *(nouns)* — `[audio:1a]` But nowadays all we seem to do is argue and that causes a lot of conflict between us, so I don't really feel I can go to them for help.
+- **connection** *(nouns)*
+- **fatherhood** *(nouns)*
+- **friendship** *(nouns)* — `[pdf:p.9]` 'When early friendships are successful, young children get the chance to master sophisticated social and emotional skills, even more than they do with a parent.
+- **instinct** *(nouns)* — `[audio:1b]` Not everyone has the right instincts.
+- **interaction** *(nouns)*
+- **motherhood** *(nouns)*
+- **nature** *(nouns)*
+- **parent** *(nouns)* — `[audio:1a]` I can't remember the last time I saw a film with my parents - we just don't have much in common any more.
+- **relation** *(nouns)*
+- **relationship** *(nouns)* — `[audio:1a]` When I was little it was great because we had a really great relationship.
+- **relative** *(nouns)* — `[audio:1b]` Well, my immediate family is relatively small, just my parents, my two brothers and me.
+- **resemblance** *(nouns)* — `[audio:1b]` Well, you can see a very clear family resemblance between my brothers and me, but everyone tells me that the physical resemblance between me and my maternal grandmother is very striking.
+- **rivalry** *(nouns)* — `[audio:1b]` When we were little there wasn't very much sibling rivalry between us.
+- **sibling** *(nouns)* — `[audio:1b]` When we were little there wasn't very much sibling rivalry between us.
+- **teenager** *(nouns)* — `[pdf:p.9]` Teenagers who fight with their brothers or sisters may behave in a way that is socially unacceptable.
+- **temperament** *(nouns)* — `[audio:1b]` Other than that, I think I have my father's temperament - we're both very stubborn!
+- **ties** *(nouns)* — `[audio:1b]` Even though we don't live together any more, the family ties are still very strong.
+- **upbringing** *(nouns)* — `[audio:1b]` I think it's because we had a very stable upbringing.
+- **accommodate** *(verbs)*
+- **adopt** *(verbs)*
+- **develop** *(verbs)* — `[pdf:p.9]` 'From birth, parents can nurture and help develop these social competencies (or skills) by making eye contact with their babies, offering toys and playing with them,' she said.
+- **endure** *(verbs)*
+- **establish** *(verbs)*
+- **inherit** *(verbs)* — `[audio:1b]` But, thankfully, I also inherited his mathematical brain!
+- **interact** *(verbs)* — `[pdf:p.9]` However, this is not usually the case when two children are interacting.
+- **nurture** *(verbs)* — `[pdf:p.9]` 'From birth, parents can nurture and help develop these social competencies (or skills) by making eye contact with their babies, offering toys and playing with them,' she said.
+- **relate** *(verbs)* — `[audio:1c]` And we also find it's a great help to know about siblings - sometimes, a problem at the centre can be related to problems with a sibling.
+- **close** *(adjectives)* — `[audio:1a]` We used to fight a lot when we were growing up but there's a really close bond between us now.
+- **close-knit** *(cụm)* — `[audio:1b]` We're a very close-knit family.
+- **maternal** *(adjectives)* — `[audio:1b]` Well, you can see a very clear family resemblance between my brothers and me, but everyone tells me that the physical resemblance between me and my maternal grandmother is very striking.
+- **parental** *(adjectives)*
+- **rewarding** *(adjectives)*
+- **stable** *(adjectives)* — `[audio:1b]` I think it's because we had a very stable upbringing.
+
+## Unit 2: Mental and physical development (43/60 có ví dụ)
+
+- **bear in mind** *(cụm)*
+- **broaden the mind** *(cụm)*
+- **have something in mind** *(cụm)*
+- **have something on your mind** *(cụm)*
+- **it slipped my mind** *(cụm)*
+- **keep an open mind** *(cụm)*
+- **my mind went blank** *(cụm)*
+- **put your mind at ease** *(cụm)*
+- **look back** *(cụm)* — `[audio:2b]` Perhaps when you look back everything seems better, but our summer holidays seemed to go on forever and the sun always seemed to be shining.
+- **throw a tantrum** *(cụm)*
+- **ability** *(nouns)* — `[audio:2a]` In terms of their cognitive ability, children at this stage master the skills of sequencing and ordering, which are essential for maths.
+- **adolescent** *(nouns)* — `[pdf:p.13]` This is also a period Of enormous physical change and adolescents experience changes in their physical development at a rate unparalleled since infancy.
+- **behaviour** *(nouns)* — `[audio:2a]` He will enjoy imitating people and will also test parental responses to his behaviour.
+- **childhood** *(nouns)* — `[audio:2a]` Between the ages of six and twelve, a child reaches what is termed 'middle childhood' and they will stay in this phase until they reach adolescence.
+- **concept** *(nouns)* — `[pdf:p.13]` They are also able to discuss more abstract concepts.
+- **consequence** *(nouns)* — `[pdf:p.13]` Teens may rebel against their parents but are also more able to accept the consequences of their actions.
+- **gesture** *(nouns)* — `[audio:2a]` As far as communication is concerned, he will be able to use simple gestures such as shaking his head for 'no', say 'mama' and 'dada' and he will try to imitate words.
+- **growth** *(nouns)* — `[audio:2a]` As far as physical milestones are concerned, during this stage growth is steady but less rapid than during the pre-school years.
+- **height** *(nouns)* — `[pdf:p.13]` These changes include significant gains in height and weight.
+- **imagination** *(nouns)* — `[audio:2a]` In terms of cognitive development, he's learned to play make-believe games and uses his imagination more.
+- **infancy** *(nouns)* — `[pdf:p.13]` This is also a period Of enormous physical change and adolescents experience changes in their physical development at a rate unparalleled since infancy.
+- **infant** *(nouns)* — `[audio:2a]` In terms of movement, an infant will be able to reach a sitting position unassisted and pull himself up to stand.
+- **knowledge** *(nouns)*
+- **maturity** *(nouns)* — `[audio:2a]` Eyes will reach maturity in both size and function.
+- **memory** *(nouns)* — `[audio:2b]` Do you think you have a good memory or a poor memory?
+- **milestone** *(nouns)* — `[audio:2a]` In the first years of a child's life many important milestones are reached.
+- **mind** *(nouns)* — `[pdf:p.12]` A B C Mental n The body, the mind The hndy asin eyelo ment crawl .
+- **peers** *(nouns)* — `[pdf:p.13]` Socially and emotionally, teens worry that they may not be developing at the same rate as their peers.
+- **period** *(nouns)* — `[audio:2a]` By the end of this period children should have acquired effective reading and writing skills.
+- **phase** *(nouns)* — `[audio:2a]` Between the ages of six and twelve, a child reaches what is termed 'middle childhood' and they will stay in this phase until they reach adolescence.
+- **rate** *(nouns)* — `[audio:2a]` Children develop at various rates and while some children in middle childhood seem very mature in terms of their emotional and social skills, others seem very immature.
+- **reminder** *(nouns)* — `[audio:2b]` I even forget important things sometimes, so I have to write myself little notes as a reminder.
+- **social skills** *(cụm)* — `[audio:2a]` By the end of the first year a baby will have already acquired some social skills.
+- **skill** *(nouns)* — `[audio:2a]` By the end of the first year a baby will have already acquired some social skills.
+- **stage** *(nouns)* — `[audio:2a]` By the age of two or three, the infant has reached the toddler stage.
+- **toddler** *(nouns)* — `[audio:2a]` By the age of two or three, the infant has reached the toddler stage.
+- **transition** *(nouns)*
+- **acquire** *(verbs)* — `[audio:2a]` By the end of the first year a baby will have already acquired some social skills.
+- **develop** *(verbs)* — `[audio:2a]` Children develop at various rates and while some children in middle childhood seem very mature in terms of their emotional and social skills, others seem very immature.
+- **grow** *(verbs)* — `[audio:2a]` There are some major changes occurring at this stage as baby teeth will come out and permanent adult teeth will grow.
+- **imitate** *(verbs)* — `[audio:2a]` As far as communication is concerned, he will be able to use simple gestures such as shaking his head for 'no', say 'mama' and 'dada' and he will try to imitate words.
+- **master** *(verbs)* — `[audio:2a]` He has also mastered the skill of sorting objects according to their shape and colour.
+- **mature** *(verbs)* — `[audio:2a]` Children develop at various rates and while some children in middle childhood seem very mature in terms of their emotional and social skills, others seem very immature.
+- **remember** *(verbs)* — `[audio:2b]` What do you remember about your early childhood?
+- **remind** *(verbs)* — `[audio:2b]` Nowadays, if we ever have a hot summer day, it always reminds me of my childhood holidays.
+- **reminisce** *(verbs)* — `[audio:2b]` In fact, my sisters and I often reminisce about it.
+- **visualise** *(verbs)*
+- **abstract** *(adjectives)* — `[pdf:p.13]` They are also able to discuss more abstract concepts.
+- **cognitive** *(adjectives)* — `[audio:2a]` When it comes to cognitive development, he will be able to find hidden objects easily and use objects correctly such as drinking from a cup.
+- **clumsy** *(adjectives)* — `[pdf:p.13]` This growth spurt typically occurs two years earlier for girls than for boys and can tend to make both sexes go through a clumsy phase.
+- **fond** *(adjectives)* — `[pdf:p.14]` I have very fond reminders of my school days.
+- **fully-grown** *(cụm)*
+- **immature** *(adjectives)* — `[audio:2a]` Children develop at various rates and while some children in middle childhood seem very mature in terms of their emotional and social skills, others seem very immature.
+- **independent** *(adjectives)* — `[audio:2a]` In terms of social skills, this means, he is becoming more independent, which may result in the occasional tantrum.
+- **irresponsible** *(adjectives)*
+- **patient** *(adjectives)*
+- **rebellious** *(adjectives)*
+- **significant** *(adjectives)* — `[audio:2a]` His physical development will also have increased significantly as he can now move around a lot faster and even run.
+- **tolerant** *(adjectives)*
+- **typically** *(adverbs)* — `[pdf:p.13]` This growth spurt typically occurs two years earlier for girls than for boys and can tend to make both sexes go through a clumsy phase.
+
+## Unit 3: Keeping fit (48/70 có ví dụ)
+
+- **heart attack** *(cụm)* — `[audio:3a]` This is known as a heart attack and sufferers must receive treatment quickly.
+- **fast food** *(cụm)* — `[pdf:p.18]` Fast food is popular not only it is convenient but also because it is tasty.
+- **junk food** *(cụm)*
+- **eating disorder** *(cụm)*
+- **allergy** *(nouns)*
+- **anxiety** *(nouns)* — `[pdf:p.19]` Psychological effects of stress Studies suggest that the inability to deal with stress is associated with the onset of depression or anxiety.
+- **appetite** *(nouns)* — `[pdf:p.20]` In contrast, some people suffer a loss of appetite and consequently lose weight.
+- **artery** *(nouns)* — `[audio:3a]` If an artery that carries blood to the heart becomes blocked, the heart muscle can die.
+- **asset** *(nouns)*
+- **benefit** *(nouns)* — `[pdf:p.18]` While vitamin tablets may be of some benefit, they are unlikely to be effective in the fight against 6 people getting too fat.
+- **cravings** *(nouns)* — `[pdf:p.19]` Many people develop cravings for salt, fat and sugar to counteract tension and, thus, gain weight.
+- **depression** *(nouns)* — `[pdf:p.19]` Psychological effects of stress Studies suggest that the inability to deal with stress is associated with the onset of depression or anxiety.
+- **diagnosis** *(nouns)*
+- **diet** *(nouns)* — `[audio:3a]` The heart is considered to be a muscle and, just like any other muscle in your body, your diet has a direct impact on the way that it works.
+- **dietician** *(nouns)*
+- **disease** *(nouns)* — `[pdf:p.19]` Heart disease The effects of mental stress on heart disease are controversial.
+- **exercise** *(nouns)* — `[audio:3b]` Well, exercise is by far the best way.
+- **factor** *(nouns)* — `[pdf:p.16]` I eat cakes or chocolate fried fast foods fish fruit meat vegetables at least once a day a few times a week once a week I c factors ingredients maintain nutrients overeating overweight servings How to improve your diet rarely / never variety .
+- **fat** *(nouns)* — `[audio:3a]` A diet that is high in fat can gradually cause a build-up in your arteries that slows down the blood flow and can even block small arteries.
+- **harm** *(nouns)*
+- **health** *(nouns)* — `[audio:3b]` However, your doctor may make a different recommendation based on your health.
+- **infection** *(nouns)*
+- **ingredients** *(nouns)* — `[pdf:p.16]` I eat cakes or chocolate fried fast foods fish fruit meat vegetables at least once a day a few times a week once a week I c factors ingredients maintain nutrients overeating overweight servings How to improve your diet rarely / never variety .
+- **insomnia** *(nouns)* — `[pdf:p.20]` Sleep disturbances The tensions of unresolved stress frequently cause insomnia, generally keeping the stressed person awake or causing awakening in the middle of the night or early morning.
+- **intake** *(nouns)*
+- **muscle** *(nouns)* — `[audio:3a]` The heart is considered to be a muscle and, just like any other muscle in your body, your diet has a direct impact on the way that it works.
+- **nutrient** *(nouns)* — `[pdf:p.16]` I eat cakes or chocolate fried fast foods fish fruit meat vegetables at least once a day a few times a week once a week I c factors ingredients maintain nutrients overeating overweight servings How to improve your diet rarely / never variety .
+- **nutrition** *(nouns)* — `[pdf:p.18]` Finally, we eat for pleasure as well as nutrition and for this reason I believe that pills will never replace well-cooked food.
+- **obesity** *(nouns)* — `[pdf:p.19]` Often is related to weight gain and obesity.
+- **onset** *(nouns)* — `[pdf:p.19]` Psychological effects of stress Studies suggest that the inability to deal with stress is associated with the onset of depression or anxiety.
+- **portion** *(nouns)*
+- **risk** *(nouns)* — `[audio:3a]` The correct diet can help you control your weight and keep your arteries clear, thereby reducing the risk of heart problems and stroke.
+- **serving** *(nouns)* — `[pdf:p.16]` I eat cakes or chocolate fried fast foods fish fruit meat vegetables at least once a day a few times a week once a week I c factors ingredients maintain nutrients overeating overweight servings How to improve your diet rarely / never variety .
+- **stress** *(nouns)* — `[pdf:p.19]` If stress becomes persistent and low-level, however, all parts of the bcO's stress apparatus (the brain, heart, lungs, vessels and muscles) become chronically overor under-activated.
+- **stroke** *(nouns)* — `[audio:3a]` This is known as a stroke.
+- **treatment** *(nouns)* — `[audio:3a]` This is known as a heart attack and sufferers must receive treatment quickly.
+- **therapy** *(nouns)*
+- **variety** *(nouns)* — `[pdf:p.16]` I eat cakes or chocolate fried fast foods fish fruit meat vegetables at least once a day a few times a week once a week I c factors ingredients maintain nutrients overeating overweight servings How to improve your diet rarely / never variety .
+- **weight** *(nouns)* — `[audio:3a]` The correct diet can help you control your weight and keep your arteries clear, thereby reducing the risk of heart problems and stroke.
+- **avoid** *(verbs)*
+- **counteract** *(verbs)* — `[pdf:p.19]` Many people develop cravings for salt, fat and sugar to counteract tension and, thus, gain weight.
+- **curb** *(verbs)*
+- **cure** *(verbs)* — `[audio:3a]` The effects of a stroke can be debilitating and there is no known cure.
+- **diminish** *(verbs)* — `[pdf:p.19]` Certainly, on a more obvious level, stress diminishes the quality of life by reducing feelings of pleasure and accomplishment, and relationships are often threatened.
+- **disrupt** *(verbs)* — `[pdf:p.19]` Some evidence suggests that repeated release of stress hormones disrupts normal levels of serotonin, the nerve chemical that is critical for feelings of well-being.
+- **eliminate** *(verbs)*
+- **maintain** *(verbs)* — `[pdf:p.16]` I eat cakes or chocolate fried fast foods fish fruit meat vegetables at least once a day a few times a week once a week I c factors ingredients maintain nutrients overeating overweight servings How to improve your diet rarely / never variety .
+- **overdo** *(verbs)* — `[audio:3b]` One sure sign that you may be overdoing it is if you can't carry on a conversation while you exercise.
+- **overeat** *(verbs)* — `[pdf:p.16]` I eat cakes or chocolate fried fast foods fish fruit meat vegetables at least once a day a few times a week once a week I c factors ingredients maintain nutrients overeating overweight servings How to improve your diet rarely / never variety .
+- **prevent** *(verbs)*
+- **recommend** *(verbs)*
+- **recover** *(verbs)* — `[audio:3b]` To give your body the chance to recover, it's also best to alternate exercise days with rest days.
+- **reduce** *(verbs)* — `[pdf:p.20]` B stress reduces the risk of suicide in some women.
+- **skip** *(verbs)*
+- **stimulate** *(verbs)*
+- **trigger** *(verbs)* — `[pdf:p.20]` In rare cases, stress may trigger hyperactivity of the thyroid gland, stimulating appetite but causing the body to burn up calories at a faster than normal rate.
+- **acute** *(adjectives)* — `[pdf:p.19]` Acute stress can also be harmful in certain situations.
+- **allergic** *(adjectives)*
+- **alternate** *(adjectives)* — `[audio:3b]` To give your body the chance to recover, it's also best to alternate exercise days with rest days.
+- **brisk** *(adjectives)* — `[audio:3b]` Common examples of aerobic exercise include walking briskly, jogging, running, swimming and cycling.
+- **chronic** *(adjectives)* — `[pdf:p.20]` Pain Chronic pain caused by arthritis and other conditions may be intensified by stress.
+- **harmful** *(adjectives)* — `[pdf:p.19]` Acute stress can also be harmful in certain situations.
+- **healthy** *(adjectives)* — `[pdf:p.17]` A stroke is caused when there is a blockage in an artery that leads to the A stroke can have a major effect on your body and as yet there is no (8) A healthy diet will keep your arteries (9) .
+- **infectious** *(adjectives)*
+- **moderate** *(adjectives)* — `[pdf:p.19]` For example, although some research has suggested that stress may be a risk factor for suicide (a 2003 study found a higher risk for suicide in women both low and very high stress), those with moderate stress levels had the lowest risk.
+- **obese** *(adjectives)*
+- **overweight** *(adjectives)* — `[pdf:p.16]` I eat cakes or chocolate fried fast foods fish fruit meat vegetables at least once a day a few times a week once a week I c factors ingredients maintain nutrients overeating overweight servings How to improve your diet rarely / never variety .
+- **persistent** *(adjectives)* — `[pdf:p.19]` If stress becomes persistent and low-level, however, all parts of the bcO's stress apparatus (the brain, heart, lungs, vessels and muscles) become chronically overor under-activated.
+- **regular** *(adjectives)* — `[audio:3b]` Regular exercise helps you burn calories faster, even when you are sitting still.
+- **vital** *(adjectives)*
+
+## Unit 4: Lifestyles (39/73 có ví dụ)
+
+- **achieve a balance** *(cụm)*
+- **achieve a goal** *(cụm)*
+- **lead a happy life** *(cụm)* — `[audio:4a]` I think if you want to lead a happy life then you need to have a positive approach to everything.
+- **live life on the edge** *(cụm)* — `[audio:4a]` I like to live life on the edge, so I do a lot of extreme sports like paragliding and deep sea diving.
+- **live life to the full** *(cụm)* — `[audio:4a]` I think it's important to treat every day as special and live life to the full.
+- **make a choice** *(cụm)*
+- **make a decision** *(cụm)*
+- **make a living** *(cụm)* — `[pdf:p.23]` Life is used to refer to the period between birth and death, living is used to refer to being alive, make a living refers to earning money.
+- **meet a need** *(cụm)*
+- **miss an opportunity** *(cụm)*
+- **play a role** *(cụm)*
+- **put pressure on** *(cụm)*
+- **set a goal** *(cụm)*
+- **take part in** *(cụm)*
+- **work hard for a living** *(cụm)*
+- **all walks of life** *(cụm)*
+- **cost of living** *(cụm)*
+- **lifelong ambition** *(cụm)*
+- **living expenses** *(cụm)*
+- **once in a lifetime opportunity** *(cụm)*
+- **standard of living** *(cụm)* — `[pdf:p.24]` We have worked hard to improve our standard of living, but it may have come at a very high price.
+- **way of life** *(cụm)* — `[pdf:p.24]` Desiring these luxuries is what motivates us to work much harder than in the past, so in many ways we choice this way of life.
+- **activity** *(nouns)* — `[pdf:p.23]` Leisure activity isn't just for fun, says a University of Florida 1 2 3 4 5 psychologist who has developed a scale that classifies hobbies based on needs they satisfy in people.
+- **aspect** *(nouns)* — `[pdf:p.23]` Participating in soccer satisfies our dt5ire for a sense of 'belonging' and coin collecting and baking fulfil their need for 'With so many people in jobs they care for, leisure is a prized aspect of people's lives,' Tinsley said.
+- **attitude** *(nouns)* — `[audio:4a]` I think your attitude has a big impact on your quality of life.
+- **balance** *(nouns)* — `[pdf:p.24]` We all know that it is important to get a balance between work and play, but many of us do not succeed.
+- **competition** *(nouns)*
+- **creativity** *(nouns)*
+- **daily routine** *(cụm)*
+- **desire** *(nouns)* — `[pdf:p.23]` True — intense sense Taking part in sports gives you the strongest desire to win.
+- **disappointment** *(nouns)* — `[audio:4a]` Life can be full of disappointments.
+- **experience** *(nouns)* — `[audio:4a]` If you do that then it will colour every experience you have.
+- **fulfilment** *(nouns)* — `[pdf:p.23]` The scale can help people find more personal fulfilment by giving them insight into what they really like.
+- **goal** *(nouns)* — `[pdf:p.24]` Many people get themselves goals such as buying a new house or car and so we measure our success by the material things we own.
+- **hobby** *(nouns)* — `[audio:4b]` One of our biggest problems is that today's children do not have the type of hobby that was familiar in the past, such as making their own toys.
+- **insight** *(nouns)* — `[pdf:p.23]` The scale can help people find more personal fulfilment by giving them insight into what they really like.
+- **leisure** *(nouns)* — `[pdf:p.23]` Leisure activity isn't just for fun, says a University of Florida 1 2 3 4 5 psychologist who has developed a scale that classifies hobbies based on needs they satisfy in people.
+- **lifestyle** *(nouns)*
+- **optimist** *(nouns)*
+- **outlook** *(nouns)* — `[audio:4a]` I have a very positive outlook on life.
+- **opportunity** *(nouns)* — `[pdf:p.24]` We should also make every possible opportunity to relax and enjoy our leisure time.
+- **personality** *(nouns)*
+- **pessimist** *(nouns)*
+- **priority** *(nouns)*
+- **pressure** *(nouns)* — `[pdf:p.24]` Instead, we make extra pressure for ourselves by trying to be as successful in our work life as in our personal life.
+- **realist** *(nouns)*
+- **risk-taker** *(cụm)*
+- **self-expression** *(cụm)*
+- **sense** *(nouns)* — `[pdf:p.23]` Participating in soccer satisfies our dt5ire for a sense of 'belonging' and coin collecting and baking fulfil their need for 'With so many people in jobs they care for, leisure is a prized aspect of people's lives,' Tinsley said.
+- **achieve** *(verbs)* — `[audio:4a]` You have to work hard if you want to achieve anything in your life - that's just the way it is and there isn't a lot you can do about it.
+- **appeal** *(verbs)*
+- **attract** *(verbs)*
+- **choose** *(verbs)*
+- **express** *(verbs)*
+- **enjoy** *(verbs)* — `[audio:4b]` You may be surprised how much they will enjoy simple tasks such as washing your car.
+- **fulfil** *(verbs)* — `[pdf:p.23]` Participating in soccer satisfies our dt5ire for a sense of 'belonging' and coin collecting and baking fulfil their need for 'With so many people in jobs they care for, leisure is a prized aspect of people's lives,' Tinsley said.
+- **improve** *(verbs)* — `[pdf:p.24]` We have worked hard to improve our standard of living, but it may have come at a very high price.
+- **motivate** *(verbs)* — `[pdf:p.24]` Desiring these luxuries is what motivates us to work much harder than in the past, so in many ways we choice this way of life.
+- **participate** *(verbs)*
+- **regret** *(verbs)* — `[pdf:p.24]` If I get this goal then I know I will not regret any chances I have lost to stay longer at the office.
+- **relax** *(verbs)* — `[audio:4a]` What do you like to do to relax?
+- **satisfy** *(verbs)* — `[pdf:p.23]` Leisure activity isn't just for fun, says a University of Florida 1 2 3 4 5 psychologist who has developed a scale that classifies hobbies based on needs they satisfy in people.
+- **active** *(adjectives)* — `[audio:4b]` One of the most important things is to keep your children active, otherwise they will be sure to get bored.
+- **bored** *(adjectives)* — `[audio:4b]` One of the most important things is to keep your children active, otherwise they will be sure to get bored.
+- **confused** *(adjectives)* — `[pdf:p.24]` We are often spoilt for choice and this can leave us feeling confused and dissatisfied.
+- **dissatisfied** *(adjectives)* — `[pdf:p.24]` We are often spoilt for choice and this can leave us feeling confused and dissatisfied.
+- **intense** *(adjectives)* — `[pdf:p.23]` True — intense sense Taking part in sports gives you the strongest desire to win.
+- **materialistic** *(adjectives)* — `[pdf:p.24]` What is more, we have become much more materialistic.
+- **negative** *(adjectives)* — `[audio:4a]` Some people say I have a negative attitude, but if I plan a picnic with friends then either it rains or my friends decide not to come along.
+- **outdoor** *(adjectives)*
+- **positive** *(adjectives)* — `[audio:4a]` I have a very positive outlook on life.
+- **recreational** *(adjectives)*
+- **successful** *(adjectives)* — `[pdf:p.24]` Instead, we make extra pressure for ourselves by trying to be as successful in our work life as in our personal life.
+
+## Unit 5: Student life (50/67 có ví dụ)
+
+- **field of study** *(cụm)*
+- **learning disorder** *(cụm)* — `[pdf:p.26]` Of course, people with a learning disorder such as dyslexia may need to work harder than others at their studies as they often struggle to read even relatively simple texts.
+- **adopt an approach** *(cụm)*
+- **find out** *(cụm)* — `[pdf:p.27]` We need to find out/ know where to buy the tickets for the concert.
+- **take a course** *(cụm)*
+- **assignment** *(nouns)* — `[audio:5c]` academic, assignment, consideration, concentrate, controversy, controversy (both are possible), conduct, distraction, dissertation, economist, educational, educated, research (n), thesis, theory, theoretical
+- **college** *(nouns)*
+- **controversy** *(nouns)* — `[audio:5c]` academic, assignment, consideration, concentrate, controversy, controversy (both are possible), conduct, distraction, dissertation, economist, educational, educated, research (n), thesis, theory, theoretical
+- **curriculum** *(nouns)* — `[pdf:p.26]` If so, you need to know exactly what is on your curriculum.
+- **dissertation** *(nouns)* — `[audio:5b]` One of the greatest difficulties faced by postgraduate students is choosing a topic to base their dissertation on.
+- **education** *(nouns)* — `[audio:5a]` Can you tell me about your early education?
+- **exam** *(nouns)* — `[pdf:p.26]` Perhaps you're not preparing a homework assignment or project, but are trying to for an exam.
+- **findings** *(nouns)* — `[audio:5b]` And finally, be sure to make good use of your tutor, especially when it comes to making sure that your findings are accurate.
+- **funding** *(nouns)* — `[audio:5b]` However, if this is the case, you needn't despair or abandon your ideas altogether, instead make enquiries into funding from external agencies such as your local government.
+- **grade** *(nouns)* — `[audio:5a]` She taught in the junior part of the school and she was actually my teacher in first grade but when I went up to the senior school I didn't see very much of her.
+- **graduation** *(nouns)* — `[pdf:p.28]` Continuing your studies after graduation Writing your dissertation Important considerations: the right choice.
+- **grant** *(nouns)* — `[audio:5b]` You may even find that local industries are willing to support your research by providing a grant.
+- **high school** *(cụm)* — `[audio:5a]` After that I was lucky enough to receive a scholarship to go to a very good high school.
+- **homework** *(nouns)* — `[pdf:p.26]` If you're — your maths homework then be sure to find your calculator, ruler, protractor and compass before you start.
+- **junior school** *(cụm)*
+- **kindergarten** *(nouns)* — `[audio:5a]` Well, I went to kindergarten from the age of four and I remember that I didn't enjoy it very much at all.
+- **lecturer** *(nouns)* — `[pdf:p.26]` You should also your notes and make sure that you have a clear understanding of what your lecturers have (10).
+- **library** *(nouns)*
+- **limits** *(nouns)* — `[audio:5b]` From the very beginning, it really is vital to set clear limits and to have a very fixed plan in terms of the scope of your research.
+- **Masters** *(nouns)*
+- **nursery** *(nouns)*
+- **PhD** *(nouns)* — `[audio:5b]` So you have graduated from university and decided to continue studying towards a Master's or PhD.
+- **primary school** *(cụm)* — `[audio:5a]` Primary school was a little better, especially because my mum was a teacher in the school.
+- **program** *(nouns)* — `[pdf:p.29]` To take part in the work experience program, first you need to apply to the .
+- **project** *(nouns)* — `[pdf:p.26]` Perhaps you're not preparing a homework assignment or project, but are trying to for an exam.
+- **research** *(nouns)* — `[audio:5b]` Firstly you need to do your research so that you are very familiar with all the current literature.
+- **resources** *(nouns)* — `[audio:5b]` A further and very important factor to take into account is your own financial resources.
+- **results** *(nouns)* — `[pdf:p.28]` Think about your Ask about Ask your to check your results.
+- **scholarship** *(nouns)* — `[audio:5a]` After that I was lucky enough to receive a scholarship to go to a very good high school.
+- **scope** *(nouns)* — `[audio:5b]` From the very beginning, it really is vital to set clear limits and to have a very fixed plan in terms of the scope of your research.
+- **secondary school** *(cụm)* — `[pdf:p.29]` All secondary and post-secondary school students in full-time are eligible to apply for the program.
+- **sources** *(nouns)*
+- **syllabus** *(nouns)*
+- **task** *(nouns)* — `[audio:5b]` Writing a thesis can be very daunting, but the task is much more straightforward if the topic you select is appropriate for you.
+- **theory** *(nouns)* — `[audio:5b]` Perhaps there is a theory that you may want to challenge and this could be the focus of your study.
+- **thesis** *(nouns)* — `[audio:5b]` At some stage during the next few years will need to consider your thesis.
+- **tutor** *(nouns)* — `[audio:5b]` And finally, be sure to make good use of your tutor, especially when it comes to making sure that your findings are accurate.
+- **topic** *(nouns)* — `[audio:5b]` One of the greatest difficulties faced by postgraduate students is choosing a topic to base their dissertation on.
+- **university** *(nouns)* — `[audio:5b]` So you have graduated from university and decided to continue studying towards a Master's or PhD.
+- **adopt** *(verbs)*
+- **analyse** *(verbs)* — `[audio:5b]` It can be even more helpful to analyse existing research and ask yourself if there are any controversies.
+- **conduct** *(verbs)* — `[audio:5c]` academic, assignment, consideration, concentrate, controversy, controversy (both are possible), conduct, distraction, dissertation, economist, educational, educated, research (n), thesis, theory, theoretical
+- **concentrate** *(verbs)* — `[audio:5a]` I'm glad I didn't go to a mixed school because I think there are fewer distractions so everyone can just concentrate on their studies.
+- **consider** *(verbs)* — `[audio:5b]` At some stage during the next few years will need to consider your thesis.
+- **graduate** *(verbs)* — `[audio:5b]` So you have graduated from university and decided to continue studying towards a Master's or PhD.
+- **learn** *(verbs)* — `[pdf:p.26]` Of course, people with a learning disorder such as dyslexia may need to work harder than others at their studies as they often struggle to read even relatively simple texts.
+- **organise** *(verbs)*
+- **overcome** *(verbs)*
+- **review** *(verbs)*
+- **revise** *(verbs)*
+- **struggle** *(verbs)* — `[pdf:p.26]` Of course, people with a learning disorder such as dyslexia may need to work harder than others at their studies as they often struggle to read even relatively simple texts.
+- **take** *(verbs)* — `[audio:5b]` A further and very important factor to take into account is your own financial resources.
+- **academic** *(adjectives)* — `[audio:5c]` academic, assignment, consideration, concentrate, controversy, controversy (both are possible), conduct, distraction, dissertation, economist, educational, educated, research (n), thesis, theory, theoretical
+- **eligible** *(adjectives)* — `[pdf:p.29]` All secondary and post-secondary school students in full-time are eligible to apply for the program.
+- **mixed** *(adjectives)* — `[audio:5a]` I'm glad I didn't go to a mixed school because I think there are fewer distractions so everyone can just concentrate on their studies.
+- **postgraduate** *(adjectives)* — `[audio:5b]` One of the greatest difficulties faced by postgraduate students is choosing a topic to base their dissertation on.
+- **relevant** *(adjectives)* — `[audio:5b]` If you do this, it will help you with the next important point in choosing a good subject for your research, which is to ascertain what is relevant in your research area.
+- **senior** *(adjectives)* — `[audio:5a]` She taught in the junior part of the school and she was actually my teacher in first grade but when I went up to the senior school I didn't see very much of her.
+- **single-sex** *(cụm)* — `[audio:5a]` It was a single-sex school so there were no boys.
+- **studious** *(adjectives)*
+- **work-related** *(cụm)*
+- **relatively** *(adverbs)* — `[pdf:p.26]` Of course, people with a learning disorder such as dyslexia may need to work harder than others at their studies as they often struggle to read even relatively simple texts.
+
+## Unit 6: Effective communication (38/54 có ví dụ)
+
+- **language barrier** *(cụm)* — `[audio:6a]` There was a very real language barrier.
+- **means of communication** *(cụm)* — `[pdf:p.33]` The thing that makes language different from other means of communication is that it is made of units that can be combined in different ways to create different meanings.
+- **mother tongue** *(cụm)*
+- **native speaker** *(cụm)* — `[audio:6a]` I could see then that there's no point in just knowing words if you can't hold a conversation with a native speaker.
+- **sign language** *(cụm)* — `[pdf:p.33]` The catch is that it is not a spoken language but, rather, a sign language which arose spontaneously in deaf children.
+- **there is something to be said for** *(cụm)* — `[pdf:p.32]` There is something to be said for When all is said and done You can say that again!
+- **needless to say** *(cụm)* — `[pdf:p.32]` Needless to say having said that That is to say have a say to say the least Bill Hello, Sam, what a surprise meeting you here!
+- **have a say** *(cụm)* — `[pdf:p.32]` Needless to say having said that That is to say have a say to say the least Bill Hello, Sam, what a surprise meeting you here!
+- **when all is said and done** *(cụm)* — `[pdf:p.32]` There is something to be said for When all is said and done You can say that again!
+- **having said that** *(cụm)* — `[pdf:p.32]` Needless to say having said that That is to say have a say to say the least Bill Hello, Sam, what a surprise meeting you here!
+- **to say the least** *(cụm)* — `[pdf:p.32]` Needless to say having said that That is to say have a say to say the least Bill Hello, Sam, what a surprise meeting you here!
+- **you can say that again** *(cụm)* — `[pdf:p.32]` There is something to be said for When all is said and done You can say that again!
+- **that is to say** *(cụm)* — `[pdf:p.32]` Needless to say having said that That is to say have a say to say the least Bill Hello, Sam, what a surprise meeting you here!
+- **accuracy** *(nouns)* — `[audio:6a]` That's when I learned that communication was more important than accuracy.
+- **communication** *(nouns)* — `[audio:6a]` That's when I learned that communication was more important than accuracy.
+- **concept** *(nouns)* — `[pdf:p.34]` For example, concepts that an older signer uses a single sign for, such as rolling and falling, have been unpacked into separate signs by youngsters.
+- **conjecture** *(nouns)*
+- **dialect** *(nouns)*
+- **fluency** *(nouns)* — `[audio:6a]` Fluency is what helps you to function properly - it's what helps you get a job, hold a conversation or just buy the things you need.
+- **gesture** *(nouns)* — `[pdf:p.33]` In a spoken language these units are words; in a sign language these units are gestures.
+- **hesitation** *(nouns)*
+- **language** *(nouns)* — `[audio:6a]` I'm a French teacher, but I remember when I first started to learn the language I really struggled with it.
+- **linguist** *(nouns)* — `[pdf:p.33]` Ann Senghas, of Columbia University, in New York, is one of the linguists who have been studying the way these have gradually evolved in Nicaraguan Sign Language (NSL).
+- **linguistics** *(nouns)* — `[pdf:p.32]` Effective communication Language, linguistics Language do you find the most difficult?
+- **pronunciation** *(nouns)* — `[audio:6a]` I didn't really have a problem with the pronunciation like the other kids in my class, I was just overwhelmed by all of the vocabulary.
+- **vocabulary** *(nouns)* — `[audio:6a]` I didn't really have a problem with the pronunciation like the other kids in my class, I was just overwhelmed by all of the vocabulary.
+- **clarify** *(verbs)*
+- **communicate** *(verbs)*
+- **comprehend** *(verbs)*
+- **conclude** *(verbs)* — `[pdf:p.35]` Dunbar thus concludes that, if humans had no speech faculty, we would need to devote 40 per cent of the day to physical grooming, just to meet our social needs.
+- **confirm** *(verbs)*
+- **converse** *(verbs)* — `[pdf:p.34]` Dr Senghas showed this by asking signers of different ages to converse about a set of photographs that each could see.
+- **define** *(verbs)*
+- **demonstrate** *(verbs)*
+- **distinguish** *(verbs)* — `[pdf:p.34]` Early users, too, did not develop a way of distinguishing left from right.
+- **emerge** *(verbs)* — `[pdf:p.34]` The language emerged in the late 1970s, at a new school for deaf children.
+- **evolve** *(verbs)* — `[pdf:p.33]` Ann Senghas, of Columbia University, in New York, is one of the linguists who have been studying the way these have gradually evolved in Nicaraguan Sign Language (NSL).
+- **explain** *(verbs)* — `[audio:6b]` Teachers also need to be able to explain things clearly and in a way that is easy to follow.
+- **express** *(verbs)* — `[pdf:p.34]` The older people clearly understood the concept of left and right, they just could not express it.
+- **illustrate** *(verbs)*
+- **imply** *(verbs)*
+- **indicate** *(verbs)* — `[pdf:p.34]` Nor could their younger partners teach them the signs that indicate left and right.
+- **pronounce** *(verbs)* — `[audio:6b]` The individual sounds are very strange to other nationalities and often difficult for them to pronounce.
+- **recall** *(verbs)*
+- **refer** *(verbs)* — `[pdf:p.36]` In paragraph 2, What notion does the writer refer to as being 'rather silly'?
+- **signify** *(verbs)*
+- **state** *(verbs)* — `[pdf:p.36]` Dean Falk (Florida State University) suggests that, the first smattering of language there was motherese, that musical gurgling between a mother and her baby, along with a lot of eye contact and touching.
+- **stutter** *(verbs)*
+- **suggest** *(verbs)* — `[pdf:p.36]` Dean Falk (Florida State University) suggests that, the first smattering of language there was motherese, that musical gurgling between a mother and her baby, along with a lot of eye contact and touching.
+- **translate** *(verbs)* — `[audio:6a]` By the time I got to university I could produce essays and translate eighteenth century texts without much difficulty and I actually enjoyed learning the grammar rules.
+- **incoherent** *(adjectives)*
+- **inherent** *(adjectives)* — `[pdf:p.34]` What intrigues the linguists is that, for a sign language to emerge spontaneously, deaf children must have some inherent tendency to link gestures to meaning.
+- **sophisticated** *(adjectives)* — `[pdf:p.34]` By conducting experiments on people who attended the school at various points in its history, Dr Senghas has shown how NSL has become more sophisticated over time.
+- **spontaneous** *(adjectives)* — `[pdf:p.33]` The catch is that it is not a spoken language but, rather, a sign language which arose spontaneously in deaf children.
+
+## Unit 7: On the move (36/51 có ví dụ)
+
+- **eco-tourism** *(cụm)*
+- **off the beaten track** *(cụm)*
+- **water sports** *(cụm)* — `[audio:7a]` Visitors who enjoy water sports are really well catered for as you can go snorkelling, scuba diving and deep-sea fishing.
+- **accommodation** *(nouns)* — `[pdf:p.41]` With our unique all-inclusive formula and budget accommodation, we're sure you will not find value elsewhere.
+- **attraction** *(nouns)* — `[audio:7a]` We have some great attractions nearby for visitors, as well as a huge sports stadium and fantastic theme parks.
+- **community** *(nouns)* — `[pdf:p.40]` Fuelled by alcohol and too much sun they can do damage to themselves as well as the community around them.
+- **countryside** *(nouns)* — `[audio:7a]` Although it's a long way, the drive from the city is well worth the effort because the surrounding countryside is very scenic.
+- **destination** *(nouns)* — `[pdf:p.40]` Before your departure, make sure you do as much reEearch about your destination as you can.
+- **effect** *(nouns)*
+- **facilities** *(nouns)*
+- **identification** *(nouns)* — `[pdf:p.40]` Make sure that you keep sufficient identification with you at all times.
+- **inhabitant** *(nouns)*
+- **itinerary** *(nouns)* — `[pdf:p.40]` It can useful to store a copy of your itinerary in a prominent place in your suitcase so that the airline will know where to find you if your luggage gets lost.
+- **journey** *(nouns)* — `[audio:7b]` boundary, bought, cough, country, course, double, doubt, drought, enough, journal, journey, nought, rough, south, southern, tourism, tourist, trouble, trough
+- **landscape** *(nouns)* — `[audio:7a]` It's very picturesque up here so we get a lot of visitors, especially artists who want to paint the landscape.
+- **luggage** *(nouns)* — `[pdf:p.39]` If you are going away on a short journey of only a few days then you may be able to limit yourself to hand luggage and save even more time.
+- **peak** *(nouns)* — `[pdf:p.38]` The opposite of a peak is o low.
+- **tourism** *(nouns)* — `[audio:7b]` boundary, bought, cough, country, course, double, doubt, drought, enough, journal, journey, nought, rough, south, southern, tourism, tourist, trouble, trough
+- **tourist** *(nouns)* — `[audio:7b]` boundary, bought, cough, country, course, double, doubt, drought, enough, journal, journey, nought, rough, south, southern, tourism, tourist, trouble, trough
+- **transport** *(nouns)* — `[audio:7a]` Most people don't drive because there are always traffic jams, but the public transport is really well organised.
+- **travel** *(nouns)* — `[pdf:p.38]` On the move Tourism, travel 'Tourism What would you take a visitor to your hometown to see?
+- **travelling** *(nouns)* — `[pdf:p.41]` Our holidays are ideal for young people travelling by as there is no single person supplement and the Discover the hidden beauty of a Roman town and its 21 st-century delights.
+- **trend** *(nouns)*
+- **trip** *(nouns)* — `[pdf:p.39]` Thanks to modern transport people can now journey business trip to Japan.
+- **village** *(nouns)* — `[audio:7a]` I live in a quaint little village about 300 kilometres from the nearest big city.
+- **affect** *(verbs)*
+- **fluctuate** *(verbs)* — `[pdf:p.40]` Travel advice The price of holidays can fluctuate a great deal throughout the year so try to be flexible with your travel dates and avoid peak holiday times.
+- **adventurous** *(adjectives)*
+- **budget** *(adjectives)* — `[pdf:p.41]` With our unique all-inclusive formula and budget accommodation, we're sure you will not find value elsewhere.
+- **breathtaking** *(adjectives)* — `[audio:7a]` The scenery on the way up here really is breathtaking.
+- **coastal** *(adjectives)* — `[pdf:p.39]` The occupancy of coastal hotels In 2000 the number of passengers .
+- **cosmopolitan** *(adjectives)* — `[audio:7a]` It's a very exciting and cosmopolitan place to live.
+- **diverse** *(adjectives)*
+- **flexible** *(adjectives)* — `[pdf:p.40]` Travel advice The price of holidays can fluctuate a great deal throughout the year so try to be flexible with your travel dates and avoid peak holiday times.
+- **foreign** *(adjectives)* — `[pdf:p.40]` If your flight is delayed or your luggage is lost these can be difficult to obtain in an airport or foreign country.
+- **local** *(adjectives)* — `[audio:7a]` It's a pretty sleepy village, but on Sundays there's a huge market and people come from all the neighbouring villages to buy and sell their local produce.
+- **luxurious** *(adjectives)*
+- **mountainous** *(adjectives)*
+- **peaceful** *(adjectives)* — `[audio:7a]` I like living here because it's so peaceful and the air is really fresh, so it's much nicer than in the city.
+- **picturesque** *(adjectives)* — `[audio:7a]` It's very picturesque up here so we get a lot of visitors, especially artists who want to paint the landscape.
+- **polluted** *(adjectives)* — `[audio:7a]` I suppose the only downside is that the air can get a little polluted at times.
+- **quaint** *(adjectives)* — `[audio:7a]` I live in a quaint little village about 300 kilometres from the nearest big city.
+- **remote** *(adjectives)*
+- **rough** *(adjectives)* — `[audio:7b]` boundary, bought, cough, country, course, double, doubt, drought, enough, journal, journey, nought, rough, south, southern, tourism, tourist, trouble, trough
+- **rural** *(adjectives)*
+- **scenic** *(adjectives)* — `[audio:7a]` Although it's a long way, the drive from the city is well worth the effort because the surrounding countryside is very scenic.
+- **stunning** *(adjectives)* — `[pdf:p.41]` Experience a sumptuous countryside welcome of fine food, admire our world-class heritage and the stunning scenery that surrounds our town.
+- **tough** *(adjectives)*
+- **traditional** *(adjectives)* — `[audio:7a]` They also like our traditional houses.
+- **unspoilt** *(adjectives)* — `[pdf:p.41]` There are beautiful beaches, coastal unspoilt coves and bays, clear turquoise waters, breathtaking scenery, mountains that appear to rise out of the sea, cities that sparkle with life, the brilliant sunshine — all to a holiday paradise.
+- **urban** *(adjectives)*
+
+## Unit 8: Through the ages (28/40 có ví dụ)
+
+- **in time** *(cụm)* — `[audio:8a]` I once went to a wedding and I took so long doing my hair that I only just arrived in time to hear the bride say 'I do'.
+- **lose track of time** *(cụm)*
+- **on time** *(cụm)* — `[audio:8a]` I must say I'm never on time.
+- **save time** *(cụm)*
+- **spend time** *(cụm)*
+- **take so long** *(cụm)*
+- **the right time** *(cụm)* — `[audio:8a]` I own about 12 watches and clocks, but none of them show the right time.
+- **the Middle Ages** *(cụm)* — `[audio:8b]` Well, throughout the Middle Ages, dentistry was made available to the wealthier classes thanks to physicians who would visit individuals in their home, while dentistry for the poorer people took place in the market place.
+- **age** *(nouns)* — `[audio:8a]` I could tell the time at a very early age and I've been obsessed with punctuality ever since!
+- **archaeologist** *(nouns)* — `[pdf:p.43]` Nevertheless, archaeologists have sketched out the following outline of events.
+- **century** *(nouns)* — `[audio:8b]` However, by the fifth century BC, Herodotus, a Greek historian, made the following observation: 'In Egypt, medicine is practiced on a plan of separation - each physician treats a single disorder and no more.
+- **decade** *(nouns)*
+- **era** *(nouns)* — `[pdf:p.43]` Stones began to arrive in this era and the circular shape and pattern Of these enormous stones, which predate all other known structures, is still standing today.
+- **evidence** *(nouns)* — `[audio:8b]` Now, skulls of the Cro-Magnon people who inhabited the Earth 25,000 years ago show evidence of tooth decay and the earliest recorded mention of oral disease was in 5000 BC.
+- **excavation** *(nouns)* — `[pdf:p.43]` We do not know if there are more Of them as excavation did not cover a large area.
+- **generation** *(nouns)* — `[pdf:p.43]` If we consider only the ancient stones themselves, the work spanned seventy generations — some 1,600 years.
+- **millennia** *(nouns)* — `[pdf:p.43]` Many visitors to Stonehenge fail to notice the 'henge' since the ditch and bank have been greatly eroded over the passing millennia.
+- **period** *(nouns)* — `[pdf:p.43]` Stonehenge was built over a long period.
+- **phase** *(nouns)* — `[pdf:p.43]` During the next stage, Phase I (c.
+- **pioneer** *(nouns)* — `[audio:8b]` Arabs were also pioneers in the area of oral hygiene and used a small polishing stick as a toothbrush as early as 100BC.
+- **timeline** *(nouns)* — `[pdf:p.43]` The timeline shows this history, with a frenzy of activity from just before through to BC being responsible for most of what we now gaze upon in awe.
+- **erode** *(verbs)* — `[pdf:p.43]` Many visitors to Stonehenge fail to notice the 'henge' since the ditch and bank have been greatly eroded over the passing millennia.
+- **infer** *(verbs)*
+- **predate** *(verbs)* — `[pdf:p.43]` Stones began to arrive in this era and the circular shape and pattern Of these enormous stones, which predate all other known structures, is still standing today.
+- **span** *(verbs)*
+- **ancient** *(adjectives)* — `[audio:8b]` That particular reference appeared in a text written by the ancient people of Sumeria, which referred to 'tooth worms'.
+- **chronological** *(adjectives)*
+- **consecutive** *(adjectives)*
+- **historical** *(adjectives)* — `[audio:8b]` For example, we have found historical evidence that the Chinese used acupuncture to treat the pain associated with tooth decay.
+- **imminent** *(adjectives)* — `[pdf:p.42]` The newspapers warned that a stock market crash was imminent.
+- **middle-aged** *(cụm)*
+- **nostalgic** *(adjectives)*
+- **prehistoric** *(adjectives)* — `[pdf:p.43]` However, the first construction at this site began in prehistoric times.
+- **prior** *(adjectives)* — `[pdf:p.42]` Prior to the introduction of the steam engine, most people in the I-JK worked from home.
+- **punctual** *(adjectives)* — `[audio:8a]` I can't say I'm very punctual.
+- **time-consuming** *(cụm)* — `[audio:8a]` If I'm going out somewhere I like to plait my hair, which is very thick so this can be very time-consuming and I often have to rush through everything else I need to do.
+- **chronologically** *(adverbs)*
+- **formerly** *(adverbs)* — `[pdf:p.42]` Istanbul was formerly known as Constantinople.
+- **previously** *(adverbs)* — `[pdf:p.42]` Three years previously the government had introduced a new law allowing women to vote for the first time.
+- **subsequently** *(adverbs)* — `[pdf:p.42]` Twenty people were injured in the accident and the tower was subsequently demolished to prevent it from happening again.
+
+## Unit 9: The natural world (40/51 có ví dụ)
+
+- **animal kingdom** *(cụm)*
+- **ecological balance** *(cụm)* — `[pdf:p.48]` It remains to seen whether this controversial method will have any long-term repercussions, particularly in regards to the ecological balance of the environment where they are grown.
+- **human nature** *(cụm)*
+- **Mother Nature** *(cụm)*
+- **genetically-modified** *(cụm)*
+- **agriculture** *(nouns)* — `[audio:9b]` adapt, agriculture, catastrophe, chemical, climate, disastrous, endangered, genetically, human, natural, vulnerable
+- **burrow** *(nouns)* — `[audio:9a]` At night, the meerkat retires to a network of burrows, which it digs with its powerful forelegs.
+- **climate** *(nouns)* — `[audio:9b]` adapt, agriculture, catastrophe, chemical, climate, disastrous, endangered, genetically, human, natural, vulnerable
+- **crop** *(nouns)* — `[pdf:p.48]` The modern-day approach to the biological control of pests is through genetically modified crops.
+- **decline** *(nouns)* — `[pdf:p.47]` The cane toad did not eat the cane beetle and the toad population spread rapidly leading to the decline of native species of mammals and reptiles.
+- **den** *(nouns)* — `[audio:9a]` If rocky ground makes this impossible, the meerkat will make its den in the crevices between the rocks.
+- **disaster** *(nouns)* — `[pdf:p.46]` Manmade disasters such as chemical spills can destroy the .
+- **ecology** *(nouns)* — `[pdf:p.48]` Noun agriculture ecology nature 48 Adjective agricultural extinct genetic Adverb evolve extinct adapt agriculture catastrophe chemical climate disastrous endangered genetically human natural vulnerable
+- **evolution** *(nouns)*
+- **extinction** *(nouns)* — `[pdf:p.48]` The toxins may also be poisonous to other plants and animals and this would upset the 11 way plants and animals live and grow together and may lead to more animals becoming 12 at risk of extinction.
+- **fauna** *(nouns)* — `[pdf:p.46]` The natural world Flora and fauna, agriculture Flora and fauna A five animals found in Africa?
+- **flora** *(nouns)* — `[pdf:p.46]` The natural world Flora and fauna, agriculture Flora and fauna A five animals found in Africa?
+- **genetics** *(nouns)*
+- **habitat** *(nouns)* — `[pdf:p.51]` The different habitats where hedgehogs can be found.
+- **insect** *(nouns)* — `[audio:9a]` Meerkats feed mainly on insects, spiders and snails, but their diet occasionally includes small rodents, lizards and the roots of certain plants.
+- **pesticides** *(nouns)* — `[pdf:p.47]` Introduced species Since the birth of agriculture, farmers have tried to avoid using pesticides by employing various biological methods to control nature.
+- **predator** *(nouns)* — `[pdf:p.47]` The first method involved introducing a predator that would control pests by eating them.
+- **prey** *(nouns)* — `[audio:9a]` They will even tackle dangerous prey such as scorpions and snakes.
+- **repercussions** *(nouns)* — `[pdf:p.48]` It remains to seen whether this controversial method will have any long-term repercussions, particularly in regards to the ecological balance of the environment where they are grown.
+- **scent** *(nouns)*
+- **species** *(nouns)* — `[pdf:p.47]` Introduced species Since the birth of agriculture, farmers have tried to avoid using pesticides by employing various biological methods to control nature.
+- **soil** *(nouns)*
+- **vegetation** *(nouns)* — `[audio:9a]` In terms of its natural environment, the meerkat avoids woodland and dense vegetation.
+- **vermin** *(nouns)* — `[pdf:p.50]` H Ironically, for centuries the English considered these animals as vermin.
+- **weed** *(nouns)*
+- **adapt** *(verbs)* — `[audio:9b]` adapt, agriculture, catastrophe, chemical, climate, disastrous, endangered, genetically, human, natural, vulnerable
+- **combat** *(verbs)* — `[pdf:p.50]` To help combat the decline, the British have established sgEcial clinics for injured hedgehogs, urged that anyone making a bonfire for the animals underneath first, and ensured that hedgehogs can cope with cattle grids.
+- **cultivate** *(verbs)*
+- **eradicate** *(verbs)* — `[pdf:p.47]` The Cactoblastis moth larvae was introduced to help control the situation and within ten years, the prickly pear was virtually eradicated.
+- **evolve** *(verbs)* — `[pdf:p.48]` Noun agriculture ecology nature 48 Adjective agricultural extinct genetic Adverb evolve extinct adapt agriculture catastrophe chemical climate disastrous endangered genetically human natural vulnerable
+- **hibernate** *(verbs)* — `[pdf:p.49]` Some hibernate through cold winters in the north.
+- **tolerate** *(verbs)* — `[pdf:p.49]` Others tolerate desert heat near the equator.
+- **arid** *(adjectives)* — `[audio:9a]` The meerkat is found exclusively on the semi-arid plains of southern Africa.
+- **catastrophic** *(adjectives)* — `[pdf:p.47]` When farmers tried to eliminate the cane beetle by introducing the South American cane toad, the results were catastrophic.
+- **disastrous** *(adjectives)* — `[audio:9b]` adapt, agriculture, catastrophe, chemical, climate, disastrous, endangered, genetically, human, natural, vulnerable
+- **domesticated** *(adjectives)* — `[pdf:p.50]` Veterinarians trying to understand gum disease in domesticated hedgehogs have concluded that the varied diet of wild hedgehogs gives them more than nutrition — the hard of insects also scrape the hedgehogs' teeth clean.
+- **endangered** *(adjectives)* — `[audio:9b]` adapt, agriculture, catastrophe, chemical, climate, disastrous, endangered, genetically, human, natural, vulnerable
+- **extinct** *(adjectives)* — `[pdf:p.48]` Since the introduction of the cat, the fox and the rabbit from Europe, 19 species of native animals have become extinct and a further 250 species are considered to be either endangered or vulnerable.
+- **introduced** *(adjectives)* — `[pdf:p.47]` Introduced species Since the birth of agriculture, farmers have tried to avoid using pesticides by employing various biological methods to control nature.
+- **native** *(adjectives)* — `[pdf:p.47]` The cane toad did not eat the cane beetle and the toad population spread rapidly leading to the decline of native species of mammals and reptiles.
+- **natural** *(adjectives)* — `[audio:9a]` In terms of its natural environment, the meerkat avoids woodland and dense vegetation.
+- **resistant** *(adjectives)* — `[pdf:p.48]` Some fear that insects may become resistant to these new crops and therefore become even more difficult to control.
+- **semi-arid** *(cụm)* — `[audio:9a]` The meerkat is found exclusively on the semi-arid plains of southern Africa.
+- **tropical** *(adjectives)*
+- **vulnerable** *(adjectives)* — `[audio:9b]` adapt, agriculture, catastrophe, chemical, climate, disastrous, endangered, genetically, human, natural, vulnerable
+- **wild** *(adjectives)* — `[pdf:p.50]` Veterinarians trying to understand gum disease in domesticated hedgehogs have concluded that the varied diet of wild hedgehogs gives them more than nutrition — the hard of insects also scrape the hedgehogs' teeth clean.
+
+## Unit 10: Reaching for the skies (44/56 có ví dụ)
+
+- **outer space** *(cụm)*
+- **solar system** *(cụm)* — `[audio:10a]` On Mercury the temperature varies more than on any other planet in the solar system and, as it has no water, it is unable to sustain life.
+- **space shuttle** *(cụm)* — `[audio:10a]` We know a lot more about Saturn nowadays, thanks to the Voyager space shuttle, which taught us a lot about the rings around Saturn.
+- **space station** *(cụm)* — `[audio:10c]` But you have to accept that it is within the realms of possibility that one day there will be a Martian space station.
+- **asteroid** *(nouns)* — `[audio:10a]` The surface of Venus also has many craters as a result of asteroid collisions.
+- **astronaut** *(nouns)* — `[audio:10b]` astronaut, atmosphere, commercial, explorer, exploration, galaxy, horizon, horizontal, outer, satellite, solar system, sustain, universal
+- **atmosphere** *(nouns)* — `[audio:10a]` Life would be difficult there because it's close to the sun and has almost no atmosphere.
+- **cosmos** *(nouns)*
+- **crater** *(nouns)* — `[audio:10a]` The surface of Venus also has many craters as a result of asteroid collisions.
+- **debris** *(nouns)* — `[pdf:p.54]` Fortunately the debris fell in mostly uninhabited areas and locals scrambled to collect a souvenir.
+- **Earth** *(nouns)* — `[audio:10a]` In terms of its physical features it's similar in size to Earth.
+- **exploration** *(nouns)* — `[audio:10b]` astronaut, atmosphere, commercial, explorer, exploration, galaxy, horizon, horizontal, outer, satellite, solar system, sustain, universal
+- **explorer** *(nouns)* — `[audio:10b]` astronaut, atmosphere, commercial, explorer, exploration, galaxy, horizon, horizontal, outer, satellite, solar system, sustain, universal
+- **galaxy** *(nouns)* — `[audio:10b]` astronaut, atmosphere, commercial, explorer, exploration, galaxy, horizon, horizontal, outer, satellite, solar system, sustain, universal
+- **gas** *(nouns)* — `[audio:10a]` Saturn has barely any solid surface, as its composition is mostly gas.
+- **gravity** *(nouns)* — `[pdf:p.52]` There the passengers will be able to experience zero gravity in a special this will allow the passengers to acclimatise.
+- **horizon** *(nouns)* — `[audio:10b]` astronaut, atmosphere, commercial, explorer, exploration, galaxy, horizon, horizontal, outer, satellite, solar system, sustain, universal
+- **launch** *(nouns)* — `[pdf:p.54]` In May 1973, the USA launched its first manned space station.
+- **meteor** *(nouns)* — `[pdf:p.54]` The station, called Skylab, managed to carry three different crews of astronauts over a nine-month period, in spite of the fact that it lost a meteor shield on launch.
+- **moon** *(nouns)* — `[audio:10a]` We also know that Saturn has a large number of moons.
+- **ocean** *(nouns)* — `[audio:10a]` However, unlike Earth, it doesn't have any oceans.
+- **orbit** *(nouns)* — `[audio:10a]` Now, Venus is unusual because it rotates in a different direction to the other planets orbiting the sun.
+- **planet** *(nouns)* — `[audio:10a]` Many people believe that one day we will form a colony on another planet.
+- **radiation** *(nouns)* — `[audio:10c]` Yes, what about radiation?
+- **rocket** *(nouns)* — `[pdf:p.52]` During the flight itself a rocket will propel the spacecraft into suborbital space .
+- **satellite** *(nouns)* — `[audio:10b]` astronaut, atmosphere, commercial, explorer, exploration, galaxy, horizon, horizontal, outer, satellite, solar system, sustain, universal
+- **simulator** *(nouns)*
+- **space** *(nouns)* — `[audio:10a]` We know a lot more about Saturn nowadays, thanks to the Voyager space shuttle, which taught us a lot about the rings around Saturn.
+- **spacecraft** *(nouns)* — `[pdf:p.52]` During the flight itself a rocket will propel the spacecraft into suborbital space .
+- **surface** *(nouns)* — `[audio:10a]` The surface of Venus also has many craters as a result of asteroid collisions.
+- **universe** *(nouns)*
+- **weightlessness** *(nouns)*
+- **acclimatise** *(verbs)* — `[pdf:p.52]` There the passengers will be able to experience zero gravity in a special this will allow the passengers to acclimatise.
+- **colonise** *(verbs)* — `[audio:10c]` Nor would we need to look for another planet to colonise!
+- **explore** *(verbs)* — `[pdf:p.54]` Most of (1) Earth has already been mapped and explored, so it is not surprising that explorers should turn their attention to other parts of the (2) have become the next frontier to be conquered.
+- **float** *(verbs)* — `[pdf:p.54]` There are currently approximately 8,000 pieces of space junk floating above our heads thanks to the satellites, space shuttles and space stations out there.
+- **propel** *(verbs)* — `[pdf:p.52]` During the flight itself a rocket will propel the spacecraft into suborbital space .
+- **rotate** *(verbs)* — `[audio:10a]` Now, Venus is unusual because it rotates in a different direction to the other planets orbiting the sun.
+- **sustain** *(verbs)* — `[audio:10a]` On Mercury the temperature varies more than on any other planet in the solar system and, as it has no water, it is unable to sustain life.
+- **simulate** *(verbs)*
+- **undergo** *(verbs)*
+- **commercial** *(adjectives)* — `[audio:10b]` astronaut, atmosphere, commercial, explorer, exploration, galaxy, horizon, horizontal, outer, satellite, solar system, sustain, universal
+- **cosmic** *(adjectives)* — `[audio:10c]` I don't think there will ever be a way to shield us totally from cosmic radiation.
+- **extreme** *(adjectives)* — `[audio:10a]` It's also extremely hot, thanks to the thick covering of cloud, which keeps the heat at 484 degrees centigrade.
+- **gravitational** *(adjectives)*
+- **horizontal** *(adjectives)* — `[audio:10b]` astronaut, atmosphere, commercial, explorer, exploration, galaxy, horizon, horizontal, outer, satellite, solar system, sustain, universal
+- **inevitable** *(adjectives)* — `[pdf:p.54]` Its low orbit gradually pulled the 77-tonne Skylab down towards the Earth making a crash landing inevitable and causing a great deal of concern around the world.
+- **lunar** *(adjectives)*
+- **meteoric** *(adjectives)*
+- **outer** *(adjectives)* — `[audio:10b]` astronaut, atmosphere, commercial, explorer, exploration, galaxy, horizon, horizontal, outer, satellite, solar system, sustain, universal
+- **solar** *(adjectives)* — `[audio:10a]` On Mercury the temperature varies more than on any other planet in the solar system and, as it has no water, it is unable to sustain life.
+- **terrestrial** *(adjectives)*
+- **toxic** *(adjectives)*
+- **uninhabitable** *(adjectives)* — `[audio:10c]` Well, if we spent the billions of dollars that go into space research on looking after our own planet, then perhaps we wouldn't need to worry about the Earth being uninhabitable in a hundred years' time.
+- **universal** *(adjectives)* — `[audio:10b]` astronaut, atmosphere, commercial, explorer, exploration, galaxy, horizon, horizontal, outer, satellite, solar system, sustain, universal
+- **unmanned** *(adjectives)* — `[pdf:p.54]` In February 1974, the final crew returned to Earth and, for the next five and a half years, the Skylab continued to orbit the Earth, unmanned and unused.
+
+## Unit 11: Design and innovation (56/73 có ví dụ)
+
+- **lift shaft** *(cụm)*
+- **state-of-the-art** *(cụm)* — `[audio:11a]` Everything is controlled through a state-of-the-art computer system.
+- **single-storey** *(cụm)* — `[audio:11a]` It's a single-storey building so the rooms are all on the same level.
+- **two-storey** *(cụm)* — `[audio:11a]` I live in a two-storey house.
+- **multi-storey** *(cụm)*
+- **high-rise** *(cụm)* — `[audio:11a]` My flat is in a new high-rise building in the city centre.
+- **balcony** *(nouns)* — `[audio:11a]` My favourite spot is the balcony - my building towers over everything else, so I can see for miles.
+- **brick** *(nouns)* — `[audio:11a]` It's a very conventional brick building and it's typical of the area where I live.
+- **building** *(nouns)* — `[audio:11a]` It's a single-storey building so the rooms are all on the same level.
+- **ceiling** *(nouns)* — `[audio:11a]` What I like best about it are the ceilings.
+- **concrete** *(nouns)* — `[audio:11a]` It's about a hundred years old and it's a very traditional design, so there's no concrete or steel to be found.
+- **construction** *(nouns)* — `[pdf:p.59]` This was the same construction method that skyscrapers would use.
+- **cottage** *(nouns)* — `[audio:11a]` I live in a cottage.
+- **design** *(nouns)* — `[audio:11a]` It's about a hundred years old and it's a very traditional design, so there's no concrete or steel to be found.
+- **device** *(nouns)* — `[audio:11b]` design, please, device, devise, residence, housing, fasten, destruction, use (n), use (v)
+- **elevator** *(nouns)* — `[pdf:p.59]` Chances are it will be the Otis Elevator Company.
+- **engineering** *(nouns)*
+- **frame** *(nouns)*
+- **gadget** *(nouns)* — `[pdf:p.59]` It was Elisha Otis who invented the gadget that made the modern passenger lift pcssible.
+- **housing** *(nouns)* — `[audio:11b]` design, please, device, devise, residence, housing, fasten, destruction, use (n), use (v)
+- **innovation** *(nouns)* — `[pdf:p.61]` Design and innovation 11 Test practice Academic Reading Questions 1—5 The reading passage has five sections, A—E.
+- **invention** *(nouns)* — `[pdf:p.62]` 'Put them in your home — suddenly you're living in the future.' As Corn and Horrigan (1984) noted, 'by focusing on improving technology the future becomes strictly a matter of things, their invention, improvement, and acquisition' (p.
+- **landmark** *(nouns)* — `[pdf:p.59]` If not for lifts, the towering landmarks which feature so prominently in today's architecture would have been impossible and the character of our cities would be entirely different.
+- **occupant** *(nouns)*
+- **platform** *(nouns)* — `[pdf:p.59]` In Otis's time, warehouses commonly used moving platforms to transport goods between floors.
+- **quarry** *(nouns)* — `[audio:11a]` Just about all the buildings in this area were built from timber and stone from the local quarry.
+- **residence** *(nouns)* — `[audio:11b]` design, please, device, devise, residence, housing, fasten, destruction, use (n), use (v)
+- **skyscraper** *(nouns)* — `[pdf:p.59]` This was the same construction method that skyscrapers would use.
+- **staircase** *(nouns)* — `[audio:11a]` But my favourite feature is definitely the staircase.
+- **steel** *(nouns)* — `[audio:11a]` It's about a hundred years old and it's a very traditional design, so there's no concrete or steel to be found.
+- **storage** *(nouns)* — `[pdf:p.59]` Otis worked for a bed manufacturer who was keen to expand his business but needed to find a way to move his beds to an upper floor for storage.
+- **structure** *(nouns)* — `[pdf:p.59]` The IJS Assay Office building had its support structure on the outside.
+- **tension** *(nouns)*
+- **timber** *(nouns)* — `[audio:11a]` Just about all the buildings in this area were built from timber and stone from the local quarry.
+- **activate** *(verbs)* — `[pdf:p.59]` If a rope became slack this activated the contraption.
+- **automate** *(verbs)* — `[pdf:p.61]` Appliance manufacturers, advertisers and women's magazines teamed up to surround women with images of the technology of tomorrow that would 'automate' their lisv— and automation became a synonym for reduced domestic labor.
+- **build** *(verbs)* — `[audio:11a]` It's a single-storey building so the rooms are all on the same level.
+- **condemn** *(verbs)*
+- **construct** *(verbs)* — `[pdf:p.60]` The team used an Verb build design invent occupy Adjective or past participle constructed 4 2 3 4 5 PRONUNCIATION 011b Tick the correct sound for each of the letters underlined.
+- **decorate** *(verbs)*
+- **demolish** *(verbs)*
+- **develop** *(verbs)* — `[pdf:p.59]` It refers to increasing or developing something: He went to the gym to build up his muscles.
+- **devise** *(verbs)* — `[audio:11b]` design, please, device, devise, residence, housing, fasten, destruction, use (n), use (v)
+- **haul** *(verbs)* — `[pdf:p.59]` Louis XV of France disliked stairs so much that he was regularly hoisted skywards in a 'flying chair' by several strong men hauling on ropes.
+- **hoist** *(verbs)* — `[pdf:p.59]` Louis XV of France disliked stairs so much that he was regularly hoisted skywards in a 'flying chair' by several strong men hauling on ropes.
+- **invent** *(verbs)* — `[pdf:p.59]` It was Elisha Otis who invented the gadget that made the modern passenger lift pcssible.
+- **maintain** *(verbs)* — `[pdf:p.63]` On her most productive day, a worker should be able to walk four to five and burn as many as fifteen hundred calories while maintaining a normal workload.
+- **occupy** *(verbs)* — `[pdf:p.60]` The team used an Verb build design invent occupy Adjective or past participle constructed 4 2 3 4 5 PRONUNCIATION 011b Tick the correct sound for each of the letters underlined.
+- **reconstruct** *(verbs)*
+- **renovate** *(verbs)*
+- **support** *(verbs)* — `[pdf:p.59]` The IJS Assay Office building had its support structure on the outside.
+- **trigger** *(verbs)*
+- **airy** *(adjectives)* — `[audio:11a]` I spend a lot of time in the living room because it's so light and airy.
+- **conventional** *(adjectives)* — `[audio:11a]` It's a very conventional brick building and it's typical of the area where I live.
+- **cosy** *(adjectives)* — `[audio:11a]` Although some people think it's small, I prefer to think of it as cosy.
+- **cramped** *(adjectives)* — `[audio:11a]` It's a very functional apartment and there's a space to suit every purpose, but I do find the bedrooms a bit cramped.
+- **curved** *(adjectives)*
+- **disposable** *(adjectives)* — `[pdf:p.63]` One magazine predicted that disposable plates would be used.
+- **domestic** *(adjectives)* — `[pdf:p.61]` Appliance manufacturers, advertisers and women's magazines teamed up to surround women with images of the technology of tomorrow that would 'automate' their lisv— and automation became a synonym for reduced domestic labor.
+- **exterior** *(adjectives)*
+- **functional** *(adjectives)* — `[audio:11a]` It's a very functional apartment and there's a space to suit every purpose, but I do find the bedrooms a bit cramped.
+- **futuristic** *(adjectives)* — `[pdf:p.61]` The first, indebted to modernist architecture, depicted the home of tomorrow as a futuristic architectural structure.
+- **innovative** *(adjectives)*
+- **internal** *(adjectives)*
+- **mass-produced** *(cụm)*
+- **modern** *(adjectives)* — `[audio:11a]` The design is ultra-modern, so there's a lot of glass and concrete and steel - and not a lot of wood to be seen.
+- **old-fashioned** *(cụm)* — `[pdf:p.62]` In stark contrast to the 1950s, 'old-fashioned' is no longer used in a pejorative way; it is seen as a cherished value.
+- **ornate** *(adjectives)* — `[audio:11a]` They're quite ornate as they have lots of pretty details on them.
+- **prefabricated** *(adjectives)* — `[pdf:p.61]` The second conception was that of the prefabricated house, a dwelling potentially available to every North American.
+- **spacious** *(adjectives)* — `[audio:11a]` I love the downstairs rooms as they're very spacious.
+- **traditional** *(adjectives)* — `[audio:11a]` It's about a hundred years old and it's a very traditional design, so there's no concrete or steel to be found.
+- **typical** *(adjectives)* — `[audio:11a]` It's a very conventional brick building and it's typical of the area where I live.
+- **ultra-modern** *(cụm)* — `[audio:11a]` The design is ultra-modern, so there's a lot of glass and concrete and steel - and not a lot of wood to be seen.
+
+## Unit 12: Information technology (37/47 có ví dụ)
+
+- **automatic pilot** *(cụm)*
+- **remote control** *(cụm)* — `[pdf:p.65]` The domestic robot never quite happened, but if you can phone ahead to set the heating and use a remote control to operate the garage door, they may as well be redundant.
+- **silicon chip** *(cụm)*
+- **wireless connection** *(cụm)*
+- **cutting-edge** *(cụm)* — `[pdf:p.65]` These may no longer be considered cutting-edge but they have matched, if not surpassed, visions of how we would live.
+- **labour-saving** *(cụm)*
+- **state-of-the-art** *(cụm)* — `[pdf:p.64]` A up-to-date B dated C state-of-the-art How do you prefer to stay in touch with people?
+- **up-to-date** *(cụm)* — `[pdf:p.64]` A up-to-date B dated C state-of-the-art How do you prefer to stay in touch with people?
+- **user-friendly** *(cụm)* — `[audio:12a]` Although I have to say that the size of the Smart Phone does make it tricky to operate, whereas the Optima is very user-friendly.
+- **computerisation** *(nouns)* — `[pdf:p.66]` Note the different forms of computer: computerise (verb); computerisation (noun); computerised (adj): We use a computerised system.
+- **connection** *(nouns)*
+- **data** *(nouns)* — `[audio:12a]` But I find the Optima downloads information a lot faster and it also has a bigger memory, so it can store more data.
+- **device** *(nouns)* — `[pdf:p.65]` Even in the most remote areas people have access to some form Of communication device.
+- **function** *(nouns)* — `[audio:12a]` I like the way the Smart Phone automatically displays a calendar when you open it up though, that's a really useful function.
+- **gadget** *(nouns)* — `[audio:12b]` I wash my hair every morning so the gadget I use most is my ...
+- **the Internet** *(cụm)* — `[audio:12a]` Can they both connect to the Internet?
+- **keyboard** *(nouns)* — `[audio:12a]` The Optima opens up to reveal a full keyboard inside.
+- **keypad** *(nouns)* — `[audio:12a]` Well, the Smart Phone has a standard telephone keypad and I find them really awkward to use when I'm sending messages.
+- **laptop** *(nouns)*
+- **the latest** *(cụm)* — `[audio:12a]` Yes, they're both equipped with the latest technology.
+- **memory** *(nouns)* — `[audio:12a]` But I find the Optima downloads information a lot faster and it also has a bigger memory, so it can store more data.
+- **monitor** *(nouns)*
+- **patent** *(nouns)* — `[pdf:p.65]` Some 30 patents for flying cars were registered in the US patent office last century but none of these ideas has been transformed into a commercially available vehicle.
+- **program** *(nouns)*
+- **prototype** *(nouns)* — `[pdf:p.65]` In 1947 a prototype circled San Diego for more than an hour but later crashed in the desert.
+- **technology** *(nouns)* — `[audio:12a]` Yes, they're both equipped with the latest technology.
+- **telecommunications** *(nouns)* — `[pdf:p.64]` Information techn 12 Telecommunications, computers and technology Telecommunications answer these questions.
+- **vision** *(nouns)* — `[pdf:p.65]` These may no longer be considered cutting-edge but they have matched, if not surpassed, visions of how we would live.
+- **access** *(verbs)* — `[pdf:p.65]` Even in the most remote areas people have access to some form Of communication device.
+- **connect** *(verbs)* — `[audio:12a]` Can they both connect to the Internet?
+- **download** *(verbs)* — `[audio:12a]` But I find the Optima downloads information a lot faster and it also has a bigger memory, so it can store more data.
+- **display** *(verbs)* — `[audio:12a]` I like the way the Smart Phone automatically displays a calendar when you open it up though, that's a really useful function.
+- **envisage** *(verbs)* — `[pdf:p.65]` Even in 1971, in his book Future Shock, Alvin Tomer envisaged a society awash with 'free time'.
+- **operate** *(verbs)* — `[audio:12a]` Although I have to say that the size of the Smart Phone does make it tricky to operate, whereas the Optima is very user-friendly.
+- **revolutionise** *(verbs)* — `[pdf:p.65]` The introduction of the telephone last century changed Our world, but today's mobile phones and the virtual world of the Internet have revolutionised it.
+- **scroll** *(verbs)* — `[audio:12a]` You can also scroll up and down by touching the screen.
+- **speculate** *(verbs)*
+- **store** *(verbs)* — `[audio:12a]` But I find the Optima downloads information a lot faster and it also has a bigger memory, so it can store more data.
+- **surpass** *(verbs)* — `[pdf:p.65]` These may no longer be considered cutting-edge but they have matched, if not surpassed, visions of how we would live.
+- **compact** *(adjectives)* — `[audio:12a]` Well, I prefer the Smart Phone because it's so compact.
+- **computerised** *(adjectives)* — `[pdf:p.66]` Note the different forms of computer: computerise (verb); computerisation (noun); computerised (adj): We use a computerised system.
+- **cyber** *(adjectives)* — `[pdf:p.65]` To some extent they were right, especially when it comes to children and cyber addiction.
+- **dated** *(adjectives)* — `[pdf:p.64]` A up-to-date B dated C state-of-the-art How do you prefer to stay in touch with people?
+- **digital** *(adjectives)* — `[pdf:p.65]` At least communication technology in this digital age hasn't let us down.
+- **portable** *(adjectives)*
+- **virtual** *(adjectives)* — `[pdf:p.65]` The introduction of the telephone last century changed Our world, but today's mobile phones and the virtual world of the Internet have revolutionised it.
+- **automatically** *(adverbs)* — `[audio:12a]` I like the way the Smart Phone automatically displays a calendar when you open it up though, that's a really useful function.
+
+## Unit 13: The modern world (48/60 có ví dụ)
+
+- **joint venture** *(cụm)* — `[audio:13a]` Well, according to this author, there's a new energy drink taking over the market and it's a joint venture between Thailand and Austria.
+- **have a monopoly** *(cụm)*
+- **cultural diversity** *(cụm)* — `[audio:13a]` So there is a lot of give and take going on and you still get cultural diversity to some extent.
+- **national identity** *(cụm)* — `[audio:13a]` Yes, but I doubt the local people there feel they're losing their national identity just because a fast food outlet has opened up.
+- **long-term** *(cụm)* — `[pdf:p.69]` One of the few areas in which long-term trends can be clearly seen is demographic statistics.
+- **short-term** *(cụm)*
+- **mid-term** *(cụm)*
+- **attitude** *(nouns)* — `[pdf:p.68]` Globalisation, changing attitudes and trends Globalisation Nike Sony Coca Cola Levi's Versace Gucci Adidas 1 2 3 4 5 6 8 9 10 1.3 1.4 68 Write A for Amy and B for Bill.
+- **brand** *(nouns)*
+- **culture** *(nouns)* — `[audio:13a]` At this rate our culture will disappear altogether and we'll all end up eating the same bland food.
+- **cycle** *(nouns)*
+- **demographics** *(nouns)*
+- **development** *(nouns)* — `[pdf:p.69]` The past 40 years have seen astounding developments: globalisation, the end of the Cnld War, the Internet.
+- **diversity** *(nouns)* — `[audio:13a]` So there is a lot of give and take going on and you still get cultural diversity to some extent.
+- **globalisation** *(nouns)* — `[audio:13a]` Well, a lot of people are worried about globalisation and the impact it could have on the local people.
+- **hindsight** *(nouns)* — `[pdf:p.69]` There have been many projections about the future which, with the benefit of hindsight, seem rather ridiculous.
+- **icon** *(nouns)* — `[audio:13a]` When people go travelling to far flung places, they want to see something exotic, not the same icons they see all around them at home!
+- **identity** *(nouns)* — `[audio:13a]` Yes, but I doubt the local people there feel they're losing their national identity just because a fast food outlet has opened up.
+- **implication** *(nouns)* — `[audio:13b]` global, globalisation, implication, isolation, culture, domestic, international, local, sceptical, modernisation, national, multicultural, projection
+- **impact** *(nouns)* — `[audio:13a]` Well, a lot of people are worried about globalisation and the impact it could have on the local people.
+- **increase** *(nouns)* — `[pdf:p.69]` These indicate that the population of the world will increase to about eight billion in 2026 and continue to rise to nine billion by 2050, after which it will flatten out.
+- **influence** *(nouns)* — `[pdf:p.69]` The challenge is to pick the trends that are likely to be prolonged, but to also factor in human influence.
+- **industry** *(nouns)*
+- **isolation** *(nouns)* — `[audio:13b]` global, globalisation, implication, isolation, culture, domestic, international, local, sceptical, modernisation, national, multicultural, projection
+- **monopoly** *(nouns)* — `[audio:13a]` I guess no one big multinational has a monopoly over the fashion market either, does it?
+- **market** *(nouns)* — `[audio:13a]` Yes, but you've got to admit that, worldwide, the soft drinks market is totally dominated by just one or two big companies.
+- **modernisation** *(nouns)* — `[audio:13b]` global, globalisation, implication, isolation, culture, domestic, international, local, sceptical, modernisation, national, multicultural, projection
+- **multiculturalism** *(nouns)*
+- **percentage** *(nouns)* — `[pdf:p.69]` The percentage of elderly people will dwindle in Elderly people work less.
+- **population** *(nouns)* — `[pdf:p.69]` These indicate that the population of the world will increase to about eight billion in 2026 and continue to rise to nine billion by 2050, after which it will flatten out.
+- **prediction** *(nouns)* — `[pdf:p.69]` Who can forget the predictions about the Y2K bug when commentators believed that societies would collapse and satellites would fall from the sky?
+- **projection** *(nouns)* — `[audio:13b]` global, globalisation, implication, isolation, culture, domestic, international, local, sceptical, modernisation, national, multicultural, projection
+- **proportion** *(nouns)* — `[pdf:p.69]` Not only will the populations of each of these societies dwindle, but an increasing proportion will be moving into old age, when they are less productive and use more health resources.
+- **rate** *(nouns)* — `[audio:13a]` At this rate our culture will disappear altogether and we'll all end up eating the same bland food.
+- **statistics** *(nouns)* — `[pdf:p.69]` One of the few areas in which long-term trends can be clearly seen is demographic statistics.
+- **trend** *(nouns)* — `[pdf:p.68]` Globalisation, changing attitudes and trends Globalisation Nike Sony Coca Cola Levi's Versace Gucci Adidas 1 2 3 4 5 6 8 9 10 1.3 1.4 68 Write A for Amy and B for Bill.
+- **compound** *(verbs)*
+- **contribute** *(verbs)*
+- **decline** *(verbs)* — `[pdf:p.69]` Some societies have birth rates that are already locking their populations into absolute decline.
+- **diminish** *(verbs)* — `[pdf:p.70]` If current continue, then in some countries the is expected to by the fact that not only is the number of inhabitants diminishing, but they are also growing older.
+- **dominate** *(verbs)* — `[audio:13a]` Yes, but you've got to admit that, worldwide, the soft drinks market is totally dominated by just one or two big companies.
+- **dwindle** *(verbs)* — `[pdf:p.69]` Not only will the populations of each of these societies dwindle, but an increasing proportion will be moving into old age, when they are less productive and use more health resources.
+- **factor** *(verbs)* — `[pdf:p.69]` The challenge is to pick the trends that are likely to be prolonged, but to also factor in human influence.
+- **indicate** *(verbs)* — `[pdf:p.69]` These indicate that the population of the world will increase to about eight billion in 2026 and continue to rise to nine billion by 2050, after which it will flatten out.
+- **merge** *(verbs)* — `[audio:13a]` Without globalisation, international companies just wouldn't merge like that.
+- **migrate** *(verbs)*
+- **ageing** *(adjectives)* — `[pdf:p.70]` There are several possible — in these countries are clearly The ageing and (1 .
+- **current** *(adjectives)* — `[pdf:p.69]` Unfortunately, as a result, many people today are more sceptical about current predictions concerning global warming.
+- **demographic** *(adjectives)* — `[pdf:p.69]` One of the few areas in which long-term trends can be clearly seen is demographic statistics.
+- **elderly** *(adjectives)* — `[pdf:p.69]` The percentage of elderly people will dwindle in Elderly people work less.
+- **ethnic** *(adjectives)* — `[audio:13a]` Well, he points out that there are far more ethnic restaurants in England than people realise, for example, there are seven Indian restaurants for every one McDonald's in the UK.
+- **exotic** *(adjectives)* — `[audio:13a]` When people go travelling to far flung places, they want to see something exotic, not the same icons they see all around them at home!
+- **global** *(adjectives)* — `[audio:13a]` Yes, and globally, pizzas are actually more popular than burgers.
+- **local** *(adjectives)* — `[audio:13a]` Well, a lot of people are worried about globalisation and the impact it could have on the local people.
+- **multicultural** *(adjectives)* — `[audio:13a]` I think globalisation could mean that we end up living a more interesting and multicultural life.
+- **productive** *(adjectives)* — `[pdf:p.69]` Not only will the populations of each of these societies dwindle, but an increasing proportion will be moving into old age, when they are less productive and use more health resources.
+- **sceptical** *(adjectives)* — `[audio:13b]` global, globalisation, implication, isolation, culture, domestic, international, local, sceptical, modernisation, national, multicultural, projection
+- **subsequent** *(adjectives)*
+- **wealthy** *(adjectives)* — `[pdf:p.71]` The graph below shows the average growth in domestic products in wealthy countries, countries that have adopted a global approach to business and countries that have not.
+- **worldwide** *(adjectives)* — `[audio:13a]` Yes, but you've got to admit that, worldwide, the soft drinks market is totally dominated by just one or two big companies.
+
+## Unit 14: Urbanisation (28/77 có ví dụ)
+
+- **find a solution** *(cụm)*
+- **overcome a difficulty** *(cụm)*
+- **reach a compromise** *(cụm)*
+- **find a compromise** *(cụm)*
+- **remedy a situation** *(cụm)*
+- **resolve an issue** *(cụm)*
+- **deal with** *(cụm)* — `[audio:14a]` Actually I'm facing a few problems at work and I'm not really sure how to deal with them.
+- **benefit** *(nouns)*
+- **challenge** *(nouns)*
+- **compromise** *(nouns)* — `[pdf:p.72]` Which two verbs can be used with the words problem and compromise?
+- **difficulty** *(nouns)* — `[pdf:p.72]` What can we do to solve this difficulty?
+- **dilemma** *(nouns)*
+- **inhabitant** *(nouns)* — `[pdf:p.73]` Today, there are 21 megacities, each containing more than 10 million inhabitants, three-quarters of them in developing nations.
+- **infrastructure** *(nouns)* — `[pdf:p.73]` But hopes for a better life are often dashed as overpopulation puts an 3 strain on the infrastructure of the cities work, and therefore cannot afford 6.
+- **isolation** *(nouns)*
+- **issue** *(nouns)* — `[audio:14a]` Eventually I realised I would have to address the problem sooner or later, so I raised the issue with my boss.
+- **megacity** *(nouns)*
+- **migrant** *(nouns)*
+- **obstacle** *(nouns)*
+- **overpopulation** *(nouns)* — `[pdf:p.73]` But hopes for a better life are often dashed as overpopulation puts an 3 strain on the infrastructure of the cities work, and therefore cannot afford 6.
+- **population** *(nouns)* — `[pdf:p.75]` After 1800, industrialisation, urbanisation and population growth would see the emergence of a new problem — waste — and give a new significance to recycling.
+- **poverty** *(nouns)*
+- **resolution** *(nouns)*
+- **setback** *(nouns)*
+- **slum** *(nouns)* — `[pdf:p.73]` In some megacities up to 50 per cent of the residents live in slums.
+- **solution** *(nouns)* — `[pdf:p.72]` We need to resolve a solution to this situation as soon as possible.
+- **tolerance** *(nouns)*
+- **traffic** *(nouns)* — `[audio:14a]` The traffic is so bad nowadays that I was leaving the house at 6:30 every morning to get there in time.
+- **urbanisation** *(nouns)* — `[pdf:p.75]` Urbanisation 14 Test practice Academic Reading Rags, bones and recycling bins Tim Cooper investigates the history of waste recovery.
+- **address** *(verbs)* — `[audio:14a]` Eventually I realised I would have to address the problem sooner or later, so I raised the issue with my boss.
+- **adjust** *(verbs)*
+- **aggravate** *(verbs)*
+- **cause** *(verbs)* — `[audio:14a]` That's great, I'm sure my boss has no idea how much trouble he's caused.
+- **compete** *(verbs)*
+- **compound** *(verbs)*
+- **deteriorate** *(verbs)*
+- **enhance** *(verbs)*
+- **exacerbate** *(verbs)*
+- **exclude** *(verbs)* — `[audio:14b]` accepted, crowded, developed, excluded, included, isolated, overpriced, overworked, resolved, stressed, solved
+- **face** *(verbs)*
+- **flourish** *(verbs)*
+- **identify** *(verbs)* — `[audio:14a]` Well, they say that identifying the problem is the hardest part.
+- **improve** *(verbs)*
+- **include** *(verbs)* — `[audio:14b]` accepted, crowded, developed, excluded, included, isolated, overpriced, overworked, resolved, stressed, solved
+- **linger** *(verbs)*
+- **modify** *(verbs)*
+- **overcome** *(verbs)*
+- **present** *(verbs)* — `[audio:14a]` He said he hadn't realised that the early start would present a problem and he agreed to let me start half an hour later.
+- **raise** *(verbs)* — `[audio:14a]` Eventually I realised I would have to address the problem sooner or later, so I raised the issue with my boss.
+- **reform** *(verbs)*
+- **regulate** *(verbs)* — `[pdf:p.77]` D Disposal of waste had not yet been regulated.
+- **remedy** *(verbs)*
+- **resolve** *(verbs)* — `[audio:14a]` Did you manage to resolve it?
+- **tackle** *(verbs)* — `[audio:14a]` How did you tackle it?
+- **tolerate** *(verbs)*
+- **transform** *(verbs)*
+- **worsen** *(verbs)*
+- **adequate** *(adjectives)*
+- **basic** *(adjectives)* — `[pdf:p.74]` The basic systems and services of a city.
+- **booming** *(adjectives)*
+- **catastrophic** *(adjectives)*
+- **crowded** *(adjectives)* — `[audio:14b]` accepted, crowded, developed, excluded, included, isolated, overpriced, overworked, resolved, stressed, solved
+- **decent** *(adjectives)*
+- **developing** *(adjectives)* — `[pdf:p.73]` Today, there are 21 megacities, each containing more than 10 million inhabitants, three-quarters of them in developing nations.
+- **double-edged** *(cụm)*
+- **isolated** *(adjectives)* — `[audio:14b]` accepted, crowded, developed, excluded, included, isolated, overpriced, overworked, resolved, stressed, solved
+- **one-sided** *(cụm)*
+- **long-sighted** *(cụm)*
+- **long-term** *(cụm)*
+- **overpriced** *(adjectives)* — `[audio:14b]` accepted, crowded, developed, excluded, included, isolated, overpriced, overworked, resolved, stressed, solved
+- **overworked** *(adjectives)* — `[audio:14b]` accepted, crowded, developed, excluded, included, isolated, overpriced, overworked, resolved, stressed, solved
+- **pressing** *(adjectives)*
+- **rural** *(adjectives)*
+- **short-sighted** *(cụm)*
+- **short-term** *(cụm)*
+- **staggering** *(adjectives)*
+- **tolerant** *(adjectives)*
+
+## Unit 15: The green revolution (42/70 có ví dụ)
+
+- **acid rain** *(cụm)*
+- **climate change** *(cụm)* — `[pdf:p.78]` The environment, climate change and pollution The environment II 2 3 first column of the table below.
+- **food chain** *(cụm)* — `[pdf:p.79]` The chemicals enter our food chain, moving from fish to mammals to us.
+- **greenhouse gases** *(cụm)*
+- **environmentally friendly** *(cụm)* — `[pdf:p.78]` Within the next ten years the only chemicals we use will be environmentally friendly ones.
+- **at risk** *(cụm)*
+- **in danger of** *(cụm)*
+- **dispose of** *(cụm)*
+- **biodiversity** *(nouns)*
+- **contamination** *(nouns)* — `[pdf:p.79]` This contamination in turn affects our rivers and waterways and damages life there.
+- **deforestation** *(nouns)* — `[pdf:p.78]` The prefix deoften tells us that something is being removed: decaffeinated, deforestation.
+- **disposal** *(nouns)*
+- **drought** *(nouns)*
+- **ecosystem** *(nouns)* — `[pdf:p.79]` This will inevitably have a negative impact on and thus our ecosystem.
+- **emission** *(nouns)* — `[audio:15b]` There has been an increase in carbon emissions.
+- **the environment** *(cụm)* — `[audio:15a]` The more educated people are, the more advantageous it is for the environment.
+- **erosion** *(nouns)*
+- **exhaust fumes** *(cụm)*
+- **fertilizer** *(nouns)*
+- **flood** *(nouns)* — `[pdf:p.79]` Climate change is arguably the greatest environmental challenge facing our planet with increased storms, floods, The soil is .
+- **fumes** *(nouns)*
+- **impact** *(nouns)* — `[audio:15a]` Look, I think everyone in my country is so aware of the impact we're having on the environment that I think it is conceivable that we'll have solved the problem soon.
+- **pollutant** *(nouns)*
+- **pollution** *(nouns)* — `[audio:15a]` Our environmental problems are so great now that it's unfeasible to imagine that we could solve all our pollution problems so quickly.
+- **process** *(nouns)*
+- **refuse** *(nouns)* — `[audio:15b]` I refuse to go.
+- **strain** *(nouns)*
+- **threat** *(nouns)*
+- **waste** *(nouns)* — `[pdf:p.80]` People who dump chemical waste into our waterways are very .
+- **confront** *(verbs)*
+- **contaminate** *(verbs)*
+- **dump** *(verbs)* — `[pdf:p.80]` People who dump chemical waste into our waterways are very .
+- **threaten** *(verbs)* — `[pdf:p.79]` This is not easy, but it is vital, because pollution is pervasive and often life-threatening.
+- **achievable** *(adjectives)* — `[audio:15a]` They're a viable alternative to petrol-driven cars, so getting rid of pollution is definitely achievable.
+- **advantageous** *(adjectives)* — `[audio:15a]` The more educated people are, the more advantageous it is for the environment.
+- **beneficial** *(adjectives)* — `[audio:15a]` I think it could be beneficial to educate the public this way.
+- **chronic** *(adjectives)* — `[pdf:p.79]` The green revolution 15 the Earth's crises are chronic and inexorably linked.
+- **conceivable** *(adjectives)* — `[audio:15a]` Look, I think everyone in my country is so aware of the impact we're having on the environment that I think it is conceivable that we'll have solved the problem soon.
+- **contaminated** *(adjectives)*
+- **devastating** *(adjectives)*
+- **doubtful** *(adjectives)* — `[audio:15a]` Yeah, I'd say this one is very doubtful.
+- **environmental** *(adjectives)* — `[audio:15a]` Our environmental problems are so great now that it's unfeasible to imagine that we could solve all our pollution problems so quickly.
+- **feasible** *(adjectives)* — `[audio:15a]` It's quite feasible that we'll all be driving electric cars.
+- **fruitless** *(adjectives)* — `[audio:15a]` Not only would it be a fruitless exercise, but it would also create more litter!
+- **futile** *(adjectives)* — `[audio:15a]` People don't read leaflets, so handing them out would be futile.
+- **immune** *(adjectives)* — `[pdf:p.79]` Affected species include the polar bear, so not even the Arctic is immune.
+- **impracticable** *(adjectives)* — `[audio:15a]` I think it would prove impracticable even to think about trying to achieve this.
+- **improbable** *(adjectives)* — `[audio:15a]` I think it's improbable that everyone will abandon the chemicals we're using now.
+- **insoluble** *(adjectives)*
+- **irreparable** *(adjectives)*
+- **irreplaceable** *(adjectives)*
+- **irreversible** *(adjectives)*
+- **liable** *(adjectives)* — `[audio:15a]` There are a lot of great cleaning products now that are eco-friendly and I think governments are liable to start putting pressure on manufacturers to produce more products like these.
+- **life-threatening** *(cụm)* — `[pdf:p.79]` This is not easy, but it is vital, because pollution is pervasive and often life-threatening.
+- **pervasive** *(adjectives)* — `[pdf:p.79]` This is not easy, but it is vital, because pollution is pervasive and often life-threatening.
+- **pointless** *(adjectives)* — `[audio:15a]` I honestly think it would be pointless.
+- **pristine** *(adjectives)* — `[pdf:p.79]` Our crops are also grown on land that is far from pristine.
+- **questionable** *(adjectives)* — `[audio:15a]` So many people have been using them for years and it's questionable whether they will be able to convince everyone to stop.
+- **recyclable** *(adjectives)*
+- **sustainable** *(adjectives)*
+- **taxing** *(adjectives)*
+- **unattainable** *(adjectives)* — `[audio:15a]` I think this is an unattainable goal.
+- **unlikely** *(adjectives)*
+- **unprecedented** *(adjectives)* — `[pdf:p.78]` However, several eminent scientists are concerned that we have become too successful, that our way of life is putting an unprecedented .
+- **useless** *(adjectives)* — `[pdf:p.78]` SAVE My opinion Speaker A Speaker B Statement I-useful / useless?
+- **viable** *(adjectives)* — `[audio:15a]` They're a viable alternative to petrol-driven cars, so getting rid of pollution is definitely achievable.
+- **vital** *(adjectives)* — `[pdf:p.79]` This is not easy, but it is vital, because pollution is pervasive and often life-threatening.
+- **worthwhile** *(adjectives)* — `[audio:15a]` Anything we do to raise awareness of these issues is very worthwhile.
+- **inexorably** *(adverbs)* — `[pdf:p.79]` The green revolution 15 the Earth's crises are chronic and inexorably linked.
+- **inevitably** *(adverbs)* — `[pdf:p.79]` This will inevitably have a negative impact on and thus our ecosystem.
+
+## Unit 16: The energy crisis (34/51 có ví dụ)
+
+- **carbon dioxide** *(cụm)* — `[pdf:p.85]` The best evidence indicates that we need to reduce carbon dioxide emissions by 70 per cent by 2050.
+- **fossil fuel** *(cụm)*
+- **greenhouse gas** *(cụm)*
+- **eco-friendly** *(cụm)* — `[pdf:p.85]` A a large engine B a windmill C a car Alternative fuels alternative converting eco-friendly emit engine Fueling our cars fuel fumes greenhouse gases plant solar has had a devastating effect both on our environment and on oil supplies.
+- **environmentally friendly** *(cụm)* — `[audio:16]` What is the most environmentally friendly way to wash your clothes?
+- **unleaded petrol** *(cụm)*
+- **atmosphere** *(nouns)* — `[audio:16]` Well, it's estimated that for each mile or 1.6 km that a jet flies, half a kilo of CO2 is added to the atmosphere.
+- **balance** *(nouns)* — `[pdf:p.85]` The future of energy C02 plays a critical role in maintaining the balance in the Earth's atmosphere and the air that we breathe.
+- **biofuel** *(nouns)* — `[pdf:p.87]` The energy crisis 16 Test practice Academic Reading America is abuzz with talk of replacing imported oil with 'biofuels' produced from homegrown materials.
+- **carbon** *(nouns)* — `[pdf:p.85]` The best evidence indicates that we need to reduce carbon dioxide emissions by 70 per cent by 2050.
+- **crisis** *(nouns)* — `[pdf:p.87]` The energy crisis 16 Test practice Academic Reading America is abuzz with talk of replacing imported oil with 'biofuels' produced from homegrown materials.
+- **electricity** *(nouns)* — `[audio:16]` A microwave uses just a third of the electricity required to operate an electric oven, and of course the potato will take much less time to cook, so the correct answer is B.
+- **emissions** *(nouns)* — `[audio:16]` How many trees do you think it would take to offset the CO2 emissions from a long distance flight?
+- **exhaust** *(nouns)* — `[pdf:p.85]` What are two names for the substance that comes out of the exhaust of a car?
+- **fuel** *(nouns)* — `[pdf:p.85]` It is also a waste product of the fossil fuels that almust every person on the planet uses for transport and other energy requirements.
+- **fumes** *(nouns)* — `[pdf:p.85]` A a large engine B a windmill C a car Alternative fuels alternative converting eco-friendly emit engine Fueling our cars fuel fumes greenhouse gases plant solar has had a devastating effect both on our environment and on oil supplies.
+- **gas** *(nouns)* — `[pdf:p.85]` Because we create C02 every time we drive a car, cook a meal or turn on a light, and because the gas lasts around a century in the atmosphere, the proportion of C02 in the atmosphere is rapidly increasing.
+- **hybrid** *(nouns)* — `[pdf:p.85]` If you own a four-wheel-drive car and replace it with a hybrid car — a car that is powered by a combination of electricity and [Rtrol — or a smaller standard-fuel car, you can achieve a reduction of that magnitude in a day rather than half a century.
+- **hydrogen** *(nouns)* — `[pdf:p.85]` Hybrid cars were first developed in 1997 and these are likely to become more panels to extract hydrogen from water — only water vapour and so do not contribute to .
+- **petrol** *(nouns)* — `[pdf:p.85]` Samuel Bowser first invented the petrol pump in 1885 but it wasn't until 1988 that all new cars manufactured in the UK were required to use unleaded only.
+- **resources** *(nouns)*
+- **turbine** *(nouns)* — `[pdf:p.85]` Many countries are exploring alternative energy sources such as solar energy or wind power, which uses large turbines to capture the energy of the wind.
+- **vehicle** *(nouns)* — `[pdf:p.85]` However, critics say that building a network of fuelling stations and existing petrol stations to hydrogen will prove too costly and will limit this vehicle's potential.
+- **absorb** *(verbs)* — `[audio:16]` The amount of CO2 a tree can absorb depends on factors such as its type, location and age.
+- **conserve** *(verbs)*
+- **consume** *(verbs)*
+- **convert** *(verbs)* — `[pdf:p.85]` A a large engine B a windmill C a car Alternative fuels alternative converting eco-friendly emit engine Fueling our cars fuel fumes greenhouse gases plant solar has had a devastating effect both on our environment and on oil supplies.
+- **counter** *(verbs)* — `[audio:16]` The company, Future Forests, says that, on average, it would take two trees 99 years to counter the effect of this trip, so the answer here is C.
+- **deplete** *(verbs)*
+- **diminish** *(verbs)*
+- **discharge** *(verbs)*
+- **dwindle** *(verbs)*
+- **emit** *(verbs)* — `[audio:16]` So a round trip of 10,000 miles would emit about one and a half tonnes of CO2 per passenger.
+- **expend** *(verbs)*
+- **limit** *(verbs)* — `[pdf:p.85]` However, critics say that building a network of fuelling stations and existing petrol stations to hydrogen will prove too costly and will limit this vehicle's potential.
+- **maintain** *(verbs)* — `[pdf:p.85]` The future of energy C02 plays a critical role in maintaining the balance in the Earth's atmosphere and the air that we breathe.
+- **outweigh** *(verbs)* — `[audio:16]` In fact an ordinary bulb only has to be turned off for three seconds to outweigh the cost of turning it back on.
+- **preserve** *(verbs)*
+- **retain** *(verbs)*
+- **waste** *(verbs)* — `[pdf:p.85]` It is also a waste product of the fossil fuels that almust every person on the planet uses for transport and other energy requirements.
+- **alternative** *(adjectives)* — `[pdf:p.85]` Not only do fossil fuels pose an environmental hazard but there is also a pressing need to find an alternative energy source that is renewable.
+- **critical** *(adjectives)* — `[pdf:p.85]` The future of energy C02 plays a critical role in maintaining the balance in the Earth's atmosphere and the air that we breathe.
+- **disposable** *(adjectives)*
+- **drastic** *(adjectives)*
+- **efficient** *(adjectives)* — `[audio:16]` For energy efficient and other fluorescent bulbs, this rises to five minutes.
+- **effective** *(adjectives)*
+- **nuclear** *(adjectives)* — `[pdf:p.86]` Fumes are the gases produced by chemicals such as Tru e 2 3 4 5 6 7 8 9 electricity / nuclear energy / solar energy / wind power .
+- **rechargeable** *(adjectives)*
+- **renewable** *(adjectives)* — `[pdf:p.85]` Not only do fossil fuels pose an environmental hazard but there is also a pressing need to find an alternative energy source that is renewable.
+- **solar** *(adjectives)* — `[pdf:p.85]` Many countries are exploring alternative energy sources such as solar energy or wind power, which uses large turbines to capture the energy of the wind.
+- **unleaded** *(adjectives)* — `[pdf:p.85]` Samuel Bowser first invented the petrol pump in 1885 but it wasn't until 1988 that all new cars manufactured in the UK were required to use unleaded only.
+
+## Unit 17: Talking business (63/80 có ví dụ)
+
+- **job satisfaction** *(cụm)* — `[audio:17a]` Job satisfaction is really important to me.
+- **manual work** *(cụm)* — `[audio:17a]` It's manual work, so it's very physical, which keeps me nice and fit.
+- **shift work** *(cụm)* — `[audio:17a]` It's a very demanding job and I have to do shift work, which I find exhausting.
+- **to be promoted** *(cụm)* — `[pdf:p.93]` You work in a busy but poorly organised office and you are keen to be promoted.
+- **make redundant** *(cụm)*
+- **advertisement** *(nouns)*
+- **advertising** *(nouns)* — `[audio:17a]` I've recently been promoted and now I'm in charge of several advertising campaigns.
+- **boss** *(nouns)* — `[pdf:p.90]` My boss has asked me to work Our junior staff If they don't increase my .
+- **campaign** *(nouns)* — `[audio:17a]` I've recently been promoted and now I'm in charge of several advertising campaigns.
+- **candidate** *(nouns)* — `[audio:17a]` I had to compete against some very good candidates to get the job, so I was really pleased.
+- **career** *(nouns)* — `[audio:17a]` I've always wanted a career in marketing, so I studied as a graphic designer and when I graduated I got a job with a marketing company.
+- **clerk** *(nouns)* — `[audio:17b]` bird, earn, first, nurse, perk, purse, work; park, clerk, market, target; ball, floor, law, poor, walk, force
+- **client** *(nouns)* — `[pdf:p.91]` With such a broad client base, it is not surprising that the industry shows no sign of slowing down.
+- **colleague** *(nouns)* — `[audio:17a]` I also get on very well with my colleagues.
+- **company** *(nouns)* — `[audio:17a]` I've always wanted a career in marketing, so I studied as a graphic designer and when I graduated I got a job with a marketing company.
+- **consumer** *(nouns)* — `[pdf:p.91]` But consumers are looking for more than just beauty in sophisticated packaging.
+- **credibility** *(nouns)* — `[pdf:p.91]` To gain credibility, many cosmetic companies have persuaded dermatologists and pharmacists to endorse their brands.
+- **customer** *(nouns)* — `[pdf:p.91]` The target customers Of most skincare and cosmetic brands are women between the ages of 20 and 50, a segment that is only expected to grow in the coming years.
+- **earnings** *(nouns)* — `[pdf:p.92]` Nowadays people worry a great deal about earnings/ money.
+- **employee** *(nouns)*
+- **employer** *(nouns)* — `[pdf:p.93]` Your employer needs to find a new supervisor for your department.
+- **employment** *(nouns)*
+- **experience** *(nouns)* — `[pdf:p.90]` Over 100 members of staff were made It is important to have experience in the .
+- **goods** *(nouns)* — `[pdf:p.91]` Goods is used to refer to things that are sold the focus is on the buying or selling of these.
+- **income** *(nouns)* — `[pdf:p.92]` I would like to increase my income / money so I'm going to invest in some shares.
+- **industry** *(nouns)* — `[audio:17a]` My father worked in this industry all his life.
+- **interview** *(nouns)*
+- **job** *(nouns)* — `[audio:17a]` I managed to get a job as a shelf stacker in the local supermarket.
+- **labourer** *(nouns)* — `[audio:17a]` I work as a labourer on a construction site.
+- **management** *(nouns)* — `[pdf:p.91]` Management and marketing 2 3 4 5 6 7 8 The business or trade in a particular product.
+- **market** *(nouns)* — `[audio:17a]` I've always wanted a career in marketing, so I studied as a graphic designer and when I graduated I got a job with a marketing company.
+- **marketing** *(nouns)* — `[audio:17a]` I've always wanted a career in marketing, so I studied as a graphic designer and when I graduated I got a job with a marketing company.
+- **meeting** *(nouns)* — `[pdf:p.90]` The owners had a meeting with all of the .
+- **money** *(nouns)* — `[audio:17a]` My wages aren't great, but I often get to do a lot of overtime, so I can earn more money that way.
+- **niche** *(nouns)* — `[pdf:p.91]` It is estimated that men account for I per cent of the luxury cosmetics market, a niche which saw a 50 per cent increase in sales in Besides men, teenagers are also trying to enhance the health and beauty of their appearance.
+- **occupation** *(nouns)* — `[audio:17a]` My occupation is receptionist at a five-star hotel.
+- **office** *(nouns)* — `[pdf:p.90]` A a shop B a restaurant 4 c a hotel D an office SAVER In the third column, write the adjectives the speakers use to describe their job.
+- **overtime** *(nouns)* — `[audio:17a]` My wages aren't great, but I often get to do a lot of overtime, so I can earn more money that way.
+- **packaging** *(nouns)* — `[pdf:p.91]` But consumers are looking for more than just beauty in sophisticated packaging.
+- **pay** *(nouns)* — `[audio:17a]` It's unskilled work and very monotonous, but the pay is quite good.
+- **perk** *(nouns)* — `[audio:17a]` The perks are great though.
+- **product** *(nouns)* — `[pdf:p.91]` Management and marketing 2 3 4 5 6 7 8 The business or trade in a particular product.
+- **profession** *(nouns)*
+- **prospects** *(nouns)* — `[audio:17a]` I've nearly got enough, which is just as well because my prospects aren't good - I think they're going to make me redundant next month!
+- **qualifications** *(nouns)* — `[pdf:p.93]` In the future, job applicants may not need any formal qualifications.
+- **retirement** *(nouns)*
+- **salary** *(nouns)* — `[audio:17a]` I find the job really rewarding, and that's not just because of the great salary.
+- **shares** *(nouns)* — `[pdf:p.92]` I would like to increase my income / money so I'm going to invest in some shares.
+- **skills** *(nouns)* — `[audio:17a]` I get to use the skills I learned at college.
+- **staff** *(nouns)* — `[audio:17a]` I get to stay in luxurious hotels around the world for next to nothing and I get on really well with all the other staff.
+- **supervisor** *(nouns)* — `[pdf:p.93]` Your employer needs to find a new supervisor for your department.
+- **takeover** *(nouns)*
+- **target** *(nouns)* — `[audio:17b]` bird, earn, first, nurse, perk, purse, work; park, clerk, market, target; ball, floor, law, poor, walk, force
+- **trade** *(nouns)* — `[pdf:p.91]` Management and marketing 2 3 4 5 6 7 8 The business or trade in a particular product.
+- **trend** *(nouns)* — `[pdf:p.91]` Companies offering products with healthy ingredients have set the trend in recent years.
+- **unemployment** *(nouns)*
+- **wages** *(nouns)* — `[audio:17a]` Every week when I get my wages I put them straight into the bank.
+- **workforce** *(nouns)* — `[pdf:p.92]` There is little that parents and teachers can do to help young adults to prepare themselves for the workforce.
+- **workplace** *(nouns)* — `[audio:17a]` We had to complete part of our course in the workplace, and this is where I was placed.
+- **apply** *(verbs)*
+- **compete** *(verbs)* — `[audio:17a]` I had to compete against some very good candidates to get the job, so I was really pleased.
+- **earn** *(verbs)* — `[audio:17a]` My wages aren't great, but I often get to do a lot of overtime, so I can earn more money that way.
+- **endorse** *(verbs)* — `[pdf:p.91]` To gain credibility, many cosmetic companies have persuaded dermatologists and pharmacists to endorse their brands.
+- **invest** *(verbs)* — `[pdf:p.92]` I would like to increase my income / money so I'm going to invest in some shares.
+- **persuade** *(verbs)* — `[pdf:p.91]` To gain credibility, many cosmetic companies have persuaded dermatologists and pharmacists to endorse their brands.
+- **request** *(verbs)*
+- **retire** *(verbs)* — `[audio:17a]` He retired the same year that I started.
+- **casual** *(adjectives)*
+- **demanding** *(adjectives)* — `[audio:17a]` It's a very demanding job and I have to do shift work, which I find exhausting.
+- **economic** *(adjectives)*
+- **economical** *(adjectives)*
+- **exhausting** *(adjectives)* — `[audio:17a]` It's a very demanding job and I have to do shift work, which I find exhausting.
+- **hospitality** *(adjectives)*
+- **monotonous** *(adjectives)* — `[audio:17a]` It's unskilled work and very monotonous, but the pay is quite good.
+- **part-time** *(cụm)* — `[audio:17a]` I'm a student so I only work part-time.
+- **retail** *(adjectives)*
+- **redundant** *(adjectives)* — `[audio:17a]` I've nearly got enough, which is just as well because my prospects aren't good - I think they're going to make me redundant next month!
+- **rewarding** *(adjectives)* — `[audio:17a]` I find the job really rewarding, and that's not just because of the great salary.
+- **unemployed** *(adjectives)*
+- **unskilled** *(adjectives)* — `[audio:17a]` It's unskilled work and very monotonous, but the pay is quite good.
+
+## Unit 18: The law (53/82 có ví dụ)
+
+- **accept the consequences** *(cụm)*
+- **commit a crime** *(cụm)*
+- **convict a criminal** *(cụm)*
+- **impose a fine** *(cụm)*
+- **pass a law** *(cụm)*
+- **solve a crime** *(cụm)*
+- **abide by the law** *(cụm)* — `[audio:18]` However, we also need to focus more attention on crime prevention and educating young people to abide by the law.
+- **law-abiding** *(cụm)* — `[audio:18]` Many law-abiding citizens believe that our existing laws are just not tough enough and do not act as enough of a deterrent against crime.
+- **above the law** *(cụm)* — `[audio:18]` They need to know that no one is above the law and there are serious consequences if they're involved in criminal activities in any way.
+- **crime rate** *(cụm)*
+- **property crime** *(cụm)* — `[pdf:p.94]` Research also shows that income inequality correlates to property crime.
+- **actions** *(nouns)* — `[pdf:p.94]` Actions that are offensive to an individual or group of people, but do not violate laws are not crimes.
+- **arson** *(nouns)*
+- **authority** *(nouns)* — `[pdf:p.94]` The social system generally consists of an administrative authority that formally deals with crime and a force of representative officers to enforce the laws and act on behalf of society.
+- **burglary** *(nouns)*
+- **consequences** *(nouns)* — `[audio:18]` They need to know that no one is above the law and there are serious consequences if they're involved in criminal activities in any way.
+- **convict** *(nouns)*
+- **crime** *(nouns)* — `[audio:18]` In spite of the large number of prisons we have, crime figures have risen again this year with the number of drug-related crimes in particular increasing.
+- **criminal** *(nouns)* — `[audio:18]` They need to know that no one is above the law and there are serious consequences if they're involved in criminal activities in any way.
+- **deterrent** *(nouns)* — `[audio:18]` Many law-abiding citizens believe that our existing laws are just not tough enough and do not act as enough of a deterrent against crime.
+- **evidence** *(nouns)*
+- **fine** *(nouns)* — `[audio:18]` On the other hand, in some countries the police can enforce laws against crossing the street at the wrong place by imposing a fine.
+- **fraud** *(nouns)* — `[audio:18]` Some people believe that non-violent crimes or so-called victimless crimes such as fraud should be punished less.
+- **imprisonment** *(nouns)*
+- **inequality** *(nouns)* — `[pdf:p.94]` Research also shows that income inequality correlates to property crime.
+- **intent** *(nouns)* — `[pdf:p.94]` Being guilty of a criminal act usually involves some form of conscious evil intent or recklessness.
+- **intrusion** *(nouns)* — `[audio:18]` Laws like this are passed simply to keep us safe and some see them as an intrusion on our privacy.
+- **judge** *(nouns)*
+- **jury** *(nouns)*
+- **kidnapping** *(nouns)*
+- **lawyer** *(nouns)*
+- **motive** *(nouns)* — `[pdf:p.94]` One theory suggests that crime depends on criminal motive and to perpetrate crime.
+- **murder** *(nouns)*
+- **offence** *(nouns)* — `[pdf:p.94]` Traditionally, crime is considered an offence, a violation of public rules or laws.
+- **pickpocketing** *(nouns)*
+- **prevention** *(nouns)* — `[audio:18]` However, we also need to focus more attention on crime prevention and educating young people to abide by the law.
+- **prison** *(nouns)* — `[audio:18]` In spite of the large number of prisons we have, crime figures have risen again this year with the number of drug-related crimes in particular increasing.
+- **prisoner** *(nouns)*
+- **prosecutor** *(nouns)*
+- **protection** *(nouns)* — `[pdf:p.94]` It also contends that crime is influenced by the degree to which others guard over and a decrease in protection.
+- **punishment** *(nouns)* — `[audio:18]` In recent years there has been a move to abolish laws which were deemed to be too harsh or strict and to reduce the punishment for non-violent crimes, such as those against property.
+- **recklessness** *(nouns)* — `[pdf:p.94]` Being guilty of a criminal act usually involves some form of conscious evil intent or recklessness.
+- **smuggling** *(nouns)*
+- **social system** *(cụm)* — `[pdf:p.94]` Punishment or other sanctions result from the violation of these laws, and the social system for monitoring and enforcing public rules or laws is put into action.
+- **swearing** *(nouns)*
+- **the accused** *(cụm)* — `[pdf:p.95]` A B c D E List of things they do tries to prove the accused is guilty.
+- **toxic waste** *(cụm)* — `[pdf:p.95]` I think dumping toxic waste should be made a .
+- **vandalism** *(nouns)*
+- **victim** *(nouns)* — `[audio:18]` However, there is always a victim somewhere, even if that victim is a company and its owners.
+- **violation** *(nouns)* — `[pdf:p.94]` Traditionally, crime is considered an offence, a violation of public rules or laws.
+- **abide by** *(cụm)* — `[audio:18]` However, we also need to focus more attention on crime prevention and educating young people to abide by the law.
+- **abolish** *(verbs)* — `[audio:18]` In recent years there has been a move to abolish laws which were deemed to be too harsh or strict and to reduce the punishment for non-violent crimes, such as those against property.
+- **combat** *(verbs)* — `[audio:18]` It's difficult to believe that reducing punishments will help to combat crime.
+- **deter** *(verbs)*
+- **enforce** *(verbs)* — `[audio:18]` On the other hand, in some countries the police can enforce laws against crossing the street at the wrong place by imposing a fine.
+- **imprison** *(verbs)*
+- **monitor** *(verbs)* — `[pdf:p.94]` Punishment or other sanctions result from the violation of these laws, and the social system for monitoring and enforcing public rules or laws is put into action.
+- **obey** *(verbs)* — `[audio:18]` Focusing on petty crimes in this way can also cause people who generally obey the law to resent the police rather than respect them for what they do.
+- **offend** *(verbs)*
+- **perpetrate** *(verbs)* — `[pdf:p.94]` One theory suggests that crime depends on criminal motive and to perpetrate crime.
+- **prevent** *(verbs)* — `[pdf:p.96]` This will prevent crimes from happening.
+- **protect** *(verbs)* — `[pdf:p.94]` Crime can increase if people protect their property less.
+- **prove** *(verbs)* — `[pdf:p.95]` A B c D E List of things they do tries to prove the accused is guilty.
+- **punish** *(verbs)* — `[audio:18]` Some people believe that non-violent crimes or so-called victimless crimes such as fraud should be punished less.
+- **resent** *(verbs)* — `[audio:18]` Focusing on petty crimes in this way can also cause people who generally obey the law to resent the police rather than respect them for what they do.
+- **respect** *(verbs)* — `[audio:18]` Focusing on petty crimes in this way can also cause people who generally obey the law to resent the police rather than respect them for what they do.
+- **violate** *(verbs)* — `[pdf:p.94]` Actions that are offensive to an individual or group of people, but do not violate laws are not crimes.
+- **drug-related** *(cụm)* — `[audio:18]` In spite of the large number of prisons we have, crime figures have risen again this year with the number of drug-related crimes in particular increasing.
+- **evil** *(adjectives)* — `[pdf:p.94]` Being guilty of a criminal act usually involves some form of conscious evil intent or recklessness.
+- **guilty** *(adjectives)* — `[pdf:p.94]` Being guilty of a criminal act usually involves some form of conscious evil intent or recklessness.
+- **harsh** *(adjectives)* — `[audio:18]` In recent years there has been a move to abolish laws which were deemed to be too harsh or strict and to reduce the punishment for non-violent crimes, such as those against property.
+- **innocent** *(adjectives)*
+- **intentional** *(adjectives)* — `[pdf:p.94]` In unintentional cases, such as crimes committed by children or the insane, the criminal is not usually punished in the same manner as is intentional crime.
+- **non-violent** *(cụm)* — `[audio:18]` In recent years there has been a move to abolish laws which were deemed to be too harsh or strict and to reduce the punishment for non-violent crimes, such as those against property.
+- **offensive** *(adjectives)* — `[pdf:p.94]` Actions that are offensive to an individual or group of people, but do not violate laws are not crimes.
+- **on trial** *(cụm)*
+- **petty** *(adjectives)* — `[audio:18]` Focusing on petty crimes in this way can also cause people who generally obey the law to resent the police rather than respect them for what they do.
+- **punishable** *(adjectives)*
+- **random** *(adjectives)* — `[audio:18]` And victims often feel the effects of a crime for many years, whether the attack is planned or random.
+- **strict** *(adjectives)* — `[audio:18]` In recent years there has been a move to abolish laws which were deemed to be too harsh or strict and to reduce the punishment for non-violent crimes, such as those against property.
+- **unintentional** *(adjectives)* — `[pdf:p.94]` In unintentional cases, such as crimes committed by children or the insane, the criminal is not usually punished in the same manner as is intentional crime.
+- **victimless** *(adjectives)* — `[audio:18]` Some people believe that non-violent crimes or so-called victimless crimes such as fraud should be punished less.
+
+## Unit 19: The media (47/72 có ví dụ)
+
+- **current affairs** *(cụm)* — `[audio:19a]` For this project we compiled a list of what we considered to be the most significant current affairs stories and then we assessed how these stories were reported by newspapers and radio and television networks.
+- **free press** *(cụm)* — `[audio:19a]` Our modern society often prides itself on its free press and, with access to the Internet and cable television the news is broadcast 24 hours a day.
+- **mass media** *(cụm)* — `[pdf:p.98]` Dan Taylor believes that the main aim of today's mass media is to inform people.
+- **attention-grabbing** *(cụm)*
+- **well-informed** *(cụm)* — `[pdf:p.98]` The news, fame 1 2 3 Are you A well-informed about current affairs?
+- **access** *(nouns)* — `[audio:19a]` Our modern society often prides itself on its free press and, with access to the Internet and cable television the news is broadcast 24 hours a day.
+- **attitude** *(nouns)* — `[pdf:p.101]` Whoever controls the also controls opinions and attitudes of the people and there is little that can be done to rectify this.
+- **author** *(nouns)*
+- **bias** *(nouns)* — `[audio:19c]` artificial, attention, biased, censor, exposed, exposure, intrusive, intrusion, invasion, invasive, publication, superficial
+- **censorship** *(nouns)* — `[audio:19a]` I define censorship as anything which interferes with the free flow of information in our society.
+- **challenge** *(nouns)*
+- **credibility** *(nouns)*
+- **editor** *(nouns)* — `[pdf:p.99]` On the negative side, there is a problem with editor verification with some stories reported on the internet because .
+- **expose** *(nouns)* — `[audio:19c]` artificial, attention, biased, censor, exposed, exposure, intrusive, intrusion, invasion, invasive, publication, superficial
+- **exposure** *(nouns)* — `[audio:19c]` artificial, attention, biased, censor, exposed, exposure, intrusive, intrusion, invasion, invasive, publication, superficial
+- **fame** *(nouns)* — `[pdf:p.98]` The news, fame 1 2 3 Are you A well-informed about current affairs?
+- **ideology** *(nouns)*
+- **influence** *(nouns)* — `[audio:19b]` Do you think famous people have a positive or a negative influence on young people?
+- **the Internet** *(cụm)* — `[audio:19a]` Our modern society often prides itself on its free press and, with access to the Internet and cable television the news is broadcast 24 hours a day.
+- **investigation** *(nouns)*
+- **issue** *(nouns)* — `[audio:19b]` Some personalities are good role models and use their celebrity status to encourage people to think about important issues, but we often see photos of famous people behaving badly.
+- **journal** *(nouns)* — `[pdf:p.99]` Instead, they can access a wide range Of journals, magazines and smaller .
+- **journalism** *(nouns)* — `[audio:19a]` And this would seem to be what tabloid journalism is doing.
+- **media** *(nouns)* — `[audio:19a]` It would seem that the media today seeks to entertain rather than inform the public.
+- **network** *(nouns)* — `[audio:19a]` For this project we compiled a list of what we considered to be the most significant current affairs stories and then we assessed how these stories were reported by newspapers and radio and television networks.
+- **the news** *(cụm)* — `[audio:19a]` Our modern society often prides itself on its free press and, with access to the Internet and cable television the news is broadcast 24 hours a day.
+- **newspaper** *(nouns)* — `[audio:19a]` For this project we compiled a list of what we considered to be the most significant current affairs stories and then we assessed how these stories were reported by newspapers and radio and television networks.
+- **newsstand** *(nouns)*
+- **opinion** *(nouns)* — `[pdf:p.101]` Whoever controls the also controls opinions and attitudes of the people and there is little that can be done to rectify this.
+- **paparazzi** *(nouns)* — `[audio:19b]` Being famous nowadays simply means that you're in the tabloids a lot and you're followed by the paparazzi everywhere you go.
+- **press** *(nouns)* — `[audio:19a]` Our modern society often prides itself on its free press and, with access to the Internet and cable television the news is broadcast 24 hours a day.
+- **privacy** *(nouns)* — `[audio:19b]` Famous people have no privacy at all in any part of their life.
+- **publication** *(nouns)* — `[audio:19c]` artificial, attention, biased, censor, exposed, exposure, intrusive, intrusion, invasion, invasive, publication, superficial
+- **publicity** *(nouns)*
+- **publisher** *(nouns)* — `[pdf:p.99]` I believe there are many publishers and broadcasters that do still have a strong tradition of 8 and investigative journalism.
+- **relevance** *(nouns)*
+- **safeguard** *(nouns)*
+- **source** *(nouns)* — `[pdf:p.99]` You need to remember that we have a broad range of media sources available to us nowadays.
+- **speculation** *(nouns)*
+- **tabloid** *(nouns)* — `[audio:19a]` And this would seem to be what tabloid journalism is doing.
+- **the Web** *(cụm)* — `[pdf:p.99]` They can also search the Web for the most up-to-date information from any part of the world.
+- **affect** *(verbs)* — `[audio:19b]` I think it can affect us in both positive and negative ways.
+- **broadcast** *(verbs)* — `[audio:19a]` Our modern society often prides itself on its free press and, with access to the Internet and cable television the news is broadcast 24 hours a day.
+- **censor** *(verbs)* — `[audio:19a]` They are effectively censoring important news stories on the basis that they may not be interesting or entertaining enough.
+- **control** *(verbs)* — `[pdf:p.101]` Whoever controls the also controls opinions and attitudes of the people and there is little that can be done to rectify this.
+- **exploit** *(verbs)*
+- **inform** *(verbs)* — `[audio:19a]` However, we have just completed a study which reveals that the general public is increasingly ill-informed today.
+- **intrude** *(verbs)*
+- **invade** *(verbs)*
+- **investigate** *(verbs)*
+- **publicize** *(verbs)*
+- **publish** *(verbs)*
+- **report** *(verbs)* — `[audio:19a]` For this project we compiled a list of what we considered to be the most significant current affairs stories and then we assessed how these stories were reported by newspapers and radio and television networks.
+- **review** *(verbs)*
+- **verify** *(verbs)*
+- **alternative** *(adjectives)* — `[pdf:p.99]` There is an enormous amount of alternative media that provide a healthy balance to the mainstream.
+- **artificial** *(adjectives)* — `[audio:19b]` It all seems very artificial to me - they just don't seem to be part of the real world at all.
+- **biased** *(adjectives)* — `[audio:19c]` artificial, attention, biased, censor, exposed, exposure, intrusive, intrusion, invasion, invasive, publication, superficial
+- **celebrity** *(adjectives)* — `[audio:19a]` Instead, you're more likely to find stories about the latest celebrity, with important news content relegated to the back pages.
+- **controversial** *(adjectives)*
+- **distorted** *(adjectives)* — `[audio:19b]` But on the other hand, this kind of news can give you a distorted view of what's happening, because even minor news stories are given more importance than they perhaps should have.
+- **entertaining** *(adjectives)* — `[audio:19a]` They are effectively censoring important news stories on the basis that they may not be interesting or entertaining enough.
+- **factual** *(adjectives)*
+- **informative** *(adjectives)* — `[pdf:p.98]` Do you consider newspapers to be A biased B entertaining Do you prefer to get the news from B the Internet A newspapers C C informative?
+- **intrusive** *(adjectives)* — `[audio:19b]` I'd find that very intrusive.
+- **investigative** *(adjectives)* — `[pdf:p.99]` I believe there are many publishers and broadcasters that do still have a strong tradition of 8 and investigative journalism.
+- **mainstream** *(adjectives)* — `[pdf:p.99]` There is an enormous amount of alternative media that provide a healthy balance to the mainstream.
+- **pervasive** *(adjectives)*
+- **realistic** *(adjectives)*
+- **sensationalist** *(adjectives)*
+- **superficial** *(adjectives)* — `[audio:19b]` Their life also seems to be very superficial because they spend all of their time going to parties and trying to look glamorous.
+- **unbiased** *(adjectives)*
+
+## Unit 20: The arts (69/89 có ví dụ)
+
+- **the performing arts** *(cụm)*
+- **in residence** *(cụm)* — `[audio:20a]` There are some very famous and accomplished painters in residence on the island and their work will be featured in a wonderful exhibition.
+- **actor** *(nouns)*
+- **actress** *(nouns)*
+- **aesthetics** *(nouns)* — `[audio:20a]` For those of you who are interested in aesthetics, why not consider a visit to Bethania Island this year?
+- **appreciation** *(nouns)*
+- **artefact** *(nouns)* — `[pdf:p.102]` The brain of the beholder The cave figures of Lascaux, Leonardo da Vinci's Mona Lisa, a Cubist painting by Pablo Picasso and the African artefact that inspired Picasso's work.
+- **artist** *(nouns)* — `[audio:20a]` Visitors to the festival will get the chance to discuss the creative process with the artists and there will also be opportunities to try out your own artistic skills at the workshops being held at various galleries on the island.
+- **atmosphere** *(nouns)* — `[audio:20b]` The atmosphere in a live concert can be electric.
+- **audience** *(nouns)* — `[audio:20a]` What makes this even more interesting is that some of this year's performances are going to be interactive so members of the audience will be invited to participate as well.
+- **ballerina** *(nouns)*
+- **ballet** *(nouns)*
+- **carving** *(nouns)* — `[audio:20a]` You'll be amazed at the intricate wooden carvings produced by local craftsmen.
+- **conception** *(nouns)* — `[pdf:p.102]` In laboratories and galleries around the world, researchers are showing how the organisation of the brain relates to the conception and experience of art.
+- **concert** *(nouns)* — `[audio:20a]` One of the stages will be devoted to showcasing musical theatre and the good news is that there will be plenty of free concerts for everyone to enjoy.
+- **crafts** *(nouns)* — `[audio:20a]` To top it all off, there will be a display of crafts created by emerging artists.
+- **creation** *(nouns)* — `[pdf:p.106]` Indeed, they argued, it is the creation of strong emotional responses that makes the use of visual images such a powerful tool for memory creation (Carruthers, 1990).
+- **culture** *(nouns)* — `[pdf:p.104]` Noun culture imagination Verb influence mspire participate Adjective creative rich Describe the type of music that you like.
+- **emotion** *(nouns)* — `[pdf:p.106]` Thus, the best way to memorise narratives is to stimulate the act Of memorising by using visual aids such as emotion-provoking representations, or so-called 'word pictures'.
+- **exhibition** *(nouns)* — `[audio:20a]` There are some very famous and accomplished painters in residence on the island and their work will be featured in a wonderful exhibition.
+- **expression** *(nouns)* — `[pdf:p.102]` They're also finding that, in some fundamental ways, art really is an expression Of human nature.
+- **festival** *(nouns)* — `[audio:20a]` The island will host three arts festivals, each one showcasing different areas of the art world.
+- **gallery** *(nouns)*
+- **image** *(nouns)* — `[pdf:p.105]` It is embedded in our mental images of whatever happens around us (Boyer, 2001).
+- **imagination** *(nouns)* — `[audio:20c]` atmosphere, classical, edition, festival, fundamental, imagination, literary, monotonous, musical, performance, popular, visual
+- **influence** *(nouns)* — `[pdf:p.104]` Noun culture imagination Verb influence mspire participate Adjective creative rich Describe the type of music that you like.
+- **inspiration** *(nouns)*
+- **intimacy** *(nouns)* — `[audio:20b]` I prefer the intimacy of listening to recorded music and the sound quality is better as well.
+- **literature** *(nouns)* — `[pdf:p.106]` According to Carruthers, memoria was the reason why literature, in a fundamental sense, existed in medieval Europe.
+- **mood** *(nouns)* — `[audio:20b]` I find that it helps to set or to change a mood.
+- **musician** *(nouns)*
+- **opera** *(nouns)* — `[pdf:p.102]` Or recall the first time you ever saw the Sydney Opera House.
+- **orchestra** *(nouns)*
+- **painting** *(nouns)* — `[audio:20a]` Works by Alex Green, whose paintings depict the beautiful scenery this island is famous for, will be a prominent feature.
+- **performance** *(nouns)* — `[audio:20a]` What makes this even more interesting is that some of this year's performances are going to be interactive so members of the audience will be invited to participate as well.
+- **play** *(nouns)* — `[audio:20b]` Music plays a very important role in my life, and I listen to it almost constantly.
+- **portrait** *(nouns)*
+- **proportion** *(nouns)* — `[pdf:p.102]` Art and design critics will describe how formal qualities like proportion are choreographed to produce the viewer's rush.
+- **reflection** *(nouns)* — `[pdf:p.102]` Most likely your skin tingled, you felt a thrill and you paused for a moment of reflection.
+- **response** *(nouns)* — `[pdf:p.102]` But the fact that aesthetic experience can inspire such a biological response suggests that it's a stimulus neuroscientists could analyse just as deftly And that's exactly what they are doing.
+- **sculptor** *(nouns)*
+- **sculpture** *(nouns)*
+- **stimulus** *(nouns)* — `[pdf:p.102]` But the fact that aesthetic experience can inspire such a biological response suggests that it's a stimulus neuroscientists could analyse just as deftly And that's exactly what they are doing.
+- **style** *(nouns)* — `[audio:20b]` My taste in music is quite eclectic and there isn't really one style of music that I like.
+- **taste** *(nouns)* — `[audio:20b]` My taste in music is quite eclectic and there isn't really one style of music that I like.
+- **theatre** *(nouns)* — `[audio:20a]` One of the stages will be devoted to showcasing musical theatre and the good news is that there will be plenty of free concerts for everyone to enjoy.
+- **theme** *(nouns)* — `[audio:20a]` As is the case each year, there will be a theme for the festival and this year it is Island life.
+- **venue** *(nouns)* — `[audio:20b]` Nowadays, though, a lot of popular groups only perform at very large venues in front of audiences of 20,000 or more and I don't really like that.
+- **works** *(nouns)* — `[audio:20a]` Works by Alex Green, whose paintings depict the beautiful scenery this island is famous for, will be a prominent feature.
+- **writer** *(nouns)* — `[audio:20a]` First, there is Living Writers' Week.
+- **choreograph** *(verbs)* — `[pdf:p.102]` Art and design critics will describe how formal qualities like proportion are choreographed to produce the viewer's rush.
+- **create** *(verbs)* — `[audio:20a]` To top it all off, there will be a display of crafts created by emerging artists.
+- **depict** *(verbs)* — `[audio:20a]` Works by Alex Green, whose paintings depict the beautiful scenery this island is famous for, will be a prominent feature.
+- **enrich** *(verbs)* — `[audio:20b]` Music really enriches our lives - it can turn a boring, monotonous period of time into a magical experience, so I think it's essential to have music and, in fact, all of the arts in your life.
+- **escape** *(verbs)* — `[audio:20b]` In that way I can escape into my own little world.
+- **imagine** *(verbs)* — `[pdf:p.102]` Imagine yourself in the Louvre in Paris, pushing through the throngs to behold the Mona Lisa's enigmatic smile.
+- **inspire** *(verbs)* — `[audio:20b]` I think that music helps to inspire me when I'm working, although my colleagues find it distracting so I tend to listen with headphones on.
+- **participate** *(verbs)* — `[audio:20a]` What makes this even more interesting is that some of this year's performances are going to be interactive so members of the audience will be invited to participate as well.
+- **perform** *(verbs)* — `[audio:20b]` Nowadays, though, a lot of popular groups only perform at very large venues in front of audiences of 20,000 or more and I don't really like that.
+- **provoke** *(verbs)*
+- **transcend** *(verbs)* — `[pdf:p.102]` This is the field of neuroaesthetics, in which scientists are discovering that — rather than transcending the ordinary — art and aesthetics are part of everyday experience.
+- **abstract** *(adjectives)* — `[pdf:p.105]` Cognitive fluidity makes it possible for human beings to emerge from the concrete situational present and to adopt a more general and abstract approach (Mithen, 1996).
+- **accomplished** *(adjectives)* — `[audio:20a]` There are some very famous and accomplished painters in residence on the island and their work will be featured in a wonderful exhibition.
+- **aesthetic** *(adjectives)* — `[audio:20a]` For those of you who are interested in aesthetics, why not consider a visit to Bethania Island this year?
+- **burgeoning** *(adjectives)*
+- **classical** *(adjectives)* — `[audio:20b]` I listen to everything from popular music to classical.
+- **creative** *(adjectives)* — `[audio:20a]` Visitors to the festival will get the chance to discuss the creative process with the artists and there will also be opportunities to try out your own artistic skills at the workshops being held at various galleries on the island.
+- **cultural** *(adjectives)* — `[pdf:p.105]` There is still much controversy over how to explain this period of innovation, but a growing consensus connects the greater cultural energy and innovation of the to the emergence of individuals as creative beings (Mellars, 1994).
+- **distracting** *(adjectives)* — `[audio:20b]` I think that music helps to inspire me when I'm working, although my colleagues find it distracting so I tend to listen with headphones on.
+- **eclectic** *(adjectives)* — `[audio:20b]` My taste in music is quite eclectic and there isn't really one style of music that I like.
+- **electric** *(adjectives)* — `[audio:20b]` The atmosphere in a live concert can be electric.
+- **emotional** *(adjectives)* — `[pdf:p.106]` Indeed, they argued, it is the creation of strong emotional responses that makes the use of visual images such a powerful tool for memory creation (Carruthers, 1990).
+- **fundamental** *(adjectives)* — `[audio:20c]` atmosphere, classical, edition, festival, fundamental, imagination, literary, monotonous, musical, performance, popular, visual
+- **imaginative** *(adjectives)*
+- **influential** *(adjectives)*
+- **inspirational** *(adjectives)*
+- **interactive** *(adjectives)* — `[audio:20a]` What makes this even more interesting is that some of this year's performances are going to be interactive so members of the audience will be invited to participate as well.
+- **literary** *(adjectives)* — `[audio:20a]` Throughout the week there will be talks by local and international writers and a chance to dine with them at the various literary lunches.
+- **live** *(adjectives)* — `[audio:20b]` When I was younger I would definitely have said that I preferred live music.
+- **magical** *(adjectives)* — `[audio:20b]` Music really enriches our lives - it can turn a boring, monotonous period of time into a magical experience, so I think it's essential to have music and, in fact, all of the arts in your life.
+- **monotonous** *(adjectives)* — `[audio:20b]` Music really enriches our lives - it can turn a boring, monotonous period of time into a magical experience, so I think it's essential to have music and, in fact, all of the arts in your life.
+- **mundane** *(adjectives)* — `[pdf:p.102]` Even glimpses of mundane objects such as the latest curvaceous kettle, can inspire something similar.
+- **passionate** *(adjectives)*
+- **popular** *(adjectives)* — `[audio:20b]` I listen to everything from popular music to classical.
+- **prominent** *(adjectives)* — `[audio:20a]` Works by Alex Green, whose paintings depict the beautiful scenery this island is famous for, will be a prominent feature.
+- **relaxing** *(adjectives)* — `[audio:20b]` But if I'm having a dinner party with friends, then I play something more relaxing.
+- **stimulating** *(adjectives)* — `[audio:20b]` For example, if I'm driving long distances in my car I prefer to play something stimulating to help keep me awake.
+- **visual** *(adjectives)* — `[audio:20a]` Later in the year, there will be a celebration of the visual arts.
+- **vivid** *(adjectives)*
