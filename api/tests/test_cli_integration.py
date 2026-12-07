@@ -39,7 +39,7 @@ async def test_import_all_counts(db_session):
     assert snap["books"] == 2
     assert snap["dictionary"] == 1940
     v, p = snap["vocab-merged"], snap["common-phrases"]
-    assert (v["sections"], v["items"], v["cards"]) == (25, 1974, 3948)
+    assert (v["sections"], v["items"], v["cards"]) == (25, 1974, 5922)  # 3 cards/item: term_def, cloze, sent_en_vi
     assert (p["sections"], p["items"], p["cards"]) == (43, 857, 1714)
 
     # Section.order is independent per book (no collision / renumbering).
