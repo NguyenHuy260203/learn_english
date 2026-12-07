@@ -31,6 +31,7 @@ services:
       SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY in .env (openssl rand -hex 32)}
       SESSION_HTTPS_ONLY: ${SESSION_HTTPS_ONLY:-true}
       TRUSTED_PROXY_HOSTS: ${TRUSTED_PROXY_HOSTS:-*}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-}
       SEED_ON_START: ${SEED_ON_START:-0}
       SEED_DIR: ${SEED_DIR:-/data}
     depends_on:

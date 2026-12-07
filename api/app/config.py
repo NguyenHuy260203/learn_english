@@ -19,6 +19,12 @@ class Settings(BaseSettings):
     AUTH_RATELIMIT_WINDOW_SEC: int = 60
     # Comma-separated peers whose X-Forwarded-For is trusted (or "*"). Empty disables.
     TRUSTED_PROXY_HOSTS: str = "127.0.0.1"
+    # Comma-separated origins allowed to call this API cross-origin (CORS).
+    # Empty (default) disables CORS: the SPA talks to the API same-origin via the
+    # nginx /api proxy. Set it (e.g. "https://example.com,https://www.example.com")
+    # whenever the page origin can differ from the API origin, otherwise browsers
+    # block cross-origin JSON calls after a failed preflight (OPTIONS -> 405).
+    CORS_ALLOWED_ORIGINS: str = ""
     NEW_PER_DAY: dict[str, int] = {"chill": 5, "standard": 10, "hardcore": 20}
     POINTS_PER_NEW_CARD: int = 10
     POINTS_DAILY_BONUS: int = 10

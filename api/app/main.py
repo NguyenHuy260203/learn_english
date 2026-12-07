@@ -1,6 +1,7 @@
 import logging
 
 from fastapi import APIRouter, FastAPI
+from starlette.middleware.cors import CORSMiddleware
 from starlette.middleware.sessions import SessionMiddleware
 from uvicorn.middleware.proxy_headers import ProxyHeadersMiddleware
 
@@ -16,6 +17,25 @@ from app.dictionary.lemma import warm_lemmatizer
 
 def create_app() -> FastAPI:
     app = FastAPI(title="IELTS Phrase Trainer")
+    # CORS (optional): the SPA normally calls the API same-origin through the web
+    # container's /api proxy, so no CORS is needed. But when the page origin can
+    # differ from the API origin (scheme/host mismatch, e.g. http page -> https
+    # API), the browser first sends a preflight OPTIONS; without this middleware
+    # FastAPI 405s it and the browser blocks the actual POST (register/login fail).
+    # Enabled only when CORS_ALLOWED_ORIGINS is set, so a same-origin deploy that
+    # omits the variable keeps the previous strict behaviour.
+    cors_origins = [
+        o.strip() for o in settings.CORS_ALLOWED_ORIGINS.split(",") if o.strip()
+    ]
+    if cors_origins:
+        app.add_middleware(
+            CORSMiddleware,
+            allow_origins=cors_origins,
+            allow_credentials=True,
+            allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+            allow_headers=["Content-Type"],
+        )
+
     # Sessions are stateless signed cookies (no server-side store): logout clears
     # only the caller's own cookie, and a captured cookie stays valid until
     # max_age expires. No server-side "log out everywhere" in v1.

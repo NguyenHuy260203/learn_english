@@ -104,5 +104,11 @@ Alembic's version table is part of the dump, so the api's migrate-on-start is a 
   only because api is unpublished and reachable solely through `web`. This is best-effort for v1: a
   determined client could spoof XFF through the proxy chain. Acceptable per spec section 10.
 - Do not add `ports:` to `api`/`db`/`backup`; doing so breaks the trust assumption above.
+- **CORS.** The SPA calls the API same-origin through the `web` proxy, so CORS is off by default
+  (`CORS_ALLOWED_ORIGINS` empty). If the site can also be reached from a different origin than the
+  API (e.g. the http variant of the hostname), browsers preflight cross-origin JSON calls and a
+  missing CORS setup makes the preflight fail (`OPTIONS ... 405`), so register/login break while
+  the API itself is healthy. Fix: set both scheme variants in `.env` and redeploy the api:
+  `CORS_ALLOWED_ORIGINS=https://<host>,http://<host>`.
 - Updating the app: `git pull && docker compose -f docker-compose.prod.yml up -d --build`
   (migrations run automatically).
