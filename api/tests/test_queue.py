@@ -42,6 +42,31 @@ async def _seed_book(db, order, n_items, track="collocation"):
     return book, sec, cards
 
 
+async def _seed_book_templates(db, n_items, templates):
+    """Book with n_items, each item getting one card per template in the list."""
+    book = Book(
+        id=uuid.uuid4(), slug=f"b-{uuid.uuid4()}", title="B", track="collocation",
+        grouping_label="Unit", importer="x", source_file="x", order=999,
+    )
+    sec = Section(id=uuid.uuid4(), book_id=book.id, order=1, label="Unit 1", title="U")
+    db.add_all([book, sec])
+    await db.flush()
+    cards = []
+    for i in range(n_items):
+        item = Item(
+            id=uuid.uuid4(), book_id=book.id, section_id=sec.id, order=i,
+            kind="word", term=f"{book.slug}-t{i}", payload={"definition_vi": f"d{i}"},
+        )
+        db.add(item)
+        await db.flush()
+        for j, tpl in enumerate(templates):
+            card = Card(id=uuid.uuid4(), item_id=item.id, template=tpl, order=j)
+            db.add(card)
+            cards.append(card)
+    await db.flush()
+    return book, sec, cards
+
+
 @pytest.mark.asyncio
 async def test_queue_requires_auth(client):
     r = await client.get("/api/review/queue")
@@ -231,3 +256,32 @@ async def test_queue_new_skipped_when_due_fills_limit(client, db_session):
     assert len(body["cards"]) == 2
     assert all(not c["is_new"] for c in body["cards"])
     assert body["due_count"] == 3
+
+
+@pytest.mark.asyncio
+async def test_queue_group_filter(client, db_session):
+    book, _, _ = await _seed_book_templates(db_session, 2, ["term_def", "sent_en_vi"])
+    await _register(client)
+    r = await client.get(f"/api/review/queue?book={book.slug}&group=sentence")
+    assert r.status_code == 200
+    cards = r.json()["cards"]
+    assert len(cards) == 2
+    assert all(c["template"] == "sent_en_vi" for c in cards)
+
+
+@pytest.mark.asyncio
+async def test_queue_no_group_returns_all_templates(client, db_session):
+    book, _, _ = await _seed_book_templates(
+        db_session, 1, ["term_def", "cloze", "sent_en_vi"]
+    )
+    await _register(client)
+    r = await client.get(f"/api/review/queue?book={book.slug}")
+    assert len(r.json()["cards"]) == 3
+
+
+@pytest.mark.asyncio
+async def test_queue_group_invalid_returns_422(client, db_session):
+    await _seed_book_templates(db_session, 1, ["term_def"])
+    await _register(client)
+    r = await client.get("/api/review/queue?group=bogus")
+    assert r.status_code == 422

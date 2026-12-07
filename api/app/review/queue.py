@@ -5,6 +5,7 @@ import sqlalchemy as sa
 from sqlalchemy.dialects import postgresql as pg
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.catalog.groups import CARD_GROUPS
 from app.models.book import Book, Section
 from app.models.item import Card, Item
 from app.models.review import Review
@@ -38,6 +39,7 @@ async def build_queue(
     *,
     book_slug: str | None = None,
     section_id: UUID | None = None,
+    group: str | None = None,
     limit: int | None = None,
 ) -> QueueOut:
     # new_remaining is the budget at queue-open (kept for display only — pace is
@@ -50,6 +52,8 @@ async def build_queue(
             stmt = stmt.where(Book.slug == book_slug)
         if section_id is not None:
             stmt = stmt.where(Section.id == section_id)
+        if group is not None:
+            stmt = stmt.where(Card.template.in_(CARD_GROUPS[group]))
         return stmt
 
     base = (
@@ -125,8 +129,33 @@ async def build_queue(
         )
         # New = cards with no Review row at all. A suspended card always has a
         # Review row, so it is naturally excluded here (never re-served as new).
-        new_pick = scoped(
-            sa.select(Card.id)
+        # SQL-side template→group mapping (group_of is Python-only, unusable on
+        # a column expression). Unknown templates share the "" partition.
+        group_partition = (
+            sa.literal(group) if group is not None
+            else sa.case(
+                *[
+                    (Card.template.in_(templates), sa.literal(name))
+                    for name, templates in CARD_GROUPS.items()
+                ],
+                else_=sa.literal(""),
+            )
+        )
+        # Sibling dedup, group-aware:
+        # - group filter set (or single-group item): one card per item, the
+        #   lowest Card.order wins (row_number == 1) — preserves the old rule;
+        # - multi-group item without a group filter: serve every template
+        #   (owner-approved: no-group returns all templates).
+        rn = sa.func.row_number().over(
+            partition_by=[Card.item_id, group_partition],
+            order_by=[Card.order, Card.id],
+        ).label("_rn")
+        # count(DISTINCT) OVER() is unsupported in PG; min != max over the item
+        # partition means the item's new cards span more than one group.
+        gmin = sa.func.min(group_partition).over(partition_by=Card.item_id).label("_gmin")
+        gmax = sa.func.max(group_partition).over(partition_by=Card.item_id).label("_gmax")
+        ranked = scoped(
+            sa.select(Card.id, rn, gmin, gmax)
             .join(Item, Card.item_id == Item.id)
             .join(Section, Item.section_id == Section.id)
             .join(Book, Section.book_id == Book.id)
@@ -136,8 +165,9 @@ async def build_queue(
                 ),
                 ~due_sibling,
             )
-            .ext(pg.distinct_on(Card.item_id))
-            .order_by(Card.item_id, Card.order, Card.id)
+        ).subquery()
+        new_pick = sa.select(ranked.c.id).where(
+            sa.or_(ranked.c._gmin != ranked.c._gmax, ranked.c._rn == 1)
         )
         new_stmt = (
             base.where(Card.id.in_(new_pick))

@@ -1,12 +1,13 @@
 from datetime import datetime, timezone
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from fsrs import State
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import get_current_user, get_db
+from app.catalog.groups import CARD_GROUPS
 from app.models.review import Review
 from app.review.budget import (
     daily_streak,
@@ -33,13 +34,16 @@ router = APIRouter(prefix="/review", tags=["review"])
 async def get_queue(
     book: str | None = None,
     section: UUID | None = None,
+    group: str | None = None,
     limit: int | None = Query(None, ge=0),
     user=Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> QueueOut:
+    if group is not None and group not in CARD_GROUPS:
+        raise HTTPException(status_code=422, detail="unknown group")
     return await build_queue(
         db, user, datetime.now(timezone.utc),
-        book_slug=book, section_id=section, limit=limit,
+        book_slug=book, section_id=section, group=group, limit=limit,
     )
 
 
