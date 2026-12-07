@@ -117,20 +117,13 @@ async def build_queue(
         # an item's new cards keep only the lowest Card.order. A suspended sibling
         # is not "due", so its item's other cards may surface as new.
         sib = sa.orm.aliased(Card)
-        due_sibling = (
-            sa.exists()
-            .where(sib.item_id == Card.item_id)
-            .where(
-                Review.card_id == sib.id,
-                Review.user_id == user.id,
-                Review.due <= now,
-                Review.suspended == False,
-            )
-        )
-        # New = cards with no Review row at all. A suspended card always has a
-        # Review row, so it is naturally excluded here (never re-served as new).
         # SQL-side template→group mapping (group_of is Python-only, unusable on
-        # a column expression). Unknown templates share the "" partition.
+        # a column expression). With a group filter, this is simply the filter's
+        # literal value. Without one, unknown templates share the "" partition:
+        # an item mixing known and unknown templates then behaves as if the
+        # unknown cards formed their own separate "group" — the row_number dedup
+        # below keeps one known-template card AND one unknown-template card per
+        # item, instead of the old rule dropping one of them arbitrarily.
         group_partition = (
             sa.literal(group) if group is not None
             else sa.case(
@@ -139,6 +132,29 @@ async def build_queue(
                     for name, templates in CARD_GROUPS.items()
                 ],
                 else_=sa.literal(""),
+            )
+        )
+        # Group-scoped sibling suppression: the due sibling's template is mapped
+        # to its group (same CASE as above, on the aliased sibling) and it only
+        # suppresses when that group equals the candidate card's group — the two
+        # study parts are independent, so a due term_def must NOT hide a
+        # sent_en_vi card from a ?group=sentence session (and vice versa).
+        sib_group = sa.case(
+            *[
+                (sib.template.in_(templates), sa.literal(name))
+                for name, templates in CARD_GROUPS.items()
+            ],
+            else_=sa.literal(""),
+        )
+        due_sibling = (
+            sa.exists()
+            .where(sib.item_id == Card.item_id)
+            .where(
+                Review.card_id == sib.id,
+                Review.user_id == user.id,
+                Review.due <= now,
+                Review.suspended == False,
+                sib_group == group_partition,
             )
         )
         # Sibling dedup, group-aware:
