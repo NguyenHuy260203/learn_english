@@ -132,6 +132,7 @@ export default function Profile() {
                 className="mt-3"
                 onClick={() => {
                   setConfirmText("");
+                  reset.reset();
                   setConfirmOpen(true);
                 }}
               >
@@ -163,6 +164,7 @@ export default function Profile() {
                     onClick={() => {
                       setConfirmOpen(false);
                       setConfirmText("");
+                      reset.reset();
                     }}
                   >
                     Huỷ
