@@ -78,6 +78,28 @@ test("grading the last card shows the done screen with a link home", async () =>
   expect(screen.getByRole("link", { name: /Về trang chủ/ })).toHaveAttribute("href", "/");
 });
 
+test("done screen offers undo to re-grade the last card of the session", async () => {
+  let bodies: unknown[] = [];
+  server.use(
+    me,
+    http.get("/api/review/queue", () => HttpResponse.json(queue([mk("c1", "alpha")]))),
+    http.post("/api/review/grade", async ({ request }) => {
+      bodies.push(await request.json());
+      return HttpResponse.json({ card_id: "c1", due: "2026-12-06T00:00:00Z", state: 2, reps: 1, lapses: 0, is_new_introduced: false });
+    }),
+  );
+  const user = userEvent.setup();
+  renderRoute("/review");
+  await gradeGood(user);
+  expect(await screen.findByText(/Đã ôn xong 1 thẻ/)).toBeInTheDocument();
+  // The last graded card is still re-gradable from the done screen.
+  await user.click(await screen.findByTestId("undo-card"));
+  expect(await screen.findByText("alpha")).toBeInTheDocument();
+  await gradeGood(user);
+  await waitFor(() => expect(bodies).toHaveLength(2));
+  expect((bodies[1] as { card_id: string }).card_id).toBe("c1");
+});
+
 test("empty queue shows the empty state with a link home", async () => {
   server.use(me, http.get("/api/review/queue", () => HttpResponse.json(queue([], 0))));
   renderRoute("/review");

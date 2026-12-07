@@ -186,17 +186,36 @@ export default function Review() {
     </p>
   );
 
-  if (!card)
+  if (!card) {
+    // Session done. The LAST graded card is still re-gradable here (undo) — without this,
+    // the final card of a session could never be corrected. A suspended last card keeps
+    // undo hidden (lastAction === "suspend"), same rule as mid-session.
+    const canUndo = index > 0 && lastAction === "grade";
     return (
       <div className="mx-auto max-w-2xl p-6">
         <Card className="flex animate-fade-up flex-col items-center gap-3 p-10 text-center">
           <DoneIcon />
           <p className="text-lg font-semibold text-slate-900">Đã ôn xong {data.cards.length} thẻ</p>
           {notice}
+          {canUndo && (
+            <Button
+              variant="secondary"
+              size="sm"
+              data-testid="undo-card"
+              aria-label="Quay lại thẻ trước để chấm lại"
+              onClick={() => {
+                setLastAction(null);
+                setIndex((i) => i - 1);
+              }}
+            >
+              Quay lại thẻ trước
+            </Button>
+          )}
           {HOME}
         </Card>
       </div>
     );
+  }
 
   return (
     <div className="mx-auto max-w-2xl space-y-4 p-6">
