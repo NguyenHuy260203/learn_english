@@ -18,6 +18,7 @@ export function SentEnViCard({
   const example = String(card.payload.example ?? "");
   const exampleVi = String(card.payload.example_vi ?? "");
   const exampleSource = String(card.payload.example_source ?? "");
+  const collocationVi = String(card.payload.definition_vi ?? "");
   const sources = Array.isArray(card.payload.sources) ? (card.payload.sources as unknown[]).map(String) : [];
 
   return (
@@ -37,9 +38,16 @@ export function SentEnViCard({
             </div>
           )}
           {card.term && (
-            <strong data-testid="collocation" className="text-base font-semibold text-slate-900">
-              <ClickableText text={card.term} />
-            </strong>
+            <div>
+              <strong data-testid="collocation" className="text-base font-semibold text-slate-900">
+                <ClickableText text={card.term} />
+              </strong>
+              {collocationVi && (
+                <div data-testid="collocation-vi" className="text-sm text-slate-600">
+                  {collocationVi}
+                </div>
+              )}
+            </div>
           )}
           {exampleSource && (
             <div data-testid="example-source" className="text-xs text-slate-500">

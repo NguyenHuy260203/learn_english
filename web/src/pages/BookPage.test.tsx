@@ -151,9 +151,9 @@ test("book with 2 groups renders one heading + unit list per group with own prog
   expect(colHeading).toBeInTheDocument();
   expect(senHeading).toBeInTheDocument();
 
-  // DOM order is pinned: collocation block must come before sentence block (GROUP_ORDER).
+  // DOM order is pinned: sentence block must come before collocation block (GROUP_ORDER).
   expect(
-    colHeading.compareDocumentPosition(senHeading) & Node.DOCUMENT_POSITION_FOLLOWING,
+    senHeading.compareDocumentPosition(colHeading) & Node.DOCUMENT_POSITION_FOLLOWING,
   ).toBeTruthy();
 
   // No single combined "Chọn Unit" list when split into groups.

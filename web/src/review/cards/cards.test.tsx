@@ -24,6 +24,7 @@ const sentEnVi: QueueCard = {
     example_vi: "Có mối liên hệ chặt chẽ giữa X và Y.",
     example_source: "google:cambridge",
     sources: ["pdf_note"],
+    definition_vi: "mối quan hệ mật thiết",
   },
 };
 
@@ -238,11 +239,14 @@ describe("cards", () => {
     expect(answer).toHaveTextContent("Có mối liên hệ chặt chẽ giữa X và Y.");
     // Vietnamese meaning: plain text, no lookup buttons.
     expect(within(answer).queryByRole("button", { name: "liên" })).toBeNull();
-    // Collocation term: bold + interactive (clickable words).
+    // Collocation term: bold + interactive (clickable words), VI meaning right below (plain text).
     const collocation = screen.getByTestId("collocation");
     expect(collocation.tagName).toBe("STRONG");
     expect(collocation).toHaveTextContent("a close relationship");
     expect(within(collocation).getByRole("button", { name: "close" })).toBeInTheDocument();
+    const collocationVi = screen.getByTestId("collocation-vi");
+    expect(collocationVi).toHaveTextContent("mối quan hệ mật thiết");
+    expect(within(collocationVi).queryByRole("button", { name: "mối" })).toBeNull();
     expect(screen.getByTestId("example-source")).toHaveTextContent("google:cambridge");
     expect(screen.getByTestId("sources")).toHaveTextContent("pdf_note");
     expect(gradeBar()).not.toBeNull();
@@ -257,5 +261,13 @@ describe("cards", () => {
     expect(screen.getByTestId("front")).toBeInTheDocument();
     expect(screen.getByTestId("collocation")).toHaveTextContent("a close relationship");
     expect(screen.queryByText("Có mối liên hệ chặt chẽ giữa X và Y.")).toBeNull();
+  });
+
+  it("SentEnViCard: missing definition_vi -> collocation renders without VI-meaning line", async () => {
+    const card: QueueCard = { ...sentEnVi, payload: { ...sentEnVi.payload, definition_vi: "" } };
+    renderWithProviders(<CardView card={card} onGrade={vi.fn()} />);
+    await userEvent.click(screen.getByRole("button", { name: "Hiện đáp án" }));
+    expect(screen.getByTestId("collocation")).toHaveTextContent("a close relationship");
+    expect(screen.queryByTestId("collocation-vi")).toBeNull();
   });
 });

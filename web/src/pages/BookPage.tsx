@@ -10,7 +10,7 @@ const linkClasses =
   "font-medium text-primary-700 underline decoration-primary-300 underline-offset-2 transition-colors duration-200 hover:text-primary-800";
 
 /** Study-part groups, in fixed display order. */
-const GROUP_ORDER = ["collocation", "sentence"] as const;
+const GROUP_ORDER = ["sentence", "collocation"] as const;
 
 const GROUP_HEADING: Record<string, string> = {
   collocation: "Học theo collocation",
