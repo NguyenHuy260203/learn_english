@@ -4,6 +4,7 @@ import { useCatalog, useGoalCurrent, useSetGoal } from "../api/hooks";
 import { ApiError } from "../api/client";
 import type { BookNode, GoalInput, SectionNode } from "../api/types";
 import CardsetPicker from "../components/CardsetPicker";
+import { sectionDisplayName } from "../components/sectionName";
 import { Button } from "../components/ui/Button";
 import { Input } from "../components/ui/Input";
 
@@ -177,7 +178,7 @@ export default function GoalCreate() {
                 <option value="">— chọn phần —</option>
                 {sections.map(({ book, section }) => (
                   <option key={section.id} value={section.id}>
-                    {book.title} · {section.label} — {section.title}
+                    {book.title} · {sectionDisplayName(section)}
                   </option>
                 ))}
               </select>

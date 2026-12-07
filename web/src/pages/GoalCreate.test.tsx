@@ -191,3 +191,20 @@ test("a 409 from POST shows the already-completed notice without crashing", asyn
   await userEvent.click(screen.getByRole("button", { name: "Đặt mục tiêu" }));
   expect(await screen.findByText(/đã hoàn thành/)).toBeInTheDocument();
 });
+
+test("a section with empty title shows no dangling em-dash in the option", async () => {
+  const noTitle: CatalogOut = structuredClone(catalog);
+  noTitle.tracks[0].books[0].sections[0].title = "";
+  server.use(
+    me,
+    http.get("/api/catalog", () => HttpResponse.json(noTitle)),
+    http.get("/api/goals/current", () => HttpResponse.json(goalState())),
+  );
+  renderRoute("/goal");
+  await screen.findByLabelText("Theo phần");
+  await userEvent.click(screen.getByLabelText("Theo phần"));
+  const select = screen.getByLabelText("Chọn phần") as HTMLSelectElement;
+  const option = select.querySelector<HTMLOptionElement>('option[value="sec-1"]');
+  expect(option?.textContent).toBe("IELTS Vocabulary · Unit 1");
+  expect(option?.textContent).not.toMatch(/—\s*$/);
+});
