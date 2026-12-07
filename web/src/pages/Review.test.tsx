@@ -220,3 +220,54 @@ test("keyboard 1-4 still grades while the suspend row is rendered", async () => 
   await user.keyboard("4");
   expect(await screen.findByText("beta")).toBeInTheDocument();
 });
+
+test("undo returns to the previous card and re-grades it", async () => {
+  const gradeBodies: unknown[] = [];
+  server.use(
+    me,
+    http.get("/api/review/queue", () => HttpResponse.json(two)),
+    http.post("/api/review/grade", async ({ request }) => {
+      gradeBodies.push(await request.json());
+      return HttpResponse.json({ card_id: "c1", due: "2026-12-06T00:00:00Z", state: 2, reps: 1, lapses: 0, is_new_introduced: false });
+    }),
+  );
+  const user = userEvent.setup();
+  renderRoute("/review");
+  // Grade card 1 (alpha) as Good → card 2 (beta) shows with the undo button.
+  await gradeGood(user);
+  expect(await screen.findByText("beta")).toBeInTheDocument();
+  const undo = await screen.findByTestId("undo-card");
+  expect(undo).toHaveAccessibleName(/Quay lại thẻ trước/);
+  // Click undo → card 1 (alpha) front shows again.
+  await user.click(undo);
+  expect(await screen.findByText("alpha")).toBeInTheDocument();
+  expect(screen.getByText("1/2")).toBeInTheDocument();
+  // Re-grade card 1 as Easy → the grade endpoint receives rating 4 for c1.
+  await user.click(await screen.findByRole("button", { name: "Hiện đáp án" }));
+  await user.click(await screen.findByRole("button", { name: /Easy/ }));
+  await waitFor(() =>
+    expect(gradeBodies).toEqual(
+      expect.arrayContaining([expect.objectContaining({ card_id: "c1", rating: 4 })]),
+    ),
+  );
+  // Double-grade tradeoff: c1 was graded twice (Good then Easy) in this session.
+  expect(gradeBodies).toHaveLength(2);
+});
+
+test("undo is hidden when the previous card was suspended", async () => {
+  server.use(
+    me,
+    http.get("/api/review/queue", () => HttpResponse.json(two)),
+    http.post("/api/review/suspend", () => HttpResponse.json({ ok: true })),
+    http.post("/api/review/grade", () =>
+      HttpResponse.json({ card_id: "c1", due: "2026-12-06T00:00:00Z", state: 2, reps: 1, lapses: 0, is_new_introduced: false }),
+    ),
+  );
+  const user = userEvent.setup();
+  renderRoute("/review");
+  await user.click(await screen.findByText("alpha"));
+  await user.click(await screen.findByRole("button", { name: "Hiện đáp án" }));
+  await user.click(await screen.findByTestId("know-card"));
+  expect(await screen.findByText("beta")).toBeInTheDocument();
+  expect(screen.queryByTestId("undo-card")).not.toBeInTheDocument();
+});
