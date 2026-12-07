@@ -38,9 +38,20 @@ def test_last_part_size(book):
     assert len(book.sections[-1].items) == 17
 
 
+def test_section_title_not_duplicate_label(book):
+    sec = book.sections[0]
+    assert sec.label == "Part 1"
+    assert sec.title == ""  # BookPage joins label — title; empty title avoids "Part 1 — Part 1"
+
+
+def test_no_section_title_duplicates_label(book):
+    for s in book.sections:
+        assert s.title == ""
+
+
 def test_part_labels_and_order(book):
     assert [s.order for s in book.sections] == list(range(1, 44))
-    assert book.sections[0].label == "Part 1" and book.sections[0].title == "Part 1"
+    assert book.sections[0].label == "Part 1"
     assert book.sections[-1].label == "Part 43"
 
 
