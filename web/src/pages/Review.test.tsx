@@ -204,6 +204,29 @@ test("a failed suspend keeps the card and shows a non-blocking notice", async ()
   expect(await screen.findByText(/Chưa suspend được thẻ/)).toBeInTheDocument();
 });
 
+test("a previously graded card keeps its undo button after a failed suspend", async () => {
+  server.use(
+    me,
+    http.get("/api/review/queue", () => HttpResponse.json(two)),
+    http.post("/api/review/grade", () =>
+      HttpResponse.json({ card_id: "c1", due: "2026-12-06T00:00:00Z", state: 2, reps: 1, lapses: 0, is_new_introduced: false }),
+    ),
+    http.post("/api/review/suspend", () => HttpResponse.json({ detail: "boom" }, { status: 500 })),
+  );
+  const user = userEvent.setup();
+  renderRoute("/review");
+  // Grade alpha Good → beta shows with the undo button.
+  await gradeGood(user);
+  expect(await screen.findByText("beta")).toBeInTheDocument();
+  expect(screen.getByTestId("undo-card")).toBeInTheDocument();
+  // Suspend beta but the request FAILS → beta stays AND the undo for alpha survives.
+  await user.click(await screen.findByRole("button", { name: "Hiện đáp án" }));
+  await user.click(await screen.findByTestId("know-card"));
+  expect(await screen.findByText(/Chưa suspend được thẻ/)).toBeInTheDocument();
+  expect(screen.getByText("beta")).toBeInTheDocument();
+  expect(screen.getByTestId("undo-card")).toBeInTheDocument();
+});
+
 test("keyboard 1-4 still grades while the suspend row is rendered", async () => {
   server.use(
     me,

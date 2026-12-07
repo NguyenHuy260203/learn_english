@@ -117,8 +117,15 @@ export default function Review() {
   const onSuspend = useCallback(() => {
     if (!cardId) return;
     setSuspendFailed(false);
-    setLastAction("suspend"); // undo stays hidden: a suspended card must not be re-shown
-    suspend({ card_id: cardId }, { onError: () => setSuspendFailed(true), onSuccess: () => setIndex((i) => i + 1) });
+    suspend({ card_id: cardId }, {
+      onError: () => setSuspendFailed(true),
+      // Only mark the action done AFTER success: a failed suspend keeps the card (no
+      // advance) and must not hide the undo button for the previous graded card.
+      onSuccess: () => {
+        setLastAction("suspend"); // undo stays hidden: a suspended card must not be re-shown
+        setIndex((i) => i + 1);
+      },
+    });
   }, [cardId, suspend]);
 
   if (isPending)
