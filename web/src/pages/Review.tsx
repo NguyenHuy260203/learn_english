@@ -81,6 +81,9 @@ export default function Review() {
   const grade = useGrade().mutate;
   const suspend = useSuspend().mutate;
   const [index, setIndex] = useState(0);
+  // Undo support: remember what the last completed action was so the undo button only
+  // offers going back after a GRADE (a suspended card must not be re-shown).
+  const [lastAction, setLastAction] = useState<"grade" | "suspend" | null>(null);
   const [saveFailed, setSaveFailed] = useState(false);
   const [suspendFailed, setSuspendFailed] = useState(false);
 
@@ -92,10 +95,17 @@ export default function Review() {
 
   const card = cards?.[index];
   const cardId = card?.card_id;
+  // TRADEOFF (double-grade, accepted for v1): undo only moves the user back to the previous
+  // card; when they pick an option again, the FE POSTs /api/review/grade a SECOND time for
+  // that card. FSRS receives 2 grades in quick succession — the last rating wins the final
+  // schedule, which matches the goal "update the study time of the old card". Accepted costs:
+  // reps +1 and 2 ReviewLog rows; NO server-side undo endpoint (avoids the complexity of
+  // reverting score/goal when the first grade awards a new card).
   const onGrade = useCallback(
     (rating: Rating) => {
       if (!cardId) return;
       grade({ card_id: cardId, rating }, { onError: () => setSaveFailed(true) });
+      setLastAction("grade");
       setIndex((i) => i + 1); // optimistic: never awaits, never rolled back
     },
     [cardId, grade],
@@ -107,7 +117,15 @@ export default function Review() {
   const onSuspend = useCallback(() => {
     if (!cardId) return;
     setSuspendFailed(false);
-    suspend({ card_id: cardId }, { onError: () => setSuspendFailed(true), onSuccess: () => setIndex((i) => i + 1) });
+    suspend({ card_id: cardId }, {
+      onError: () => setSuspendFailed(true),
+      // Only mark the action done AFTER success: a failed suspend keeps the card (no
+      // advance) and must not hide the undo button for the previous graded card.
+      onSuccess: () => {
+        setLastAction("suspend"); // undo stays hidden: a suspended card must not be re-shown
+        setIndex((i) => i + 1);
+      },
+    });
   }, [cardId, suspend]);
 
   if (isPending)
@@ -168,17 +186,36 @@ export default function Review() {
     </p>
   );
 
-  if (!card)
+  if (!card) {
+    // Session done. The LAST graded card is still re-gradable here (undo) — without this,
+    // the final card of a session could never be corrected. A suspended last card keeps
+    // undo hidden (lastAction === "suspend"), same rule as mid-session.
+    const canUndo = index > 0 && lastAction === "grade";
     return (
       <div className="mx-auto max-w-2xl p-6">
         <Card className="flex animate-fade-up flex-col items-center gap-3 p-10 text-center">
           <DoneIcon />
           <p className="text-lg font-semibold text-slate-900">Đã ôn xong {data.cards.length} thẻ</p>
           {notice}
+          {canUndo && (
+            <Button
+              variant="secondary"
+              size="sm"
+              data-testid="undo-card"
+              aria-label="Quay lại thẻ trước để chấm lại"
+              onClick={() => {
+                setLastAction(null);
+                setIndex((i) => i - 1);
+              }}
+            >
+              Quay lại thẻ trước
+            </Button>
+          )}
           {HOME}
         </Card>
       </div>
     );
+  }
 
   return (
     <div className="mx-auto max-w-2xl space-y-4 p-6">
@@ -188,6 +225,20 @@ export default function Review() {
         </span>
         <div className="flex items-center gap-3">
           <Badge tone="gray">Đến hạn: {data.due_count}</Badge>
+          {index > 0 && lastAction === "grade" && (
+            <Button
+              variant="ghost"
+              size="sm"
+              data-testid="undo-card"
+              aria-label="Quay lại thẻ trước để chấm lại"
+              onClick={() => {
+                setLastAction(null);
+                setIndex((i) => i - 1);
+              }}
+            >
+              Quay lại thẻ trước
+            </Button>
+          )}
           <Button
             variant="ghost"
             size="sm"

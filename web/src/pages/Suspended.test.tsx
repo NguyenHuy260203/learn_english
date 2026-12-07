@@ -107,7 +107,30 @@ test("Home links to /suspended", async () => {
         streak_days: 0,
       }),
     ),
-    http.get("/api/catalog", () => HttpResponse.json({ tracks: [] })),
+    http.get("/api/catalog", () =>
+      HttpResponse.json({
+        tracks: [
+          {
+            track: "collocation",
+            books: [
+              {
+                id: "b1",
+                slug: "ielts-vocab",
+                title: "IELTS Vocabulary",
+                track: "collocation",
+                grouping_label: "Unit",
+                order: 1,
+                due_count: 0,
+                new_count: 0,
+                total_cards: 0,
+                done_cards: 0,
+                sections: [],
+              },
+            ],
+          },
+        ],
+      }),
+    ),
     http.get("/api/goals/current", () =>
       HttpResponse.json({
         week_start: "2026-12-01",

@@ -78,6 +78,28 @@ test("grading the last card shows the done screen with a link home", async () =>
   expect(screen.getByRole("link", { name: /Về trang chủ/ })).toHaveAttribute("href", "/");
 });
 
+test("done screen offers undo to re-grade the last card of the session", async () => {
+  let bodies: unknown[] = [];
+  server.use(
+    me,
+    http.get("/api/review/queue", () => HttpResponse.json(queue([mk("c1", "alpha")]))),
+    http.post("/api/review/grade", async ({ request }) => {
+      bodies.push(await request.json());
+      return HttpResponse.json({ card_id: "c1", due: "2026-12-06T00:00:00Z", state: 2, reps: 1, lapses: 0, is_new_introduced: false });
+    }),
+  );
+  const user = userEvent.setup();
+  renderRoute("/review");
+  await gradeGood(user);
+  expect(await screen.findByText(/Đã ôn xong 1 thẻ/)).toBeInTheDocument();
+  // The last graded card is still re-gradable from the done screen.
+  await user.click(await screen.findByTestId("undo-card"));
+  expect(await screen.findByText("alpha")).toBeInTheDocument();
+  await gradeGood(user);
+  await waitFor(() => expect(bodies).toHaveLength(2));
+  expect((bodies[1] as { card_id: string }).card_id).toBe("c1");
+});
+
 test("empty queue shows the empty state with a link home", async () => {
   server.use(me, http.get("/api/review/queue", () => HttpResponse.json(queue([], 0))));
   renderRoute("/review");
@@ -204,6 +226,29 @@ test("a failed suspend keeps the card and shows a non-blocking notice", async ()
   expect(await screen.findByText(/Chưa suspend được thẻ/)).toBeInTheDocument();
 });
 
+test("a previously graded card keeps its undo button after a failed suspend", async () => {
+  server.use(
+    me,
+    http.get("/api/review/queue", () => HttpResponse.json(two)),
+    http.post("/api/review/grade", () =>
+      HttpResponse.json({ card_id: "c1", due: "2026-12-06T00:00:00Z", state: 2, reps: 1, lapses: 0, is_new_introduced: false }),
+    ),
+    http.post("/api/review/suspend", () => HttpResponse.json({ detail: "boom" }, { status: 500 })),
+  );
+  const user = userEvent.setup();
+  renderRoute("/review");
+  // Grade alpha Good → beta shows with the undo button.
+  await gradeGood(user);
+  expect(await screen.findByText("beta")).toBeInTheDocument();
+  expect(screen.getByTestId("undo-card")).toBeInTheDocument();
+  // Suspend beta but the request FAILS → beta stays AND the undo for alpha survives.
+  await user.click(await screen.findByRole("button", { name: "Hiện đáp án" }));
+  await user.click(await screen.findByTestId("know-card"));
+  expect(await screen.findByText(/Chưa suspend được thẻ/)).toBeInTheDocument();
+  expect(screen.getByText("beta")).toBeInTheDocument();
+  expect(screen.getByTestId("undo-card")).toBeInTheDocument();
+});
+
 test("keyboard 1-4 still grades while the suspend row is rendered", async () => {
   server.use(
     me,
@@ -219,4 +264,55 @@ test("keyboard 1-4 still grades while the suspend row is rendered", async () => 
   expect(screen.getByTestId("know-card")).toBeInTheDocument(); // new buttons present
   await user.keyboard("4");
   expect(await screen.findByText("beta")).toBeInTheDocument();
+});
+
+test("undo returns to the previous card and re-grades it", async () => {
+  const gradeBodies: unknown[] = [];
+  server.use(
+    me,
+    http.get("/api/review/queue", () => HttpResponse.json(two)),
+    http.post("/api/review/grade", async ({ request }) => {
+      gradeBodies.push(await request.json());
+      return HttpResponse.json({ card_id: "c1", due: "2026-12-06T00:00:00Z", state: 2, reps: 1, lapses: 0, is_new_introduced: false });
+    }),
+  );
+  const user = userEvent.setup();
+  renderRoute("/review");
+  // Grade card 1 (alpha) as Good → card 2 (beta) shows with the undo button.
+  await gradeGood(user);
+  expect(await screen.findByText("beta")).toBeInTheDocument();
+  const undo = await screen.findByTestId("undo-card");
+  expect(undo).toHaveAccessibleName(/Quay lại thẻ trước/);
+  // Click undo → card 1 (alpha) front shows again.
+  await user.click(undo);
+  expect(await screen.findByText("alpha")).toBeInTheDocument();
+  expect(screen.getByText("1/2")).toBeInTheDocument();
+  // Re-grade card 1 as Easy → the grade endpoint receives rating 4 for c1.
+  await user.click(await screen.findByRole("button", { name: "Hiện đáp án" }));
+  await user.click(await screen.findByRole("button", { name: /Easy/ }));
+  await waitFor(() =>
+    expect(gradeBodies).toEqual(
+      expect.arrayContaining([expect.objectContaining({ card_id: "c1", rating: 4 })]),
+    ),
+  );
+  // Double-grade tradeoff: c1 was graded twice (Good then Easy) in this session.
+  expect(gradeBodies).toHaveLength(2);
+});
+
+test("undo is hidden when the previous card was suspended", async () => {
+  server.use(
+    me,
+    http.get("/api/review/queue", () => HttpResponse.json(two)),
+    http.post("/api/review/suspend", () => HttpResponse.json({ ok: true })),
+    http.post("/api/review/grade", () =>
+      HttpResponse.json({ card_id: "c1", due: "2026-12-06T00:00:00Z", state: 2, reps: 1, lapses: 0, is_new_introduced: false }),
+    ),
+  );
+  const user = userEvent.setup();
+  renderRoute("/review");
+  await user.click(await screen.findByText("alpha"));
+  await user.click(await screen.findByRole("button", { name: "Hiện đáp án" }));
+  await user.click(await screen.findByTestId("know-card"));
+  expect(await screen.findByText("beta")).toBeInTheDocument();
+  expect(screen.queryByTestId("undo-card")).not.toBeInTheDocument();
 });

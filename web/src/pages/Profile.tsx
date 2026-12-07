@@ -1,6 +1,9 @@
-import { Link } from "react-router-dom";
-import { useGoalCurrent, useMe, usePaceMutation } from "../api/hooks";
+import { useEffect, useRef, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useGoalCurrent, useMe, usePaceMutation, useResetProgress } from "../api/hooks";
+import { Button } from "../components/ui/Button";
 import { Card } from "../components/ui/Card";
+import { Input } from "../components/ui/Input";
 
 const PACES = [
   { id: "chill", title: "Chill", desc: "Nhẹ nhàng, đều đặn mỗi ngày", hint: "≈ 5 thẻ mới/ngày" },
@@ -15,6 +18,24 @@ export default function Profile() {
   const me = useMe();
   const pace = usePaceMutation();
   const goalCurrent = useGoalCurrent();
+  const reset = useResetProgress();
+  const navigate = useNavigate();
+
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [confirmText, setConfirmText] = useState("");
+  const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (resetTimer.current !== null) clearTimeout(resetTimer.current);
+    };
+  }, []);
+
+  const onResetSuccess = () => {
+    // Navigate back home once the success message has been readable for a beat;
+    // the hook already cleared the query cache so Home refetches counts = 0.
+    resetTimer.current = setTimeout(() => navigate("/"), 1500);
+  };
 
   if (me.isPending) return <p className="p-6 text-slate-500">Đang tải…</p>;
   if (me.isError || !me.data) {
@@ -96,6 +117,72 @@ export default function Profile() {
               </div>
             </Card>
           )}
+        </section>
+
+        <section aria-label="Vùng nguy hiểm" className="mt-6">
+          <h2 className="mb-2 font-semibold text-slate-900">Vùng nguy hiểm</h2>
+          <Card className="border-red-200 p-4">
+            <p className="text-sm text-slate-600">
+              Xoá toàn bộ lịch sử học (mọi thẻ, mọi sách): điểm, chuỗi, thẻ đã biết.
+              Không thể hoàn tác.
+            </p>
+            {!confirmOpen ? (
+              <Button
+                variant="danger"
+                className="mt-3"
+                onClick={() => {
+                  setConfirmText("");
+                  reset.reset();
+                  setConfirmOpen(true);
+                }}
+              >
+                Đặt lại tiến độ học
+              </Button>
+            ) : (
+              <div data-testid="reset-confirm-panel" className="mt-3">
+                <Input
+                  aria-label="Gõ Confirm để xác nhận"
+                  placeholder="Gõ Confirm để xác nhận"
+                  value={confirmText}
+                  onChange={(e) => setConfirmText(e.target.value)}
+                  disabled={reset.isPending}
+                />
+                <p className="mt-2 text-xs font-medium text-red-700">
+                  Thao tác này xoá vĩnh viễn toàn bộ tiến độ học và không thể hoàn tác.
+                </p>
+                <div className="mt-3 flex gap-2">
+                  <Button
+                    variant="danger"
+                    disabled={confirmText !== "Confirm" || reset.isPending}
+                    onClick={() => reset.mutate(undefined, { onSuccess: onResetSuccess })}
+                  >
+                    {reset.isPending ? "Đang xoá…" : "Xoá toàn bộ lịch sử học"}
+                  </Button>
+                  <Button
+                    variant="secondary"
+                    disabled={reset.isPending}
+                    onClick={() => {
+                      setConfirmOpen(false);
+                      setConfirmText("");
+                      reset.reset();
+                    }}
+                  >
+                    Huỷ
+                  </Button>
+                </div>
+                {reset.isSuccess && (
+                  <p className="mt-2 text-sm font-medium text-emerald-700">
+                    Đã đặt lại tiến độ học. Đang về trang chủ…
+                  </p>
+                )}
+                {reset.isError && (
+                  <p role="alert" className="mt-2 text-sm text-red-600">
+                    Không reset được, vui lòng thử lại.
+                  </p>
+                )}
+              </div>
+            )}
+          </Card>
         </section>
       </div>
     </main>

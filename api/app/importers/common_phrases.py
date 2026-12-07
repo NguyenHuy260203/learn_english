@@ -39,7 +39,7 @@ class CommonPhrasesImporter:
                 for i, obj in enumerate(chunk)
             ]
             sections.append(
-                ParsedSection(order=part, label=f"Part {part}", title=f"Part {part}", items=items)
+                ParsedSection(order=part, label=f"Part {part}", title="", items=items)
             )
 
         return ParsedBook(

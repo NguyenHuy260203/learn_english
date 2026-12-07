@@ -3,6 +3,7 @@ import { useCatalog, useSectionItems } from "../api/hooks";
 import type { BookNode, SectionItemsOut, SectionNode } from "../api/types";
 import { Button } from "./ui/Button";
 import { Badge } from "./ui/Badge";
+import { sectionDisplayName } from "./sectionName";
 
 interface Props {
   /** Reports the selected card ids and how many of them are new (`is_new`). */
@@ -74,7 +75,7 @@ export default function CardsetPicker({ onChange }: Props) {
           <option value="">— chọn phần —</option>
           {sections.map(({ book, section }) => (
             <option key={section.id} value={section.id}>
-              {book.title} · {section.label} — {section.title}
+              {book.title} · {sectionDisplayName(section)}
             </option>
           ))}
         </select>

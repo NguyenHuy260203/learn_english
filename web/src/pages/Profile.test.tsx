@@ -66,3 +66,42 @@ test("a goal-current error shows a message, not a white screen", async () => {
   renderRoute("/profile");
   expect(await screen.findByText(/Không tải được thống kê/)).toBeInTheDocument();
 });
+
+test("reset progress: confirm typing gates the action", async () => {
+  let resetCalled = 0;
+  server.use(
+    meHandler("standard"),
+    goalHandler(),
+    http.post("/api/me/reset-progress", () => {
+      resetCalled += 1;
+      return HttpResponse.json({ ok: true, reviews_deleted: 2, logs_deleted: 2, points_removed: 10 });
+    }),
+  );
+  renderRoute("/profile");
+  await userEvent.click(await screen.findByRole("button", { name: "Đặt lại tiến độ học" }));
+  expect(screen.getByTestId("reset-confirm-panel")).toBeInTheDocument();
+  const btn = screen.getByRole("button", { name: "Xoá toàn bộ lịch sử học" });
+  expect(btn).toBeDisabled(); // empty input
+  await userEvent.type(screen.getByLabelText(/Gõ Confirm để xác nhận/), "confirm");
+  expect(btn).toBeDisabled(); // wrong case
+  await userEvent.clear(screen.getByLabelText(/Gõ Confirm để xác nhận/));
+  await userEvent.type(screen.getByLabelText(/Gõ Confirm để xác nhận/), "Confirm");
+  expect(btn).toBeEnabled();
+  await userEvent.click(btn);
+  expect(await screen.findByText(/Đã đặt lại/)).toBeInTheDocument();
+  expect(resetCalled).toBe(1);
+});
+
+test("reset progress: server error shows an alert", async () => {
+  server.use(
+    meHandler("standard"),
+    goalHandler(),
+    http.post("/api/me/reset-progress", () => HttpResponse.json({ detail: "boom" }, { status: 500 })),
+  );
+  renderRoute("/profile");
+  await userEvent.click(await screen.findByRole("button", { name: "Đặt lại tiến độ học" }));
+  const btn = screen.getByRole("button", { name: "Xoá toàn bộ lịch sử học" });
+  await userEvent.type(screen.getByLabelText(/Gõ Confirm để xác nhận/), "Confirm");
+  await userEvent.click(btn);
+  expect(await screen.findByText(/Không reset được/)).toBeInTheDocument();
+});

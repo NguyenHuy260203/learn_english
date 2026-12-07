@@ -114,6 +114,16 @@ test("renders book cards with cover, progress and links to /book/:slug", async (
   );
 });
 
+test("renders exactly one 'Thẻ đã biết' link", async () => {
+  server.use(me, ...homeHandlers({ catalog }));
+  renderRoute("/");
+  // Wait for BookCards to finish loading before counting, otherwise the
+  // assertion races against the catalog fetch.
+  await screen.findByRole("link", { name: /IELTS Vocabulary/ });
+  const links = await screen.findAllByRole("link", { name: /Thẻ đã biết/ });
+  expect(links).toHaveLength(1);
+});
+
 test("empty catalog shows empty state", async () => {
   server.use(me, ...homeHandlers({ catalog: { tracks: [] } }));
   renderRoute("/");

@@ -106,3 +106,19 @@ test("a section with no cards shows an empty message and reports ([],0)", async 
   expect(await screen.findByText(/Phần này chưa có thẻ/)).toBeInTheDocument();
   expect(onChange).toHaveBeenLastCalledWith([], 0);
 });
+
+test("a section with empty title shows no dangling em-dash in the option", async () => {
+  const noTitle: CatalogOut = structuredClone(catalog);
+  noTitle.tracks[0].books[0].sections[1].title = "";
+  server.use(
+    http.get("/api/catalog", () => HttpResponse.json(noTitle)),
+    http.get("/api/catalog/sections/:id/items", ({ params }) =>
+      HttpResponse.json(params.id === "sec-1" ? sec1Items : { section_id: params.id, items: [] }),
+    ),
+  );
+  renderWithProviders(<CardsetPicker onChange={vi.fn()} />);
+  const select = await screen.findByLabelText("Chọn phần") as HTMLSelectElement;
+  const option = select.querySelector<HTMLOptionElement>('option[value="sec-empty"]');
+  expect(option?.textContent).toBe("IELTS Vocabulary · Unit 2");
+  expect(option?.textContent).not.toMatch(/—\s*$/);
+});
