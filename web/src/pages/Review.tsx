@@ -71,13 +71,14 @@ export default function Review() {
   const [params] = useSearchParams();
   const book = params.get("book") ?? undefined;
   const section = params.get("section") ?? undefined;
+  const group = params.get("group") ?? undefined;
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   // Resume: drop any cached queue BEFORE useQueue subscribes (staleTime is Infinity), so a
   // second visit never renders a stale, already-graded card; it shows loading until the
   // fresh fetch lands. Lazy initializer = runs once, before the first render commits.
   useState(() => queryClient.removeQueries({ queryKey: ["queue"] }));
-  const { data, isPending, isError, refetch } = useQueue({ book, section });
+  const { data, isPending, isError, refetch } = useQueue({ book, section, group });
   const grade = useGrade().mutate;
   const suspend = useSuspend().mutate;
   const [index, setIndex] = useState(0);
