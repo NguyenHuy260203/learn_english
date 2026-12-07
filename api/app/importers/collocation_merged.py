@@ -33,8 +33,9 @@ class CollocationMergedImporter:
                         "definition_vi": it["definition_vi"],
                         "notes": notes,
                         "cloze_match": it["term"].lower() in it["example"].lower(),
+                        "example_vi": it["example_vi"],
                     },
-                    cards=[ParsedCard("term_def", 0), ParsedCard("cloze", 1)],
+                    cards=[ParsedCard("term_def", 0), ParsedCard("cloze", 1), ParsedCard("sent_en_vi", 2)],
                 )
                 for i, it in enumerate(unit["items"])
             ]

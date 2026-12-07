@@ -1,4 +1,4 @@
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { server } from "../test/server";
@@ -121,4 +121,109 @@ test("clicking a unit navigates to its review page", async () => {
   expect(router.state.location.pathname + router.state.location.search).toBe(
     "/review?book=ielts-vocab&section=sec-2",
   );
+});
+
+// --- Task 7: two study parts with per-group progress ---
+
+/** Book with sections whose groups have both collocation + sentence cards. */
+const twoGroupCatalog: CatalogOut = structuredClone(catalog);
+for (const s of twoGroupCatalog.tracks[0].books[0].sections) {
+  s.groups =
+    s.id === "sec-1"
+      ? {
+          collocation: { total_cards: 20, done_cards: 5, due_count: 2, new_count: 15 },
+          sentence: { total_cards: 20, done_cards: 0, due_count: 0, new_count: 20 },
+        }
+      : s.id === "sec-2"
+        ? {
+            collocation: { total_cards: 30, done_cards: 10, due_count: 1, new_count: 20 },
+            sentence: { total_cards: 30, done_cards: 30, due_count: 0, new_count: 0 },
+          }
+        : { collocation: { total_cards: 0, done_cards: 0, due_count: 0, new_count: 0 } };
+}
+
+test("book with 2 groups renders one heading + unit list per group with own progress", async () => {
+  server.use(me, catalogHandler(twoGroupCatalog));
+  renderRoute("/book/ielts-vocab");
+
+  const colHeading = await screen.findByRole("heading", { name: "Học theo collocation" });
+  const senHeading = await screen.findByRole("heading", { name: "Học theo câu" });
+  expect(colHeading).toBeInTheDocument();
+  expect(senHeading).toBeInTheDocument();
+
+  // DOM order is pinned: collocation block must come before sentence block (GROUP_ORDER).
+  expect(
+    colHeading.compareDocumentPosition(senHeading) & Node.DOCUMENT_POSITION_FOLLOWING,
+  ).toBeTruthy();
+
+  // No single combined "Chọn Unit" list when split into groups.
+  expect(screen.queryByRole("heading", { name: "Chọn Unit" })).not.toBeInTheDocument();
+
+  // Each heading is followed by exactly one unit list.
+  const colBlock = colHeading.closest("section") as HTMLElement;
+  const senBlock = senHeading.closest("section") as HTMLElement;
+  expect(within(colBlock).getAllByRole("list")).toHaveLength(1);
+  expect(within(senBlock).getAllByRole("list")).toHaveLength(1);
+
+  // Per-group progress comes from groups[group], not section totals.
+  expect(screen.getByText("5/20")).toBeInTheDocument();
+  expect(screen.getByText("0/20")).toBeInTheDocument();
+  expect(screen.getByText("10/30")).toBeInTheDocument();
+  expect(screen.getByText("30/30")).toBeInTheDocument();
+  // Sentence group of sec-2 is complete -> its own badge.
+  expect(within(senBlock).getAllByText("Hoàn thành")).toHaveLength(1);
+
+  // Unit links carry the matching group param.
+  const colLink = within(colBlock).getByRole("link", { name: /Unit 1/ });
+  expect(colLink).toHaveAttribute(
+    "href",
+    "/review?book=ielts-vocab&section=sec-1&group=collocation",
+  );
+  const senLink = within(senBlock).getByRole("link", { name: /Unit 1/ });
+  expect(senLink).toHaveAttribute("href", "/review?book=ielts-vocab&section=sec-1&group=sentence");
+});
+
+test("group with zero total cards is hidden", async () => {
+  server.use(me, catalogHandler(twoGroupCatalog));
+  renderRoute("/book/ielts-vocab");
+  // sec-3 has collocation total 0 and no sentence group -> only sec-1/sec-2 rows in each block.
+  const colBlock = (await screen.findByRole("heading", {
+    name: "Học theo collocation",
+  })).closest("section") as HTMLElement;
+  expect(within(colBlock).getAllByRole("listitem")).toHaveLength(2);
+  const senBlock = (await screen.findByRole("heading", { name: "Học theo câu" })).closest(
+    "section",
+  ) as HTMLElement;
+  expect(within(senBlock).getAllByRole("listitem")).toHaveLength(2);
+});
+
+test("single-group book renders as before without group headings or group param", async () => {
+  const single: CatalogOut = structuredClone(catalog);
+  for (const s of single.tracks[0].books[0].sections) {
+    s.groups = {
+      sentence: {
+        total_cards: s.total_cards,
+        done_cards: s.done_cards,
+        due_count: s.due_count,
+        new_count: s.new_count,
+      },
+    };
+  }
+  server.use(me, catalogHandler(single));
+  renderRoute("/book/ielts-vocab");
+
+  expect(await screen.findByRole("heading", { name: /Chọn unit/i })).toBeInTheDocument();
+  expect(screen.queryByRole("heading", { name: "Học theo collocation" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("heading", { name: "Học theo câu" })).not.toBeInTheDocument();
+  // Existing output unchanged: section totals, no group param.
+  expect(screen.getByText("40/40")).toBeInTheDocument();
+  const link = await screen.findByRole("link", { name: /Unit 1/ });
+  expect(link).toHaveAttribute("href", "/review?book=ielts-vocab&section=sec-1");
+});
+
+test("sections without groups render as before", async () => {
+  server.use(me, catalogHandler()); // catalog has no groups at all
+  renderRoute("/book/ielts-vocab");
+  expect(await screen.findByRole("heading", { name: /Chọn unit/i })).toBeInTheDocument();
+  expect(screen.queryByRole("heading", { name: "Học theo collocation" })).not.toBeInTheDocument();
 });

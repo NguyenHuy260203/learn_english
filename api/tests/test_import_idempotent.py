@@ -53,6 +53,24 @@ async def test_reimport_stable_ids(db_session, parsed):
     assert await _count(db_session, Card) == n_cards
 
 
+async def test_vocab_merged_has_sent_en_vi_card_and_example_vi(db_session, parsed):
+    await load(db_session, parsed)
+    target = parsed.sections[0].items[0]
+    iid = item_id(parsed.slug, parsed.sections[0].order, target.index)
+    stored = set((await db_session.scalars(
+        select(Card.template).where(Card.item_id == iid))).all())
+    assert stored == {"term_def", "cloze", "sent_en_vi"}
+    row = await db_session.get(Item, iid)
+    assert row.payload["example_vi"]
+    await load(db_session, parsed)
+    db_session.expire_all()
+    row = await db_session.get(Item, iid)
+    assert row.payload["example_vi"]
+    stored = set((await db_session.scalars(
+        select(Card.template).where(Card.item_id == iid))).all())
+    assert stored == {"term_def", "cloze", "sent_en_vi"}
+
+
 async def test_reimport_preserves_review(db_session, parsed):
     await load(db_session, parsed)
     cid = (await db_session.scalars(select(Card.id).limit(1))).one()

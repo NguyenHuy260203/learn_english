@@ -92,6 +92,8 @@ export function usePaceMutation() {
 export interface QueueParams {
   book?: string;
   section?: string;
+  /** Restrict the queue to one card group (e.g. "collocation", "sentence"). */
+  group?: string;
   limit?: number;
 }
 
@@ -109,6 +111,7 @@ export const useQueue = (params: QueueParams) =>
       const qs = new URLSearchParams();
       if (params.book) qs.set("book", params.book);
       if (params.section) qs.set("section", params.section);
+      if (params.group) qs.set("group", params.group);
       if (params.limit !== undefined) qs.set("limit", String(params.limit));
       const s = qs.toString();
       return apiFetch<QueueOut>(`/api/review/queue${s ? `?${s}` : ""}`);

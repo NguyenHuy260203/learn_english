@@ -105,3 +105,26 @@ async def test_due_count_still_counts_all_due_cards(client, db_session):
     body = await _queue(client, book)
     assert body["due_count"] == 2
     assert len(body["cards"]) == 1
+
+
+@pytest.mark.asyncio
+async def test_group_sentence_due_same_group_sibling_still_blocks_new_sibling(
+    client, db_session
+):
+    """?group=sentence: a due vi_en sibling still blocks the new en_vi card.
+
+    Group-scoped sibling suppression: the due sibling belongs to the same group
+    here (both are sentence templates), so the old per-item rule still applies
+    within a group — the new en_vi sibling is suppressed while the due card is
+    served. Cross-group due siblings do NOT block (see the symmetric tests).
+    """
+    book, [(item, a, b)] = await _seed_items(db_session, 1)
+    uid = await _register(client)
+    db_session.add(_due(uid, b, 1))  # vi_en is due
+    await db_session.flush()
+    r = await client.get(f"/api/review/queue?book={book.slug}&group=sentence")
+    body = r.json()
+    # the due vi_en card IS in the sentence group, so due_pick serves it and the
+    # new en_vi sibling remains suppressed (sibling rule scoped to the group)
+    assert [c["card_id"] for c in body["cards"]] == [str(b.id)]
+    assert body["cards"][0]["is_new"] is False

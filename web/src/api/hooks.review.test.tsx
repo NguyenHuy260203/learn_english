@@ -54,6 +54,42 @@ describe("useQueue", () => {
     expect(p.get("section")).toBe("sec-1");
     expect(p.has("limit")).toBe(false);
   });
+
+  it("sends group param when given", async () => {
+    let search = "";
+    server.use(
+      http.get("/api/review/queue", ({ request }) => {
+        search = new URL(request.url).search;
+        return HttpResponse.json(queue);
+      }),
+    );
+    function Probe() {
+      const q = useQueue({ group: "sentence" });
+      return <div>{q.isSuccess ? "ok" : "loading"}</div>;
+    }
+    renderWithProviders(<Probe />);
+    await screen.findByText("ok");
+    const p = new URLSearchParams(search);
+    expect(p.get("group")).toBe("sentence");
+  });
+
+  it("omits group param when not given", async () => {
+    let search = "";
+    server.use(
+      http.get("/api/review/queue", ({ request }) => {
+        search = new URL(request.url).search;
+        return HttpResponse.json(queue);
+      }),
+    );
+    function Probe() {
+      const q = useQueue({});
+      return <div>{q.isSuccess ? "ok" : "loading"}</div>;
+    }
+    renderWithProviders(<Probe />);
+    await screen.findByText("ok");
+    const p = new URLSearchParams(search);
+    expect(p.has("group")).toBe(false);
+  });
 });
 
 describe("useGrade", () => {

@@ -47,6 +47,14 @@ export interface CurrentStateOut {
   streak: StreakOut;
 }
 
+/** Per-group card breakdown — only groups that have cards appear. */
+export interface GroupCounts {
+  total_cards: number;
+  done_cards: number;
+  due_count: number;
+  new_count: number;
+}
+
 export interface SectionNode {
   id: string;
   order: number;
@@ -58,6 +66,7 @@ export interface SectionNode {
   total_cards: number;
   /** Cards with a Review row AND not suspended. */
   done_cards: number;
+  groups?: Record<string, GroupCounts>;
 }
 
 export interface BookNode {
@@ -71,6 +80,7 @@ export interface BookNode {
   new_count: number;
   total_cards: number;
   done_cards: number;
+  groups?: Record<string, GroupCounts>;
   sections: SectionNode[];
 }
 

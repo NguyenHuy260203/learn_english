@@ -14,6 +14,18 @@ const termDef: QueueCard = { ...base, template: "term_def", term: "make progress
 const cloze = (match: boolean): QueueCard => ({ ...base, template: "cloze", term: "make progress", payload: { example: "We make progress daily.", cloze_match: match, definition_vi: "tiến bộ", sources: [] } });
 const enVi: QueueCard = { ...base, template: "en_vi", kind: "sentence", term: "x", payload: { english: "Good morning", vietnamese: "Chào buổi sáng" } };
 const viEn: QueueCard = { ...enVi, template: "vi_en" };
+const sentEnVi: QueueCard = {
+  ...base,
+  kind: "sentence",
+  template: "sent_en_vi",
+  term: "a close relationship",
+  payload: {
+    example: "There is a close relationship between X and Y.",
+    example_vi: "Có mối liên hệ chặt chẽ giữa X và Y.",
+    example_source: "google:cambridge",
+    sources: ["pdf_note"],
+  },
+};
 
 const gradeBar = () => screen.queryByRole("group", { name: "Chấm điểm" });
 
@@ -209,5 +221,41 @@ describe("cards", () => {
     renderWithProviders(<CardView card={termDef} onGrade={vi.fn()} />);
     await userEvent.click(screen.getByRole("button", { name: "Hiện đáp án" }));
     expect(screen.queryByTestId("know-card")).toBeNull();
+  });
+
+  it("SentEnViCard: front shows example, not example_vi; reveal -> VI meaning + collocation + source", async () => {
+    const onGrade = vi.fn();
+    renderWithProviders(<CardView card={sentEnVi} onGrade={onGrade} />);
+    const front = screen.getByTestId("front");
+    expect(front).toHaveTextContent("There is a close relationship between X and Y.");
+    expect(screen.queryByTestId("answer")).toBeNull();
+    expect(screen.queryByText("Có mối liên hệ chặt chẽ giữa X và Y.")).toBeNull();
+    expect(screen.getByRole("button", { name: "Hiện đáp án" })).toBeInTheDocument();
+    expect(gradeBar()).toBeNull();
+
+    await userEvent.click(screen.getByRole("button", { name: "Hiện đáp án" }));
+    const answer = screen.getByTestId("answer");
+    expect(answer).toHaveTextContent("Có mối liên hệ chặt chẽ giữa X và Y.");
+    // Vietnamese meaning: plain text, no lookup buttons.
+    expect(within(answer).queryByRole("button", { name: "liên" })).toBeNull();
+    // Collocation term: bold + interactive (clickable words).
+    const collocation = screen.getByTestId("collocation");
+    expect(collocation.tagName).toBe("STRONG");
+    expect(collocation).toHaveTextContent("a close relationship");
+    expect(within(collocation).getByRole("button", { name: "close" })).toBeInTheDocument();
+    expect(screen.getByTestId("example-source")).toHaveTextContent("google:cambridge");
+    expect(screen.getByTestId("sources")).toHaveTextContent("pdf_note");
+    expect(gradeBar()).not.toBeNull();
+    await userEvent.keyboard("3");
+    expect(onGrade).toHaveBeenCalledWith(3);
+  });
+
+  it("SentEnViCard: missing example_vi -> reveal does not crash, meaning line hidden", async () => {
+    const card: QueueCard = { ...sentEnVi, payload: { ...sentEnVi.payload, example_vi: "" } };
+    renderWithProviders(<CardView card={card} onGrade={vi.fn()} />);
+    await userEvent.click(screen.getByRole("button", { name: "Hiện đáp án" }));
+    expect(screen.getByTestId("front")).toBeInTheDocument();
+    expect(screen.getByTestId("collocation")).toHaveTextContent("a close relationship");
+    expect(screen.queryByText("Có mối liên hệ chặt chẽ giữa X và Y.")).toBeNull();
   });
 });

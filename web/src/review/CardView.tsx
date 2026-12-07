@@ -4,6 +4,7 @@ import { TermDefCard } from "./cards/TermDefCard";
 import { ClozeCard } from "./cards/ClozeCard";
 import { EnViCard } from "./cards/EnViCard";
 import { ViEnCard } from "./cards/ViEnCard";
+import { SentEnViCard } from "./cards/SentEnViCard";
 
 export function CardView({
   card,
@@ -24,6 +25,8 @@ export function CardView({
       return <EnViCard key={card.card_id} card={card} onGrade={onGrade} onSuspend={onSuspend} />;
     case "vi_en":
       return <ViEnCard key={card.card_id} card={card} onGrade={onGrade} onSuspend={onSuspend} />;
+    case "sent_en_vi":
+      return <SentEnViCard key={card.card_id} card={card} onGrade={onGrade} onSuspend={onSuspend} />;
     default:
       return <p role="alert">Không hỗ trợ loại thẻ: {card.template}</p>;
   }
