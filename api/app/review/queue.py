@@ -2,7 +2,6 @@ from datetime import datetime
 from uuid import UUID
 
 import sqlalchemy as sa
-from sqlalchemy.dialects import postgresql as pg
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.catalog.groups import CARD_GROUPS
@@ -79,17 +78,35 @@ async def build_queue(
     )
     due_count = int(await db.scalar(count_stmt) or 0)
 
-    # One card per item (siblings never share a session): the earliest-due sibling.
-    due_pick = scoped(
-        sa.select(Card.id)
+    # Group-scoped due pick. With a group filter: one card per item within that
+    # group (the earliest-due sibling wins) — the old rule. Without a filter:
+    # one card per (item, group) so a multi-group item with both cards due
+    # serves one per group (owner-approved: no-group returns all templates),
+    # symmetric with the group-aware new_pick below. A single-group item keeps
+    # the one-card-per-item rule either way.
+    group_pick = (
+        sa.literal(group) if group is not None
+        else sa.case(
+            *[
+                (Card.template.in_(templates), sa.literal(name))
+                for name, templates in CARD_GROUPS.items()
+            ],
+            else_=sa.literal(""),
+        )
+    )
+    due_rank = sa.func.row_number().over(
+        partition_by=[Card.item_id, group_pick],
+        order_by=[Review.due, Card.id],
+    ).label("_rn")
+    due_ranked = scoped(
+        sa.select(Card.id, due_rank)
         .join(Item, Card.item_id == Item.id)
         .join(Section, Item.section_id == Section.id)
         .join(Book, Section.book_id == Book.id)
         .join(Review, due_filter)
         .where(Review.due <= now)
-        .ext(pg.distinct_on(Card.item_id))
-        .order_by(Card.item_id, Review.due, Card.id)
-    )
+    ).subquery()
+    due_pick = sa.select(due_ranked.c.id).where(due_ranked.c._rn == 1)
     due_stmt = (
         base.add_columns(Review.due)
         .join(Review, due_filter)

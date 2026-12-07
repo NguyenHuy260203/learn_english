@@ -298,6 +298,37 @@ async def _seed_due_on(db, uid, card):
 
 
 @pytest.mark.asyncio
+async def test_queue_no_group_multi_group_item_due_serves_every_group(
+    client, db_session
+):
+    """No group filter: a multi-group item with both cards due serves both.
+
+    due_pick must mirror new_pick's group-aware semantics (owner-approved:
+    no-group returns all templates). A term_def + sent_en_vi item with both
+    cards due yields TWO cards (one per group), matching due_count.
+    """
+    book, _, cards = await _seed_book_templates(
+        db_session, 1, ["term_def", "sent_en_vi"]
+    )
+    uid = await _register(client)
+    now = datetime.now(timezone.utc)
+    for c in cards:  # both the term_def AND the sent_en_vi card are due
+        db_session.add(Review(
+            user_id=uid, card_id=c.id, due=now - timedelta(hours=1),
+            stability=1.0, difficulty=5.0, reps=1, lapses=0, state=2,
+            last_reviewed=now - timedelta(days=1),
+        ))
+    await db_session.flush()
+    r = await client.get(f"/api/review/queue?book={book.slug}")
+    assert r.status_code == 200
+    body = r.json()
+    assert body["due_count"] == 2
+    served = [c["card_id"] for c in body["cards"]]
+    assert sorted(served) == sorted(str(c.id) for c in cards)
+    assert all(not c["is_new"] for c in body["cards"])
+
+
+@pytest.mark.asyncio
 async def test_queue_group_sentence_not_blocked_by_due_collocation_sibling(
     client, db_session
 ):
