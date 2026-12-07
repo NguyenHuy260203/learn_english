@@ -155,6 +155,18 @@ export const useLookup = (word: string | null) =>
     staleTime: 24 * 60 * 60 * 1000,
   });
 
+/** POST /me/reset-progress — danger zone: wipe all study history. Clears ALL caches on success. */
+export function useResetProgress() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () =>
+      apiFetch<{ ok: boolean }>("/api/me/reset-progress", { method: "POST", body: { confirm: "Confirm" } }),
+    onSuccess: () => {
+      qc.clear();
+    },
+  });
+}
+
 // --- Study UX v2: suspended cards ("Biết rồi") ---
 
 export const useSuspendedList = () =>
