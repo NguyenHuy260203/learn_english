@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useLogout } from "../api/hooks";
 import { Button } from "../components/ui/Button";
 import BookCards from "../components/BookCards";
@@ -63,14 +63,6 @@ export default function Home() {
         <DueTodayCard />
         <GoalCard />
         <BookCards />
-        <p>
-          <Link
-            to="/suspended"
-            className="text-sm font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-800"
-          >
-            Thẻ đã biết
-          </Link>
-        </p>
       </main>
     </div>
   );
