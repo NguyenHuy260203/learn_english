@@ -9,13 +9,30 @@ import { coverForBook } from "../components/BookCards";
 const linkClasses =
   "font-medium text-primary-700 underline decoration-primary-300 underline-offset-2 transition-colors duration-200 hover:text-primary-800";
 
-function UnitRow({ book, section }: { book: BookNode; section: SectionNode }) {
+/** Study-part groups, in fixed display order. */
+const GROUP_ORDER = ["collocation", "sentence"] as const;
+
+const GROUP_HEADING: Record<string, string> = {
+  collocation: "Học theo collocation",
+  sentence: "Học theo câu",
+};
+
+interface UnitRowProps {
+  book: BookNode;
+  section: SectionNode;
+  /** When set, progress + link scope to this study-part group. */
+  group?: string;
+}
+
+function UnitRow({ book, section, group }: UnitRowProps) {
   const name = [section.label, section.title].filter((s) => s && s.trim()).join(" — ");
-  const total = section.total_cards ?? 0;
-  const done = section.done_cards ?? 0;
+  const counts = group ? section.groups?.[group] : undefined;
+  const total = (counts?.total_cards ?? section.total_cards) ?? 0;
+  const done = (counts?.done_cards ?? section.done_cards) ?? 0;
   const completed = total > 0 && done >= total;
   const pct = total > 0 ? Math.round((done / total) * 100) : 0;
-  const href = `/review?book=${encodeURIComponent(book.slug)}&section=${encodeURIComponent(section.id)}`;
+  const groupParam = group ? `&group=${encodeURIComponent(group)}` : "";
+  const href = `/review?book=${encodeURIComponent(book.slug)}&section=${encodeURIComponent(section.id)}${groupParam}`;
   return (
     <li>
       <Link
@@ -92,6 +109,10 @@ export default function BookPage() {
   const pct = total > 0 ? Math.round((done / total) * 100) : 0;
   const group = book.grouping_label?.trim();
   const sections = book.sections ?? [];
+  const groupKeys = GROUP_ORDER.filter((g) =>
+    sections.some((s) => (s.groups?.[g]?.total_cards ?? 0) > 0),
+  );
+  const splitByGroup = groupKeys.length >= 2;
 
   return (
     <main className="mx-auto max-w-3xl animate-fade-up p-6">
@@ -153,6 +174,19 @@ export default function BookPage() {
             Về trang chủ
           </Link>
         </Card>
+      ) : splitByGroup ? (
+        groupKeys.map((g) => (
+          <section key={g} aria-label={`Danh sách ${GROUP_HEADING[g].toLowerCase()}`} className="mb-6">
+            <h2 className="mb-3 text-lg font-bold text-slate-900">{GROUP_HEADING[g]}</h2>
+            <ul className="flex flex-col gap-3">
+              {sections
+                .filter((s) => (s.groups?.[g]?.total_cards ?? 0) > 0)
+                .map((s) => (
+                  <UnitRow key={s.id} book={book} section={s} group={g} />
+                ))}
+            </ul>
+          </section>
+        ))
       ) : (
         <section aria-label={group ? `Danh sách ${group.toLowerCase()}` : "Danh sách phần"}>
           <h2 className="mb-3 text-lg font-bold text-slate-900">
