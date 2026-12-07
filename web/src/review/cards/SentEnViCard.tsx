@@ -32,7 +32,7 @@ export function SentEnViCard({
       ) : (
         <>
           {exampleVi && (
-            <div data-testid="answer" className="text-lg">
+            <div data-testid="answer" className="text-lg max-w-prose">
               <ClickableText text={exampleVi} interactive={false} />
             </div>
           )}
