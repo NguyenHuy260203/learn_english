@@ -7,7 +7,7 @@ Hai mục học:
 - **Học theo câu** — mỗi item 2 thẻ: EN→VI và VI→EN (gõ đáp án, chấm sai số nhẹ).
 
 ## Dữ liệu nguồn (trong `pdf_vocabulary/`)
-- `all_vocabulary_merged.json` — **dict theo unit `"1".."12"`**, mỗi unit có `items[]`. Item: `term, kind(collocation|phrase_chunk|adjectives|nouns|verbs|adverbs|word), sources[], example, example_source, definition_vi`. 1974 item, đều có đủ example + definition_vi. → mục **collocation**, sách đầu tiên.
+- `all_vocabulary_merged.json` — **dict theo unit `"1".."25"`**, mỗi unit có `items[]`. Item: `term, kind(collocation|phrase_chunk|adjectives|nouns|verbs|adverbs|word), sources[], example, example_source, definition_vi`. 1974 item, đều có đủ example + definition_vi. → mục **collocation**, sách đầu tiên.
 - `1000_common_phrases.json` — **list phẳng** 857 cặp `{english, vietnamese}`, không có unit. → mục **câu**, sách đầu tiên.
 - `oxford_dictionary.json` — `{_meta, entries}`. Tra theo `entries[<headword>]`: `headword, pos, ipa_uk/us, audio_uk/us, definitions[], url`. `_meta.not_found[]` liệt kê từ không có.
 
@@ -62,7 +62,7 @@ Không nhảy vào code bừa. Trước mỗi bước gọi đúng skill:
 4. **test-driven-development** — viết test trước khi code logic.
 5. **systematic-debugging** — gặp lỗi tìm nguyên nhân gốc, không vá tạm.
 6. **verification-before-completion** — chạy build/test THẬT trước khi báo "xong".
-
+! Bất cứ thứ gì liên quan đến frontend, phải sử dụng skill ui-ux-pro-max
 ## Multi-agent — giữ context window khỏi tràn
 Dự án lớn + file dữ liệu nặng (`oxford_dictionary.json` 1.4MB) → orchestrator phải gọn.
 - **KHÔNG đọc trọn file dữ liệu lớn vào context.** Khảo sát bằng script (python) in ra mẫu/thống kê, hoặc giao cho subagent **Explore** (read-only) trả về tóm tắt.

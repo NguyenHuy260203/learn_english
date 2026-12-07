@@ -33,11 +33,21 @@ def test_item_count(book):
     assert sum(len(s.items) for s in book.sections) == 1974
 
 
-def test_two_cards_per_item(book):
+def test_three_cards_per_item(book):
     for s in book.sections:
         for it in s.items:
-            assert {c.template for c in it.cards} == {"term_def", "cloze"}
-            assert len(it.cards) == 2
+            assert {c.template for c in it.cards} == {"term_def", "cloze", "sent_en_vi"}
+            assert len(it.cards) == 3
+            assert [(c.template, c.order) for c in it.cards] == [
+                ("term_def", 0), ("cloze", 1), ("sent_en_vi", 2),
+            ]
+
+
+def test_payload_has_example_vi(book):
+    for s in book.sections:
+        for it in s.items:
+            assert isinstance(it.payload["example_vi"], str)
+            assert it.payload["example_vi"]
 
 
 def test_sections_numeric_order(book):
