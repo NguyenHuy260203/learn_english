@@ -5,12 +5,14 @@ from uuid import UUID
 import sqlalchemy as sa
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.catalog.groups import group_of
 from app.models.book import Book, Section
 from app.models.item import Card, Item
 from app.models.review import Review
 from app.schemas.catalog import (
     BookNode,
     CatalogOut,
+    GroupCounts,
     SectionCardNode,
     SectionItemNode,
     SectionItemsOut,
@@ -32,7 +34,7 @@ async def build_catalog(db: AsyncSession, user, now: datetime) -> CatalogOut:
         .order_by(Book.order, Book.slug, Section.order)
     )
     cards_q = (
-        sa.select(Item.section_id, Review.due, Review.suspended)
+        sa.select(Item.section_id, Card.template, Review.due, Review.suspended)
         .select_from(Card)
         .join(Item, Card.item_id == Item.id)
         .outerjoin(Review, sa.and_(Review.card_id == Card.id, Review.user_id == user.id))
@@ -42,11 +44,24 @@ async def build_catalog(db: AsyncSession, user, now: datetime) -> CatalogOut:
     new: dict = defaultdict(int)
     total: dict = defaultdict(int)
     done: dict = defaultdict(int)
-    for section_id, review_due, suspended in (await db.execute(cards_q)).all():
+    # Per-group breakdown, keyed by (section_id, group_name). Only groups with
+    # at least one (non-suspended) card get an entry. Unknown templates
+    # (group_of -> None) count toward no group.
+    g_total: dict = defaultdict(int)
+    g_done: dict = defaultdict(int)
+    g_due: dict = defaultdict(int)
+    g_new: dict = defaultdict(int)
+    for section_id, template, review_due, suspended in (
+        await db.execute(cards_q)
+    ).all():
+        group = group_of(template)
         if review_due is None:
             # No Review row: unseen -> counts toward total, not done.
             new[section_id] += 1
             total[section_id] += 1
+            if group is not None:
+                g_new[(section_id, group)] += 1
+                g_total[(section_id, group)] += 1
             continue
         if suspended:
             # Suspended cards are excluded from ALL progress counters
@@ -57,6 +72,11 @@ async def build_catalog(db: AsyncSession, user, now: datetime) -> CatalogOut:
         total[section_id] += 1
         if review_due <= now:
             due[section_id] += 1
+        if group is not None:
+            g_done[(section_id, group)] += 1
+            g_total[(section_id, group)] += 1
+            if review_due <= now:
+                g_due[(section_id, group)] += 1
 
     books: dict = {}
     tracks: dict[str, list[BookNode]] = {}
@@ -70,17 +90,35 @@ async def build_catalog(db: AsyncSession, user, now: datetime) -> CatalogOut:
             )
             books[book.id] = node
             tracks.setdefault(book.track, []).append(node)
+        groups = {
+            group: GroupCounts(
+                total_cards=g_total[(section.id, group)],
+                done_cards=g_done[(section.id, group)],
+                due_count=g_due[(section.id, group)],
+                new_count=g_new[(section.id, group)],
+            )
+            for group in {g for (sid, g) in g_total if sid == section.id}
+        }
         sec = SectionNode(
             id=section.id, order=section.order, label=section.label,
             title=section.title, due_count=due.get(section.id, 0),
             new_count=new.get(section.id, 0), total_cards=total.get(section.id, 0),
-            done_cards=done.get(section.id, 0),
+            done_cards=done.get(section.id, 0), groups=groups,
         )
         node.sections.append(sec)
         node.due_count += sec.due_count
         node.new_count += sec.new_count
         node.total_cards += sec.total_cards
         node.done_cards += sec.done_cards
+        for group, gc in groups.items():
+            bg = node.groups.get(group)
+            if bg is None:
+                node.groups[group] = gc.model_copy()
+            else:
+                bg.total_cards += gc.total_cards
+                bg.done_cards += gc.done_cards
+                bg.due_count += gc.due_count
+                bg.new_count += gc.new_count
 
     return CatalogOut(tracks=[TrackNode(track=t, books=b) for t, b in tracks.items()])
 

@@ -3,6 +3,15 @@ from uuid import UUID
 from pydantic import BaseModel
 
 
+class GroupCounts(BaseModel):
+    # Same rules as the section/book totals: suspended cards excluded from
+    # every counter; new = no Review row; done = has a Review row.
+    total_cards: int
+    done_cards: int
+    due_count: int
+    new_count: int
+
+
 class SectionNode(BaseModel):
     id: UUID
     order: int
@@ -14,6 +23,7 @@ class SectionNode(BaseModel):
     # Review row AND not suspended. completed = done_cards == total_cards.
     total_cards: int
     done_cards: int
+    groups: dict[str, GroupCounts] = {}
 
 
 class BookNode(BaseModel):
@@ -27,6 +37,7 @@ class BookNode(BaseModel):
     new_count: int
     total_cards: int
     done_cards: int
+    groups: dict[str, GroupCounts] = {}  # sum of the book's sections
     sections: list[SectionNode]
 
 
